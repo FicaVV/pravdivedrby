@@ -59,6 +59,9 @@ Hra čte příběhy dvěma způsoby:
    (Natural v Edge, Google na Androidu, vylepšená Zuzana na iPhonu). V Nastavení jde hlas
    i rychlost změnit a vyzkoušet.
 
+Nahlas jde pustit i úkol minihry: tlačítko s reproduktorem vedle nadpisu úkolu přečte `hra.nadpis` a `hra.zadani`
+(i ty namlouvá `tools/namluvit.mjs`, dokud nahrávky nejsou, čte hlas telefonu).
+
 Jak zapnout namluveného vypravěče (stačí jedna služba, při obou klíčích vyhraje Google):
 
 - **Google (výchozí):** v [Google Cloud Console](https://console.cloud.google.com) zapněte
