@@ -843,6 +843,80 @@
   // výřezy v kresbě 1-dojeni-koza.svg: hlava s rohy, ušima a bradkou; spodní část zadní nohy od kolena
   var DJ_HLAVA = "M28 14 L82 14 L82 47 L64.5 48.5 L62.5 56 L58.5 63 L55 66 L54.2 79 L45.6 79 L45.2 66 L28 48 Z";
   var DJ_NOHA = "M145.8 113 L159.6 113 L159.6 140.4 L145.8 140.4 Z";
+  // Kočky u vědra (dojení): tři kočky přijdou během dojení, na konci jedna ochutná hořké mléko.
+  // Kresba je v místních souřadnicích 40 × 44 (dno = 44), hlavou doleva; strana "p" = zrcadleně (hlavou doprava).
+  // cx = střed kočky ve scéně, s = měřítko. Ústa jsou v místních [14, 18.5].
+  var DJ_ZEM = 141;
+  var DJ_KOCKY = [
+    { id: "rezava", cx: 172, s: 0.62, strana: "l", barva: "#e7a75b", vzor: "mourek", tmava: "#b8732d", mnau: 1, popis: "rezavá kočka" },
+    { id: "strakata", cx: 62, s: 0.66, strana: "p", barva: "#f7f4ec", vzor: "straky", tmava: "#3a3631", mnau: 0.85, popis: "černobílá kočka" },
+    { id: "kote", cx: 31, s: 0.48, strana: "p", barva: "#c4beb2", vzor: "mourek", tmava: "#7d776c", mnau: 1.45, popis: "šedé koťátko" }
+  ];
+  function djKockaPoz(k) {
+    var x0 = k.cx - 20 * k.s, y0 = DJ_ZEM - 44 * k.s;
+    return {
+      x0: x0, y0: y0, w: 40 * k.s, h: 44 * k.s,
+      tf: k.strana === "p" ? "translate(" + (k.cx + 20 * k.s).toFixed(2) + " " + y0.toFixed(2) + ") scale(" + (-k.s) + " " + k.s + ")"
+                           : "translate(" + x0.toFixed(2) + " " + y0.toFixed(2) + ") scale(" + k.s + ")",
+      usta: { x: k.strana === "p" ? k.cx + 20 * k.s - 14 * k.s : x0 + 14 * k.s, y: y0 + 18.5 * k.s }
+    };
+  }
+  function djKockaSvg(k, ink, line) {
+    var c = k.barva, t = k.tmava, pz = djKockaPoz(k), w = 1 / k.s; // čáry ve scéně zhruba stejně silné jako u kozy
+    function L(d, sw) { return line(d, (sw * w * 0.5).toFixed(2)); }
+    var telo = "M9 44 C5 37 8 26 15 21 C20 17 28 18 31 25 C35 32 36 40 33 44 Z";
+    var hlava = "M5.5 13 C5.5 7.5 9.5 4.6 14.5 4.6 C19.5 4.6 23.5 7.5 23.5 13 C23.5 18 19.5 21.2 14.5 21.2 C9.5 21.2 5.5 18 5.5 13 Z";
+    var ucho1 = "M7.4 9.6 L6 1.2 L12.6 6 Z", ucho2 = "M16.4 6 L23 1.2 L21.8 9.6 Z";
+    var ocas = "M30 41 C40 41 43.5 33 39.5 25 C37.5 21 39 17.5 41.5 16.5";
+    var o = '<g class="dj-kocka dj-kocka-' + k.strana + '" data-k="' + k.id + '">' +
+      '<g transform="' + pz.tf + '"><g class="dj-k-in" style="transform-origin:20px 44px">' +
+      // stín
+      '<ellipse cx="21" cy="44" rx="15" ry="1.8" fill="' + ink + '" opacity=".12"/>' +
+      // ocas za tělem
+      '<g class="dj-k-ocas" style="transform-origin:30px 41px">' +
+        '<path d="' + ocas + '" fill="none" stroke="' + ink + '" stroke-width="' + (5.4 * w * 0.5 + 2.2).toFixed(2) + '" stroke-linecap="round"/>' +
+        '<path d="' + ocas + '" fill="none" stroke="' + (k.vzor === "straky" ? t : c) + '" stroke-width="' + (5.4 * w * 0.5 - 0.6).toFixed(2) + '" stroke-linecap="round"/>' +
+        (k.vzor === "mourek" ? '<path d="M38 38 l3 -1.5 M41.3 31 l2.6 .4 M40.4 24.5 l2.4 -1.2" stroke="' + t + '" stroke-width="1.4" stroke-linecap="round"/>' : '') +
+      '</g>' +
+      // tělo
+      '<path d="' + telo + '" fill="' + c + '"/>' +
+      (k.vzor === "straky" ? '<path d="M19 19.5 C27 17.5 33 25 35.2 36 C35.5 41 34 44 31.5 44 L25 44 C24 36 22.5 28 17.5 22.5 Z" fill="' + t + '"/>' : '') +
+      (k.vzor === "mourek" ? '<path d="M24 21 C26 23 26 26 25 28 M28.5 24.5 C31 27 31 30 30 32.5 M31.5 31.5 C33.5 34 33.5 37 32.5 39.5" fill="none" stroke="' + t + '" stroke-width="1.5" stroke-linecap="round"/>' : '') +
+      '<path d="' + telo + '" fill="url(#dj-x)" opacity=".18"/>' +
+      L(telo, 2.4) + L("M23.5 44 C21.5 38 24.5 32.5 30.5 32", 1.3) +
+      // přední tlapky
+      L("M12.2 31 L11.6 43.2 M17.2 31.5 L17.6 43.2", 1.4) +
+      '<ellipse cx="11" cy="43.6" rx="2.8" ry="1.3" fill="' + c + '" stroke="' + ink + '" stroke-width="' + (0.9 * w * 0.5).toFixed(2) + '"/>' +
+      '<ellipse cx="17.8" cy="43.6" rx="2.8" ry="1.3" fill="' + c + '" stroke="' + ink + '" stroke-width="' + (0.9 * w * 0.5).toFixed(2) + '"/>' +
+      // hlava
+      '<g class="dj-k-hlava" style="transform-origin:15px 19px">' +
+        '<path d="' + ucho1 + '" fill="' + (k.vzor === "straky" ? t : c) + '"/>' + '<path d="' + ucho2 + '" fill="' + (k.vzor === "straky" ? t : c) + '"/>' +
+        '<path d="M8.3 7.8 L7.5 3.6 L10.8 6.2 Z M17.9 6.2 L21.4 3.6 L20.8 7.8 Z" fill="#e8b4ad"/>' +
+        L(ucho1, 1.8) + L(ucho2, 1.8) +
+        '<path d="' + hlava + '" fill="' + c + '"/>' +
+        (k.vzor === "straky" ? '<path d="M5.6 12.6 C5.4 7.2 9.6 4.6 14.5 4.6 C19.5 4.6 23.4 7.4 23.4 12.4 C21.6 10.4 18.6 9.4 16.4 10.6 L14.6 14.4 L12.8 10.6 C10.6 9.4 7.6 10.4 5.6 12.6 Z" fill="' + t + '"/>' : '') +
+        (k.vzor === "mourek" ? '<path d="M11.8 5.4 L12.4 8.4 M14.5 5 L14.5 8.2 M17.2 5.4 L16.6 8.4 M6.2 13.5 L8.6 13.8 M22.8 13.5 L20.4 13.8" stroke="' + t + '" stroke-width="1.2" stroke-linecap="round"/>' : '') +
+        L(hlava, 2.2) +
+        // oči: normální (mrkají), při ochutnání zkroucené
+        '<g class="dj-k-oci">' +
+          '<ellipse cx="10.9" cy="12.2" rx="1.9" ry="2.3" fill="#d9c84e" stroke="' + ink + '" stroke-width=".7"/>' +
+          '<ellipse cx="18.1" cy="12.2" rx="1.9" ry="2.3" fill="#d9c84e" stroke="' + ink + '" stroke-width=".7"/>' +
+          '<ellipse cx="10.6" cy="12.3" rx=".65" ry="1.8" fill="' + ink + '"/><ellipse cx="17.8" cy="12.3" rx=".65" ry="1.8" fill="' + ink + '"/>' +
+          '<circle cx="11.2" cy="11.3" r=".45" fill="#fff"/><circle cx="18.4" cy="11.3" r=".45" fill="#fff"/>' +
+        '</g>' +
+        '<g class="dj-k-fuj" fill="none" stroke="' + ink + '" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8.6 10.6 L12.4 12.4 L8.6 14.2"/><path d="M20.4 10.6 L16.6 12.4 L20.4 14.2"/></g>' +
+        // čumák, pusa, vousky
+        '<path d="M13.5 15.4 L15.5 15.4 L14.5 16.7 Z" fill="#d98f8f" stroke="' + ink + '" stroke-width=".5"/>' +
+        '<path class="dj-k-usmev" d="M12.5 17.8 C13.4 18.9 14.5 18.5 14.5 16.8 C14.5 18.5 15.6 18.9 16.5 17.8" fill="none" stroke="' + ink + '" stroke-width=".8" stroke-linecap="round"/>' +
+        '<ellipse class="dj-k-pusa" cx="14.5" cy="18.4" rx="1.7" ry="1.5" fill="#7a2b22" stroke="' + ink + '" stroke-width=".6"/>' +
+        '<path class="dj-k-jazyk" d="M13.2 18 C12.8 22.2 16.2 22.2 15.8 18 Z" fill="#e58b8b" stroke="' + ink + '" stroke-width=".6"/>' +
+        '<path d="M10 16.4 L2.6 14.8 M10 17.6 L3 18.8 M19 16.4 L26.4 14.8 M19 17.6 L26 18.8" stroke="' + ink + '" stroke-width=".55" opacity=".7" stroke-linecap="round"/>' +
+        // mléko na fousech po ochutnání
+        '<g class="dj-k-mleko" fill="#fff" stroke="' + ink + '" stroke-width=".45"><circle cx="12" cy="19.6" r=".9"/><circle cx="16.8" cy="19.8" r=".8"/><circle cx="14.4" cy="20.6" r=".7"/></g>' +
+      '</g>' +
+      '</g></g></g>';
+    return o;
+  }
   function djRimY() { return BUCKET.y - 26 * BUCKET.s; }
   function dojeniSvg() {
     var P = "dj-", ink = "#2f2c28";
@@ -908,6 +982,11 @@
       // proud mléka (střídavě z levého a pravého struku) a kapky nad vědrem
       stream("dj-l") + stream("dj-r") +
       '<g class="dj-splash" fill="#fff" stroke="' + ink + '" stroke-width=".5"><circle r="1.1"/><circle r=".9"/><circle r=".8"/></g>' +
+      // kočky u vědra, cák mléka pro kočku a její bublina
+      DJ_KOCKY.map(function (k) { return djKockaSvg(k, ink, line); }).join("") +
+      '<g class="dj-cak"><path fill="none" stroke="' + ink + '" stroke-width="2.4" stroke-linecap="round" opacity=".5"/><path fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"/></g>' +
+      '<g class="dj-k-bubl-poz"><g class="dj-k-bubl"><path d="M0 -12 C0 -20.5 54 -20.5 54 -12 C54 -4.5 40 -4.5 33 -4.5 L28 1.5 L26 -4.5 C12 -4.5 0 -4.5 0 -12 Z" fill="#fff" stroke="' + ink + '" stroke-width="1.1" filter="url(#' + P + 'w1)"/>' +
+        '<text x="27" y="-9.6" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="900" font-size="7.4" fill="' + ink + '"></text></g></g>' +
       // zamečení u hlavy
       '<g transform="translate(66 0)"><g class="dj-mee"><path d="M6 30 C6 20 46 20 46 30 C46 39 34 39 30 39 L32 47 L23 39 C14 39 6 38 6 30Z" fill="#fff" stroke="' + ink + '" stroke-width="1.2" filter="url(#' + P + 'w1)"/>' +
         '<text x="26" y="33.5" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="900" font-size="10" fill="' + ink + '">Méé!</text></g></g>' +
@@ -942,6 +1021,44 @@
     og.gain.setValueAtTime(0.0001, t + 0.12); og.gain.exponentialRampToValueAtTime(0.16, t + 0.135); og.gain.exponentialRampToValueAtTime(0.0001, t + 0.26);
     o.connect(og); og.connect(c.destination); o.start(t + 0.12); o.stop(t + 0.3);
   }
+  function djSum() {
+    var c = djCtx(); if (!c) return null;
+    if (!djNoise) {
+      djNoise = c.createBuffer(1, Math.floor(c.sampleRate * 0.4), c.sampleRate);
+      var d = djNoise.getChannelData(0); for (var i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
+    }
+    return djNoise;
+  }
+  // Mňouknutí: pila přes dvě formantové propusti, tón stoupne a zase klesne („mňau“). v = výška (koťátko víc).
+  function djMnau(v, kratce) {
+    var c = djCtx(); if (!c) return;
+    v = v || 1;
+    var t = c.currentTime + 0.02, d = kratce ? 0.32 : 0.55;
+    var o = c.createOscillator(); o.type = "sawtooth";
+    o.frequency.setValueAtTime(380 * v, t);
+    o.frequency.exponentialRampToValueAtTime(720 * v, t + d * 0.3);
+    o.frequency.exponentialRampToValueAtTime(470 * v, t + d);
+    var vib = c.createOscillator(), vg = c.createGain(); vib.frequency.value = 7; vg.gain.value = 9 * v;
+    vib.connect(vg); vg.connect(o.frequency);
+    var f1 = c.createBiquadFilter(); f1.type = "bandpass"; f1.Q.value = 3;
+    f1.frequency.setValueAtTime(700, t); f1.frequency.linearRampToValueAtTime(1500 * v, t + d * 0.35); f1.frequency.linearRampToValueAtTime(900, t + d);
+    var f2 = c.createBiquadFilter(); f2.type = "lowpass"; f2.frequency.value = 3400;
+    var g = c.createGain();
+    g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t + 0.05);
+    g.gain.setValueAtTime(0.5, t + d * 0.6); g.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.08);
+    o.connect(f1); f1.connect(f2); f2.connect(g); g.connect(c.destination);
+    o.start(t); vib.start(t); o.stop(t + d + 0.1); vib.stop(t + d + 0.1);
+  }
+  // Prsknutí („fuj“): krátký šum s horní propustí a rychlým nástupem.
+  function djPrsk() {
+    var c = djCtx(), buf = djSum(); if (!c || !buf) return;
+    var t = c.currentTime + 0.01, src = c.createBufferSource(); src.buffer = buf;
+    var hp = c.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 2200;
+    var pk = c.createBiquadFilter(); pk.type = "peaking"; pk.frequency.value = 5200; pk.gain.value = 8;
+    var g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.45, t + 0.015);
+    g.gain.setValueAtTime(0.45, t + 0.08); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.38);
+    src.connect(hp); hp.connect(pk); pk.connect(g); g.connect(c.destination); src.start(t); src.stop(t + 0.4);
+  }
   function djLoad(files) {
     var c = djCtx(); if (!c) return;
     (files || []).forEach(function (f) {
@@ -968,6 +1085,15 @@
     djPrev = { src: s, gain: g.gain };
   }
 
+  // Přehrát nahraný zvuk (už načtený přes djLoad); false = není, ať volající použije syntetický.
+  function djZvuk(f, rate, vol) {
+    var c = djCtx(); if (!c || !f || !djBuf[f] || djBuf[f] === "loading") return false;
+    var s = c.createBufferSource(); s.buffer = djBuf[f]; s.playbackRate.value = rate || 1;
+    var g = c.createGain(); g.gain.value = vol == null ? 0.9 : vol;
+    s.connect(g); g.connect(c.destination); s.start();
+    return true;
+  }
+
   // onDone se zavolá po posledním podojení (ne při znovuotevření hotového stanoviště)
   function dojeni(b, hotovo, onDone) {
     var h = b.hra, need = h.klepnuti || 8, n = hotovo ? need : 0;
@@ -980,6 +1106,17 @@
     var taps = [el("button", { class: "dj-tap dj-tl", "aria-label": "Podojit levý struk" }),
                 el("button", { class: "dj-tap dj-tr", "aria-label": "Podojit pravý struk" })];
     taps.forEach(function (t) { stage.appendChild(t); });
+    // na konci: klepnutím na kočku jí hráč stříkne mléko (terč je o kus větší než kočka, ať se trefí prst)
+    var kTaps = DJ_KOCKY.map(function (k) {
+      var pz = djKockaPoz(k), m = 5;
+      var b = el("button", { class: "dj-kocka-tap", type: "button", hidden: "", "aria-label": "Dát ochutnat: " + k.popis });
+      b.style.left = ((pz.x0 - m - 14) / 172 * 100).toFixed(2) + "%";
+      b.style.top = ((pz.y0 - m - 14) / 129 * 100).toFixed(2) + "%";
+      b.style.width = ((pz.w + 2 * m) / 172 * 100).toFixed(2) + "%";
+      b.style.height = ((pz.h + 2 * m) / 129 * 100).toFixed(2) + "%";
+      stage.appendChild(b);
+      return b;
+    });
     var tip = el("span", { class: "dj-tip", text: "Klepni na žlutý struk" });
     stage.appendChild(tip);
     box.appendChild(stage);
@@ -993,6 +1130,14 @@
     var svg = stage.querySelector("svg"), mee = svg.querySelector(".dj-mee");
     // který struk je na řadě (0 levý, 1 pravý); vybírá se náhodně, takže je potřeba se dívat
     var want = Math.random() < 0.5 ? 0 : 1, lock = false, misses = 0;
+    // kočky: přicházejí po 2., 4. a 6. podojení; konec = kočka ochutnala a utekla (pak teprve „hotovo“)
+    var kocky = DJ_KOCKY.map(function (k) { return svg.querySelector('.dj-kocka[data-k="' + k.id + '"]'); });
+    var KDY = [2, 4, 6], prislo = 0, konec = !!hotovo, finale = false, ochutnano = false, autoT = 0;
+    // nahrávky koček (nepovinné): hra.kocky = { mnau: [mp3 pro každou kočku], fuj: mp3 }; bez nich syntéza
+    var KZ = h.kocky || {};
+    function mnau(i, kratce) { var f = (KZ.mnau || [])[i]; if (!djZvuk(f, 1, 0.8)) djMnau(DJ_KOCKY[i].mnau, kratce); }
+    function fuj() { if (!djZvuk(KZ.fuj, 1, 0.9)) djPrsk(); }
+    var KOCKA_TEXT = ["Přiběhla kočka. Mléko cítí až na návsi.", "Další kočka. Sedá si a čeká, co kápne.", "A ještě koťátko. U vědra je plno."];
 
     function scaleAt(m) { return 1.25 - 0.25 * m / need; }
     function paint(msg) {
@@ -1006,8 +1151,8 @@
       taps[0].setAttribute("aria-label", "Podojit levý struk" + (want === 0 ? " (je na řadě)" : ""));
       taps[1].setAttribute("aria-label", "Podojit pravý struk" + (want === 1 ? " (je na řadě)" : ""));
       Array.prototype.forEach.call(dots.children, function (d, k) { d.className = k < n ? "on" : ""; });
-      live.textContent = n >= need ? "" : msg || (n ? "Podojeno " + n + " z " + need + ". Teď " + (want ? "pravý" : "levý") + " struk." : "");
-      if (n >= need) { box.classList.add("done"); taps.forEach(function (t) { t.disabled = true; }); tip.hidden = true; fb.hidden = false; }
+      live.textContent = msg ? msg : n >= need ? "" : (n ? "Podojeno " + n + " z " + need + ". Teď " + (want ? "pravý" : "levý") + " struk." : "");
+      if (n >= need) { box.classList.add("done"); taps.forEach(function (t) { t.disabled = true; }); if (!finale || konec) tip.hidden = true; fb.hidden = !konec; }
     }
     function squirt(left) {
       var s = svg.querySelector(left ? ".dj-l" : ".dj-r"), t = djUdderTip(scaleAt(n - 1), left), rim = djRimY() + 2;
@@ -1027,7 +1172,89 @@
       ["dj-hlava", "dj-noha", "dj-udder"].forEach(function (c) {
         var g = svg.querySelector("." + c); g.classList.remove("cuk"); void g.getBBox(); g.classList.add("cuk");
       });
+      // kočky u vědra sebou trhnou (rezavá sedí hned u kopající nohy, ta vyskočí nejvýš)
+      kocky.forEach(function (g, i) {
+        if (!g.classList.contains("tu")) return;
+        var inn = g.querySelector(".dj-k-in"), cls = i === 0 ? "lek-vic" : "lek";
+        inn.classList.remove("lek", "lek-vic"); void inn.getBBox(); inn.classList.add(cls);
+      });
     }
+    function bublina(i, text) {
+      var k = DJ_KOCKY[i], u = djKockaPoz(k).usta, bb = svg.querySelector(".dj-k-bubl");
+      // bublina nad hlavou kočky, ocáskem dolů k ní (nesmí vylézt ze scény)
+      var x = Math.max(15, Math.min(131, u.x - 27)), y = u.y - 16 * k.s;
+      svg.querySelector(".dj-k-bubl-poz").setAttribute("transform", "translate(" + x.toFixed(1) + " " + y.toFixed(1) + ")");
+      bb.querySelector("text").textContent = text;
+      bb.classList.remove("pop"); void bb.getBBox(); bb.classList.add("pop");
+    }
+    function prijdeKocka() {
+      if (prislo === 0 && n >= KDY[0]) djLoad((KZ.mnau || []).concat(KZ.fuj ? [KZ.fuj] : []));
+      while (prislo < KDY.length && n >= KDY[prislo]) {
+        var i = prislo++, g = kocky[i];
+        g.classList.add("tu");
+        (function (i) { setTimeout(function () { if (box.isConnected) { mnau(i, true); bublina(i, "Mňau?"); } }, 700); })(i);
+        paint(KOCKA_TEXT[i]);
+      }
+    }
+    // Finále: vědro je plné, kočky čekají. Klepnutím na kočku jí hráč stříkne mléko, kočka ochutná,
+    // zkřiví se („Fuj, hořké!“) a všechny utečou. Když hráč neklepne, po 9 s si rezavá lízne z vědra sama.
+    function zacniFinale() {
+      finale = true;
+      kocky.forEach(function (g) { g.classList.add("tu", "chce"); });
+      prislo = KDY.length;
+      tip.textContent = "Klepni na kočku"; tip.hidden = false;
+      kTaps.forEach(function (b) { b.hidden = false; });
+      paint("Vědro je plné a kočky čekají. Klepni na kočku a dej jí ochutnat.");
+      mnau(1);
+      autoT = setTimeout(function () { if (box.isConnected) ochutnej(0, true); }, 9000);
+    }
+    function ochutnej(i, sama) {
+      if (ochutnano) return; ochutnano = true; clearTimeout(autoT);
+      kTaps.forEach(function (b) { b.hidden = true; });
+      tip.hidden = true;
+      var k = DJ_KOCKY[i], g = kocky[i], inn = g.querySelector(".dj-k-in"), u = djKockaPoz(k).usta;
+      kocky.forEach(function (x) { x.classList.remove("chce"); });
+      if (sama) {
+        // rezavá to nevydrží: nakloní se k vědru a lízne si
+        g.classList.add("lize");
+        paint("Rezavá to nevydržela a lízla si z vědra…");
+        setTimeout(function () { g.classList.add("pije"); }, 450);
+      } else {
+        // cák mléka ze struku přímo do kočičí pusy
+        var left = i !== 0, t = djUdderTip(scaleAt(need), left);
+        var mx = (t.x + u.x) / 2, my = Math.min(t.y, u.y) - 16 - Math.abs(t.x - u.x) * 0.12;
+        var d = "M" + t.x.toFixed(1) + " " + t.y.toFixed(1) + " Q" + mx.toFixed(1) + " " + my.toFixed(1) + " " + u.x.toFixed(1) + " " + (u.y + 0.5).toFixed(1);
+        var cak = svg.querySelector(".dj-cak");
+        Array.prototype.forEach.call(cak.querySelectorAll("path"), function (pa) {
+          pa.setAttribute("d", d);
+          var len = pa.getTotalLength ? pa.getTotalLength() : 120;
+          pa.style.strokeDasharray = len; pa.style.strokeDashoffset = len;
+        });
+        cak.classList.remove("go"); void cak.getBBox(); cak.classList.add("go");
+        djSquirt(0.35); vibrate(20);
+        g.classList.add("pije");
+        paint("Cák! Rovnou do pusy.");
+      }
+      var cas = sama ? 1300 : 700;
+      setTimeout(function () {
+        if (!box.isConnected) return;
+        g.classList.remove("pije", "lize"); g.classList.add("fuj");
+        fuj(); vibrate([30, 40, 30]);
+        bublina(i, "Fuj, hořké!");
+        paint("Fuj! Ani kočky to mléko nechtějí.");
+      }, cas);
+      setTimeout(function () {
+        if (!box.isConnected) return;
+        kocky.forEach(function (x, j) { setTimeout(function () { x.classList.add("pryc"); }, j === i ? 0 : 140 + j * 90); });
+      }, cas + 1500);
+      setTimeout(function () {
+        if (!box.isConnected) return;
+        konec = true; svg.classList.add("mee");
+        paint();
+        if (onDone) onDone();
+      }, cas + 2400);
+    }
+    kTaps.forEach(function (b, i) { b.addEventListener("click", function () { djCtx(); ochutnej(i, false); }); });
     function milk(side) {
       if (n >= need || lock) return;
       djLoad(h.meceni);
@@ -1053,10 +1280,8 @@
       want = Math.random() < 0.65 ? 1 - side : side;
       lock = true; setTimeout(function () { lock = false; }, 220);
       paint();
-      if (n >= need) {
-        setTimeout(function () { svg.classList.add("mee"); }, 450);
-        if (onDone) setTimeout(onDone, 900);
-      }
+      prijdeKocka();
+      if (n >= need) setTimeout(function () { if (box.isConnected) zacniFinale(); }, 650);
     }
     taps.forEach(function (t, k) { t.addEventListener("click", function () { milk(k); }); });
     if (hotovo) svg.classList.add("mee");

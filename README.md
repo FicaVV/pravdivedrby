@@ -107,6 +107,11 @@ Bod má jako úkol `hra: { typ: "dojeni", klepnuti, nadpis, zadani, hotovo, mece
 Koza je `img/racice/1-dojeni-koza.svg` (celá, hlavou k hráči; hlavu zepředu dokreslil `python3 tools/koza-hlava.py`), vemeno, vědro a mléko kreslí a animuje `js/app.js`.
 Koza zamečí při chybě (náhodně jedna z nahrávek v `meceni`, pokaždé trochu jinou výškou) zavrtí hlavou a kopne zadní nohou (výřezy DJ_HLAVA a DJ_NOHA z obrázku); scéna se nehýbe.
 Trefa do struku cákne čurek do vědra (syntetizovaný zvuk, s plnějším vědrem hlubší).
+Po 2., 4. a 6. podojení přiběhnou k vědru kočky (rezavá, černobílá a šedé koťátko, `DJ_KOCKY` v `js/app.js`,
+kreslené přímo v kódu). Mrkají, vrtí ocasem a leknou se, když koza kopne. Na konci hráč klepne na kočku, ta dostane
+cák mléka, zkřiví se („Fuj, hořké!“) a všechny utečou; teprve pak se kapitola zapíše. Když hráč 9 s neklepne,
+rezavá si lízne z vědra sama. Zvuky koček jsou syntetizované; nahrávky jde doplnit přes
+`hra.kocky = { mnau: [mp3 pro každou kočku], fuj: mp3 }` (soubory přidat i do `SHELL` v `sw.js`).
 Nahrávky kozy jsou CC0 od uživatele Kinoton z Freesound, přehled licencí je v `audio/racice/LICENSE.md`.
 
 ## Minihry na ostatních stanovištích
