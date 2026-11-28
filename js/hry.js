@@ -256,15 +256,19 @@
     var HP = 2; // kolik stříknutí plamen potřebuje
     var flame = "M-6 0 C-9 -6 -4 -9 -3.5 -14 C-1 -10 1.5 -11 1 -17 C5 -12 9 -7 6 0 Z";
     var core = "M-3 0 C-4.5 -3 -1.5 -5 -0.5 -8.5 C1 -5.5 4 -3.5 3 0 Z";
-    var NOZ = { x: 150, y: 95 };
+    // 1. kolo voda z cisterny ve vratech, 2. kolo pivo ze sudu; vyhrává rychlejší čas
+    var NOZ_PIVO = { x: 150, y: 95 }, NOZ_VODA = { x: 95, y: 117 }, NOZ = NOZ_PIVO;
     var VB = [20, 40, 150, 112.5]; // přiblížení na zbrojnici, ať se na telefonu líp trefuje
     var svg = '<svg viewBox="' + VB.join(" ") + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hořící hasičská zbrojnice a sud piva s hadicí">' +
       defs(P, '<radialGradient id="' + P + 'saze" cx=".5" cy=".75" r=".6"><stop offset="0" stop-color="#2f2c28" stop-opacity=".8"/>' +
         '<stop offset=".6" stop-color="#3a3631" stop-opacity=".45"/><stop offset="1" stop-color="#3a3631" stop-opacity="0"/></radialGradient>') +
       backdrop("img/racice/2-zbrojnice.svg") +
-      // proudnice napojená na sud
-      ln(P, "M168 108 C166 100 160 97 154 96.5", 2.4) +
-      '<path d="M146 93 L155 94.5 L154.4 98.6 L145.6 97.4 Z" fill="#e9e5db"/>' + ln(P, "M146 93 L155 94.5 L154.4 98.6 L145.6 97.4 Z", 1.4) +
+      // proudnice napojená na sud (2. kolo)
+      '<g class="hs-proud-pivo">' + ln(P, "M168 108 C166 100 160 97 154 96.5", 2.4) +
+      '<path d="M146 93 L155 94.5 L154.4 98.6 L145.6 97.4 Z" fill="#e9e5db"/>' + ln(P, "M146 93 L155 94.5 L154.4 98.6 L145.6 97.4 Z", 1.4) + '</g>' +
+      // proudnice od cisterny ve vratech (1. kolo)
+      '<g class="hs-proud-voda">' + ln(P, "M86 128 C92 128 96 126 97.5 121", 2.2, "", "#8a847a") +
+      '<path d="M93.4 113 L97.6 113.6 L98.6 121.4 L95.4 121.8 Z" fill="#e9e5db"/>' + ln(P, "M93.4 113 L97.6 113.6 L98.6 121.4 L95.4 121.8 Z", 1.2) + '</g>' +
       F.map(function (p, k) {
         return '<g class="hs-fire" data-k="' + k + '" transform="translate(' + p[0] + ' ' + p[1] + ') scale(1.35)">' +
           // po uhašení: saze nad oknem, kaluž pivní pěny a slabý kouř
@@ -281,9 +285,9 @@
             '<path d="' + core + '" fill="#eeb33b"/>' + ln(P, core, 0.7) +
           '</g></g>';
       }).join("") +
-      // proud piva a pěna
-      '<g class="hs-beer"><path class="hs-jet" pathLength="100" stroke="#c99400" stroke-width="3" fill="none" stroke-linecap="round"/>' +
-        '<path class="hs-jet" pathLength="100" stroke="#eeb33b" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>' +
+      // proud (barvy podle kola v CSS) a pěna
+      '<g class="hs-beer"><path class="hs-jet hs-jet-a" pathLength="100" stroke-width="3" fill="none" stroke-linecap="round"/>' +
+        '<path class="hs-jet hs-jet-b" pathLength="100" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>' +
       '<g class="hs-foam" fill="#fffdf7" stroke="' + INK + '" stroke-width=".5"><circle r="2.2"/><circle r="1.8"/><circle r="1.6"/><circle r="1.3"/></g>' +
       // nový sud: přikutálí se zprava, když dojde pivo
       '<g transform="translate(144 129)"><g class="hs-sud"><g class="hs-sud-in">' +
@@ -312,9 +316,19 @@
     gauge.innerHTML = '<rect x="154" y="44" width="10" height="34" rx="2" fill="#fffdf7"/>' +
       '<rect class="hs-level" x="154" y="44" width="10" height="34" rx="2" fill="#eeb33b"/>' +
       ln(P, "M154 44 H164 V78 H154 Z", 1.1) +
-      '<text x="159" y="85" text-anchor="middle" font-family="Atkinson Hyperlegible Next, sans-serif" font-weight="700" font-size="5.4" fill="' + INK + '">PIVO</text>';
+      '<text class="hs-co" x="159" y="85" text-anchor="middle" font-family="Atkinson Hyperlegible Next, sans-serif" font-weight="700" font-size="5.4" fill="' + INK + '">PIVO</text>' +
+      // stopky
+      '<text class="hs-cas" x="159" y="94" text-anchor="middle" font-family="Atkinson Hyperlegible Next, sans-serif" font-weight="700" font-size="5.8" fill="' + INK + '"></text>';
     g.svg.appendChild(gauge);
-    var level = gauge.querySelector(".hs-level");
+    var level = gauge.querySelector(".hs-level"), coEl = gauge.querySelector(".hs-co"), casEl = gauge.querySelector(".hs-cas");
+    // kolo: 0 = voda, 1 = pivo; casy[kolo] = sekundy
+    var kolo = hotovo ? 1 : 0, casy = [null, null], t0 = 0, mezi = false, stopky = null;
+    function sekundy(x) { return x.toFixed(1).replace(".", ",") + " s"; }
+    function nastavKolo() {
+      g.svg.classList.toggle("hs-voda", kolo === 0);
+      NOZ = kolo === 0 ? NOZ_VODA : NOZ_PIVO;
+      coEl.textContent = kolo === 0 ? "VODA" : "PIVO";
+    }
     function burning() { return hp.filter(function (x) { return x > 0; }).length; }
     function mist(n) { return n === 1 ? "jedno místo" : n + (n < 5 ? " místa" : " míst"); }
     function paint() {
@@ -325,14 +339,14 @@
         var fl = f.querySelector(".hs-fl"); fl.style.transform = hp[k] === HP ? "" : hp[k] ? "scale(.55)" : "scale(0)";
         btns[k].disabled = g.finished || hp[k] === 0;
       });
-      var r = beerLeft / BEER;
+      var r = kolo === 0 ? 1 : beerLeft / BEER;
       level.setAttribute("y", f1(44 + 34 * (1 - r))); level.setAttribute("height", f1(34 * r));
-      gauge.classList.toggle("low", beerLeft <= 3);
+      gauge.classList.toggle("low", kolo === 1 && beerLeft <= 3);
       // praskání ohně: čím víc plamenů, tím hlasitěji
       if (praskani) {
-        var c = ac(), v = g.finished ? 0 : 0.15 + 0.85 * burning() / F.length;
+        var c = ac(), v = g.finished || mezi ? 0 : 0.15 + 0.85 * burning() / F.length;
         if (c) praskani.gain.gain.setTargetAtTime(v * 0.7, c.currentTime, 0.25);
-        if (g.finished) { praskani.stop(); praskani = null; }
+        if (g.finished || mezi) { praskani.stop(); praskani = null; }
       }
     }
     function sprayTo(tx, ty) {
@@ -349,6 +363,7 @@
     }
     // stříknutí stojí pivo; vrací false, když je sud prázdný
     function useBeer() {
+      if (kolo === 0) return true; // vody má cisterna dost
       if (refilling) { g.say("Hostinský teprve valí nový sud…"); g.bump(); return false; }
       beerLeft--;
       if (beerLeft <= 0) {
@@ -367,9 +382,13 @@
       return true;
     }
     function start() {
-      if (started || hotovo) return;
-      started = true;
+      if (started || hotovo || mezi) return;
+      started = true; t0 = performance.now(); lastSpread = 0;
       timer = setInterval(tick, 400);
+      stopky = setInterval(function () {
+        if (!g.box.isConnected || !started) { clearInterval(stopky); return; }
+        casEl.textContent = sekundy((performance.now() - t0) / 1000);
+      }, 100);
       praskani = sample(NAHR.praskani.src, { loop: true, gain: 0.0001, fadeIn: 0.01 });
       paint();
     }
@@ -399,7 +418,7 @@
       var btn = hotspot(p[0], p[1] - 10, 18, 22, "Uhasit plamen " + (k + 1), VB);
       btn.addEventListener("click", function (e) {
         e.stopPropagation();
-        if (g.finished || hp[k] === 0) return;
+        if (g.finished || mezi || hp[k] === 0) return;
         g.hideTip(); start();
         if (!useBeer()) { paint(); return; }
         hp[k]--; lastHit[k] = performance.now();
@@ -410,17 +429,40 @@
           g.say(burning() ? "Uhašeno! Ještě hoří " + mist(burning()) + "." : "");
         }
         setTimeout(paint, 250);
-        if (!burning()) {
-          g.finished = true; clearInterval(timer);
-          setTimeout(function () { g.finish(); }, 700);
-        }
+        if (!burning()) konecKola();
       });
       g.stage.appendChild(btn);
       return btn;
     });
+    function konecKola() {
+      var t = (performance.now() - t0) / 1000;
+      casy[kolo] = t; started = false; clearInterval(timer); clearInterval(stopky);
+      casEl.textContent = sekundy(t);
+      if (kolo === 0) {
+        // mezihra: chlapi hasičárnu zapálí podruhé, teď se hasí pivem
+        mezi = true; paint();
+        g.say("Vodou za " + sekundy(t) + ". Chlapi zapalují podruhé, teď to zkusí pivem…");
+        setTimeout(function () {
+          if (!g.box.isConnected) return;
+          kolo = 1; mezi = false; beerLeft = BEER;
+          START.forEach(function (k) { hp[k] = HP; restart(fires[k], "puff"); });
+          SFX.vzplanuti(); nastavKolo(); casEl.textContent = "";
+          paint(); g.tip("Teď pivem! Klepej na plameny"); g.say("Hasičárna zase hoří. Čas na vodu: " + sekundy(t) + ".");
+        }, 2600);
+        return;
+      }
+      g.finished = true; paint();
+      var v = casy[0], pv = casy[1], d = Math.abs(v - pv);
+      var verdikt = d < 0.5 ? "Voda " + sekundy(v) + ", pivo " + sekundy(pv) + ". Nerozhodně! Sázka se bude opakovat, ale už ne na hasičárně."
+        : pv < v ? "Voda " + sekundy(v) + ", pivo " + sekundy(pv) + ". Pivo vyhrálo o " + sekundy(d) + "! Na oslavu padl zbytek sudu."
+        : "Voda " + sekundy(v) + ", pivo " + sekundy(pv) + ". Voda vyhrála o " + sekundy(d) + ". Chlapi ale prohlásili, že pivo bylo málo vychlazené, a výsledek neuznali.";
+      var fb = g.box.querySelector(".feedback");
+      if (fb) fb.textContent = verdikt + " " + b.hra.hotovo;
+      setTimeout(function () { g.finish(); }, 700);
+    }
     // stříknutí vedle stojí taky pivo
     g.stage.addEventListener("click", function (e) {
-      if (g.finished || hotovo || e.target.closest(".hr-hot, .hr-sr")) return;
+      if (g.finished || hotovo || mezi || e.target.closest(".hr-hot, .hr-sr")) return;
       var p = pt(g.svg, e);
       if (p.x > 140) return;
       g.hideTip(); start();
@@ -428,6 +470,8 @@
       sprayTo(p.x, p.y);
       paint();
     });
+    nastavKolo();
+    if (!hotovo) g.tip("1. kolo: vodou z cisterny. Klepej na plameny");
     paint();
     return g.box;
   };
