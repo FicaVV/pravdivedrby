@@ -42,7 +42,26 @@
       koza: { jenKlik: [20, 55, 166, 142], hlaska: "Tak to jsem já, koza hostinského. Za všechno můžou kopřivy, ne já! Na dalších zastávkách se ti schovám do kresby. Najdeš mě?" }
     },
     2: {
-      koza: { x: 147.6, y: 81.8, s: 0.36, orez: [146, 60, 186.5, 107.6], hlaska: "Pst! Za sudem je chládek a sem tam něco ukápne. Hasit pivem? Já bych radši vodu." }
+      listina: {
+        nazev: "Žádost o přípojku k pivovodu",
+        typ: "zadost",
+        hlavicka: ["MÍSTNÍ NÁRODNÍ VÝBOR V RAČICÍCH", "ŽÁDOST O ZŘÍZENÍ PŘÍPOJKY", "k obecnímu pivovodu (tiskopis MNV č. 3/58)"],
+        cj: "Č. j. MNV-pivovod 23/1958",
+        datum: "Došlo: 14. července 1958",
+        odstavce: [
+          { nadpis: "Žadatel", ruka: "domácnost Račice č. 112" },
+          { nadpis: "Žádám o zřízení", ruka: "přípojky pro 1 domácnost, kohout v kuchyni" },
+          { nadpis: "Odůvodnění", ruka: "Tchán je u nás na návštěvě, prý do odvolání. Do hostince to má blízko, ale vrací se pozdě." },
+          { nadpis: "Předpokládaný odběr", ruka: "~~5~~ 3 půllitry denně" },
+          { nadpis: "Žadatel se zavazuje", text: "odpracovat 10 brigádnických hodin při pokládce hadice a dodávat vlastní led." },
+          { nadpis: "Vyřízení", ruka: "Zařazeno do 2. etapy. Odběr nad 3 půllitry denně podléhá schválení MNV.", uredni: true }
+        ],
+        podpisy: ["Žadatel", "Za MNV"],
+        razitko: ["MÍSTNÍ", "NÁRODNÍ VÝBOR", "RAČICE"],
+        obdelnik: "ZAŘAZENO DO 2. ETAPY",
+        krouzky: [[64, 4, 30], [70, 12, 22]]
+      },
+      koza: { x: 9, y: 82, s: 0.3, orez: [0, 70, 46, 105.5], hlaska: "Pst! Za sudem je chládek a sem tam něco ukápne. Hasit pivem? Já bych radši vodu." }
     },
     3: {
       koza: { x: 99.1, y: 50.6, s: 0.36, orez: [107.6, 54.6, 128.2, 83.6], hlaska: "Z okna školky je nejlepší výhled na tu flekatou spoušť. Já jsem jen dodala mléko, kaši jsem nekopla!" }

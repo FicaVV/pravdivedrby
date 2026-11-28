@@ -10,7 +10,11 @@
  *   podpisy:   popisky pod podpisy (podpis sám je klikyhák),
  *   razitko:   řádky kulatého razítka,
  *   skvrny:    [[x %, y %, šířka %, výška %], …] mastné skvrny,
- *   kopyto:    true = otisk kozího kopyta v rohu
+ *   kopyto:    true = otisk kozího kopyta v rohu,
+ *   obdelnik:  text hranatého razítka (vyřizovací razítko úřadu),
+ *   krouzky:   [[x %, y %, průměr %], …] mokré kroužky od půllitru
+ * Odstavec může mít místo text/body i ruka: text vyplněný rukou do tiskopisu (inkoust, ~~škrt~~ funguje taky),
+ * a uredni: true = poznámka úředníka (fialová tužka).
  * }
  */
 (function () {
@@ -32,7 +36,8 @@
     if (l.cj || l.datum) html += '<div class="ls-cj"><span>' + esc(l.cj || "") + "</span><span>" + esc(l.datum || "") + "</span></div>";
     (l.odstavce || []).forEach(function (o) {
       var nad = o.nadpis ? "<u>" + esc(o.nadpis) + ":</u> " : "";
-      if (o.body) html += "<p>" + nad + "</p><ol>" + o.body.map(function (t) { return "<li>" + md(t) + "</li>"; }).join("") + "</ol>";
+      if (o.ruka != null) html += '<p class="ls-pole' + (o.uredni ? " ls-uredni" : "") + '">' + nad + '<span class="ls-ruka">' + md(o.ruka) + "</span></p>";
+      else if (o.body) html += "<p>" + nad + "</p><ol>" + o.body.map(function (t) { return "<li>" + md(t) + "</li>"; }).join("") + "</ol>";
       else html += "<p>" + nad + md(o.text || "") + "</p>";
     });
     if (l.podpisy && l.podpisy.length) {
@@ -44,6 +49,10 @@
       html += '<i class="ls-skvrna" style="left:' + s[0] + "%;top:" + s[1] + "%;width:" + s[2] + "%;height:" + s[3] + '%"></i>';
     });
     if (l.razitko) html += '<div class="ls-razitko" aria-hidden="true">' + l.razitko.map(esc).join("<br>") + "</div>";
+    (l.krouzky || []).forEach(function (k) {
+      html += '<i class="ls-krouzek" style="left:' + k[0] + "%;top:" + k[1] + "%;width:" + k[2] + '%"></i>';
+    });
+    if (l.obdelnik) html += '<div class="ls-obdelnik" aria-hidden="true">' + esc(l.obdelnik) + "</div>";
     if (l.kopyto) html += KOPYTO;
     var d = document.createElement("article");
     d.className = "listina ls-" + (l.typ || "protokol");
