@@ -670,7 +670,7 @@
     var story = el("div", { class: "story" });
     b.text.forEach(function (t, i) {
       story.appendChild(el("p", { text: t }));
-      (ilu.mezi || []).forEach(function (m) { if (m.po === i) story.appendChild(obrazekKresby(m.src, m.popis, "ilu ilu-mezi")); });
+      (ilu.mezi || []).forEach(function (m) { if (m.po === i) story.appendChild(obrazekKresby(m.src, m.popis, m.maly ? "ilu ilu-predel" : "ilu ilu-mezi")); });
     });
     body.appendChild(story);
 

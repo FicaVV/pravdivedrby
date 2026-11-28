@@ -12,7 +12,7 @@ const SHELL = [
   "audio/racice/koza-1.mp3", "audio/racice/koza-2.mp3",
   "audio/racice/hadice.mp3", "audio/racice/umyvani.mp3", "audio/racice/sirka.mp3",
   // kresby tužkou
-  "img/racice/1-cedule.svg", "img/racice/1-koza.svg", "img/racice/1-dojeni-koza.svg", "img/racice/2-pivovod.svg", "img/racice/2-zbrojnice.svg",
+  "img/racice/1-cedule.svg", "img/racice/1-koza.svg", "img/racice/1-predel-kopriva.svg", "img/racice/1-predel-kase.svg", "img/racice/1-predel-esus.svg", "img/racice/1-dojeni-koza.svg", "img/racice/2-pivovod.svg", "img/racice/2-zbrojnice.svg",
   "img/racice/3-kybl.svg", "img/racice/3-skolka.svg", "img/racice/3-skolka-bila.svg", "img/racice/4-kriz.svg", "img/racice/5-amplion.svg",
   "img/racice/5-stadion.svg", "img/racice/6-florian.svg", "img/racice/6-moskvic.svg", "img/racice/7-sokolovna.svg",
   "img/racice/7-stany.svg", "img/racice/8-kocarky.svg", "img/racice/8-urad.svg",

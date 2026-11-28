@@ -29,7 +29,13 @@ window.PD_OBCE.push({
     {
       id: 1,
       nazev: "Hospoda U Pastorku",
-      ilustrace: { obrazek: "img/racice/1-koza.svg", popis: "Koza hostinského se pase u plotu za hospodou" },
+      ilustrace: { obrazek: "img/racice/1-koza.svg", popis: "Koza hostinského se pase u plotu za hospodou",
+        // malé kresby jednoho předmětu mezi odstavci (maly: true), vyrábí python3 tools/predely-kresby.py
+        mezi: [
+          { po: 0, src: "img/racice/1-predel-kopriva.svg", popis: "Kopřiva", maly: true },
+          { po: 1, src: "img/racice/1-predel-kase.svg", popis: "Talíř kaše s uzenou krkovicí", maly: true },
+          { po: 2, src: "img/racice/1-predel-esus.svg", popis: "Ešus s krkovicí a okurkovým salátem", maly: true }
+        ] },
       adresa: "Račice 37",
       pozice: [49.276466, 16.872248], // z Vojtovy trasy na mapy.com
       priblizne: false,
