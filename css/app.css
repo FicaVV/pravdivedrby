@@ -105,8 +105,20 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 900; line-height: 1.
 .obec-soon .btn { align-self: flex-start; margin-top: 10px; color: var(--ink); }
 
 .obec-card { background: var(--surface); border: var(--stroke) solid var(--ink); border-radius: var(--r); overflow: hidden; }
-.obec-pic { height: 150px; background: #f7f4ec; border-bottom: var(--stroke) solid var(--ink); display: flex; justify-content: center; align-items: flex-end; }
-.obec-pic img { height: 150px; }
+/* karta okruhu: kreslená mapa trasy, na ní polaroidy míst a koza */
+.obec-pic { position: relative; height: 210px; overflow: hidden; border-bottom: var(--stroke) solid var(--ink); background: #f3ecdb url(../img/racice/karta-mapa.jpg) center / cover; }
+.obec-pic .pol {
+  position: absolute; margin: 0; width: 27%; max-width: 110px; background: #fff; padding: 5px 5px 3px;
+  border: 1.5px solid var(--ink); box-shadow: 2px 3px 0 rgba(22, 19, 15, .25);
+}
+.obec-pic .pol span { display: block; aspect-ratio: 4 / 3; background: #f7f4ec; overflow: hidden; }
+.obec-pic .pol img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.obec-pic .pol figcaption { font-family: "Caveat", cursive; font-weight: 700; font-size: 15px; line-height: 1.1; text-align: center; margin-top: 2px; }
+.obec-pic .pol::before { content: ""; position: absolute; left: 50%; top: -8px; width: 40px; height: 14px; margin-left: -20px; background: rgba(238, 179, 59, .75); }
+.obec-pic .p1 { left: 3%; top: 40%; transform: rotate(-7deg); }
+.obec-pic .p2 { left: 40%; top: 4%; transform: rotate(4deg); }
+.obec-pic .p3 { right: 3%; top: 46%; transform: rotate(6deg); }
+.obec-koza { position: absolute; left: 31%; bottom: -4px; width: 37%; max-width: 150px; filter: drop-shadow(0 2px 0 rgba(250, 246, 238, .9)); }
 .obec-body { padding: 16px 20px 20px; display: flex; flex-direction: column; gap: 14px; }
 .obec-card .kicker { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
 .obec-card h2 { font-size: 30px; }

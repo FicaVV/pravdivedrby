@@ -1,5 +1,5 @@
 /* Service worker: aplikace funguje offline, prohlédnuté mapové dlaždice se ukládají. */
-const VERSION = "pd-0.7.2";
+const VERSION = "pd-0.7.3";
 const SHELL = [
   "./", "index.html", "css/app.css", "js/config.js", "js/odesilani.js", "js/app.js", "data/racice.js", "audio/audio.js",
   "js/listiny.js", "js/kronika.js", "data/racice-kronika.js",
@@ -17,7 +17,7 @@ const SHELL = [
   "img/racice/5-stadion.svg", "img/racice/6-florian.svg", "img/racice/6-moskvic.svg", "img/racice/7-sokolovna.svg",
   "img/racice/7-stany.svg", "img/racice/8-kocarky.svg", "img/racice/8-urad.svg",
   // osobní kronika: razítka a schovaná koza
-  "img/racice/koza-schovana.svg",
+  "img/racice/koza-schovana.svg", "img/racice/karta-mapa.jpg",
   "img/racice/razitko-1.svg", "img/racice/razitko-2.svg", "img/racice/razitko-3.svg", "img/racice/razitko-4.svg",
   "img/racice/razitko-5.svg", "img/racice/razitko-6.svg", "img/racice/razitko-7.svg", "img/racice/razitko-8.svg"
 ];
