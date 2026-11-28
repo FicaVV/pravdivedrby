@@ -42,7 +42,7 @@
       koza: { jenKlik: [20, 55, 166, 142], hlaska: "Tak to jsem já, koza hostinského. Za všechno můžou kopřivy, ne já! Na dalších zastávkách se ti schovám do kresby. Najdeš mě?" }
     },
     2: {
-      listina: {
+      listina: [{
         nazev: "Žádost o přípojku k pivovodu",
         typ: "zadost",
         hlavicka: ["MÍSTNÍ NÁRODNÍ VÝBOR V RAČICÍCH", "ŽÁDOST O ZŘÍZENÍ PŘÍPOJKY", "k obecnímu pivovodu (tiskopis MNV č. 3/58)"],
@@ -60,7 +60,26 @@
         razitko: ["MÍSTNÍ", "NÁRODNÍ VÝBOR", "RAČICE"],
         obdelnik: "ZAŘAZENO DO 2. ETAPY",
         krouzky: [[64, 4, 30], [70, 12, 22]]
-      },
+      }, {
+        nazev: "Zápis ze schůze hasičů",
+        typ: "zapis",
+        hlavicka: ["SBOR DOBROVOLNÝCH HASIČŮ V RAČICÍCH", "ZÁPIS ZE SCHŮZE", "konané v hasičské zbrojnici (náhradou za sál hostince, viz hygiena)"],
+        cj: "Schůze č. 7/1958",
+        datum: "Račice, 12. července 1958",
+        odstavce: [
+          { nadpis: "Přítomni", text: "14 členů, 1 sud desítky" },
+          { nadpis: "1. Zahájení", text: "Náčelník přivítal přítomné a ocenil zprovoznění pivovodu jako vzorný příklad socialistické spolupráce." },
+          { nadpis: "2. Technika", text: "Tlak v hadici vyhovuje, chlazení v neckách vyhovuje, led dochází." },
+          { nadpis: "3. Různé", text: "Vznesen dotaz, zda vychlazená desítka hasí stejně spolehlivě jako žízeň. Názory se rozešly, ~~uzavřena sázka~~ navržen praktický pokus." },
+          { nadpis: "4. Pokus", text: "Zbrojnice zapálena dvakrát. Poprvé hašeno vodou z cisterny, podruhé pivem. Časy změřeny stopkami. Stopky se při druhém kole ztratily." },
+          { nadpis: "Usnesení", text: "Pokus proveden úspěšně. Pivo hasí. Škoda ho." },
+          { nadpis: "Ukládá se", text: "uspořádat sbírku na opravu zbrojnice. Vybráno 42 Kčs a půl sudu." }
+        ],
+        podpisy: ["Zapsal", "Náčelník"],
+        razitko: ["SBOR", "DOBROVOLNÝCH HASIČŮ", "RAČICE"],
+        krouzky: [[6, 58, 26]],
+        ohorely: true
+      }],
       koza: { x: 9, y: 82, s: 0.3, orez: [0, 70, 46, 105.5], hlaska: "Pst! Za sudem je chládek a sem tam něco ukápne. Hasit pivem? Já bych radši vodu." }
     },
     3: {

@@ -170,7 +170,7 @@
           el("p", { class: "rb-text", text: "Zapsáno do kroniky" }),
           el("p", { class: "rb-misto", text: b.nazev }),
           el("p", { class: "rb-sub", text: "Razítko " + hotovo + " z " + OBEC.body.length }),
-          b.listina ? el("p", { class: "rb-listina", text: "+ do kroniky přibyla listina: " + b.listina.nazev }) : null,
+          b.listina ? el("p", { class: "rb-listina", text: [].concat(b.listina).length > 1 ? "+ do kroniky přibyly listiny: " + [].concat(b.listina).map(function (l) { return l.nazev; }).join(", ") : "+ do kroniky přibyla listina: " + [].concat(b.listina)[0].nazev }) : null,
           el("p", { class: "rb-dal", text: "Klepni a pokračuj" })
         ])
       ]);

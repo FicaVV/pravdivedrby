@@ -687,7 +687,9 @@
     var cekaNaModlitbu = hraJeUkol && pred && !!b.modlitba && !rec;
     var zapsano = false;
     // Dobová listina (b.listina, js/listiny.js): po zapsání kapitoly zůstane na stránce jako vlepený papír.
-    var lsBox = b.listina && window.PDL ? el("div", { class: "ls-na-strance" }, [el("span", { class: "kicker", text: "Do kroniky přibyla listina" }), PDL.nahled(b.listina)]) : null;
+    // b.listina může být jedna listina, nebo pole listin
+    var listiny = b.listina ? [].concat(b.listina) : [];
+    var lsBox = listiny.length && window.PDL ? el("div", { class: "ls-na-strance" }, [el("span", { class: "kicker", text: listiny.length > 1 ? "Do kroniky přibyly listiny" : "Do kroniky přibyla listina" })].concat(listiny.map(function (l) { return PDL.nahled(l); }))) : null;
     if (lsBox && !rec) lsBox.hidden = true;
     function ukazListinu() { if (lsBox) lsBox.hidden = false; }
     function zapis() {
@@ -1440,7 +1442,7 @@
           card.appendChild(fotky);
         }
         // dobová listina ze spisu (js/listiny.js)
-        if (b.listina && window.PDL) card.appendChild(window.PDL.nahled(b.listina));
+        if (b.listina && window.PDL) [].concat(b.listina).forEach(function (l) { card.appendChild(window.PDL.nahled(l)); });
         b.text.forEach(function (t) { card.appendChild(el("p", { text: t })); });
         if (b.id !== 4) all = all.concat(b.text);
         body.appendChild(card);
