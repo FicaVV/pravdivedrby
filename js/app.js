@@ -1135,7 +1135,7 @@
     var KDY = [2, 4, 6], prislo = 0, konec = !!hotovo, finale = false, ochutnano = false, autoT = 0;
     // nahrávky koček (nepovinné): hra.kocky = { mnau: [mp3 pro každou kočku], fuj: mp3 }; bez nich syntéza
     var KZ = h.kocky || {};
-    function mnau(i, kratce) { var f = (KZ.mnau || [])[i]; if (!djZvuk(f, 1, 0.8)) djMnau(DJ_KOCKY[i].mnau, kratce); }
+    function mnau(i, kratce) { var f = (KZ.mnau || [])[i]; if (!djZvuk(f, (KZ.vyska || [])[i] || 1, 0.8)) djMnau(DJ_KOCKY[i].mnau, kratce); }
     function fuj() { if (!djZvuk(KZ.fuj, 1, 0.9)) djPrsk(); }
     var KOCKA_TEXT = ["Přiběhla kočka. Mléko cítí až na návsi.", "Další kočka. Sedá si a čeká, co kápne.", "A ještě koťátko. U vědra je plno."];
 

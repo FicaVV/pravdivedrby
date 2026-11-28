@@ -111,7 +111,7 @@ Po 2., 4. a 6. podojení přiběhnou k vědru kočky (rezavá, černobílá a š
 kreslené přímo v kódu). Mrkají, vrtí ocasem a leknou se, když koza kopne. Na konci hráč klepne na kočku, ta dostane
 cák mléka, zkřiví se („Fuj, hořké!“) a všechny utečou; teprve pak se kapitola zapíše. Když hráč 9 s neklepne,
 rezavá si lízne z vědra sama. Zvuky koček jsou syntetizované; nahrávky jde doplnit přes
-`hra.kocky = { mnau: [mp3 pro každou kočku], fuj: mp3 }` (soubory přidat i do `SHELL` v `sw.js`).
+`hra.kocky = { mnau: [mp3 pro každou kočku], vyska: [rychlost přehrání pro každou kočku], fuj: mp3 }` (soubory přidat i do `SHELL` v `sw.js`).
 Nahrávky kozy jsou CC0 od uživatele Kinoton z Freesound, přehled licencí je v `audio/racice/LICENSE.md`.
 
 ## Minihry na ostatních stanovištích
