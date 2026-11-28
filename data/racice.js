@@ -78,7 +78,7 @@ window.PD_OBCE.push({
         typ: "haseni",
         nadpis: "Voda, nebo pivo?",
         zadani: "Při třetím půllitru se rozhořel spor, jestli dobře vychlazená desítka uhasí oheň stejně spolehlivě jako žízeň. Chlapi se vsadili a jako pokusný objekt posloužila, jak jinak, sama hasičárna. Nejdřív ji uhas vodou z cisterny, pak ji chlapi zapálí znovu a hasí se pivem z hadice. Rozhodne čas. Neuhašený plamen přeskočí na vedlejší okno a piva v sudu moc není.",
-        hotovo: "Hasičárna je ohořelá a sud prázdný. Opravu si chlapi zaplatili ze svého a rok opravy vytesali do zdi, aby nezapomněli, že pivo je jen k pití. Rozhlédni se po něm venku.",
+        hotovo: "Hasičárna je ohořelá a sud prázdný. Nakonec chlapi uznali, že piva je na hašení škoda, a do požárního řádu připsali tužkou nový bod: Pivem se nehasí, pivem se zapíjí.",
         zvuk: "audio/racice/hadice.mp3"
       }
     },
