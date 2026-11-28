@@ -1170,13 +1170,24 @@
     var form = el("form", { class: "form" });
     form.innerHTML = '<label for="'+p+'obec">Obec</label><input id="'+p+'obec" name="obec" required placeholder="např. Horní Dolní">' +
       '<label for="'+p+'drb">Co se tam šušká?</label><textarea id="'+p+'drb" name="drb" placeholder="Historka, kterou znáte z hospody nebo přes plot"></textarea>' +
-      '<label for="'+p+'mail">E-mail (nepovinný)</label><input id="'+p+'mail" name="mail" type="email" placeholder="ozveme se, až okruh vznikne">' +
+      '<label class="check" for="'+p+'pomoc"><input id="'+p+'pomoc" name="pomoc" type="checkbox"><span><b>Chci pomoct se sestavením příběhu</b><small>Znáte pamětníky, kroniku nebo místní historky? Rádi vás zapojíme.</small></span></label>' +
+      '<label for="'+p+'mail" data-mail-lbl>E-mail (nepovinný)</label><input id="'+p+'mail" name="mail" type="email" placeholder="ozveme se, až okruh vznikne">' +
       '<button class="btn btn-primary" type="submit">Odeslat návrh</button>' +
       '<p class="draft-note">' + (SEND ? "Návrh dorazí k autorům hry. Bez signálu počká v telefonu a odešle se sám, jakmile budete online. E-mail použijeme jen k tomu, abychom se ozvali." : "V ukázce se návrh uloží jen v tomto prohlížeči.") + '</p>';
+    // kdo chce pomoct s příběhem, musí nechat kontakt
+    var pomoc = form.querySelector("[name=pomoc]"), mail = form.querySelector("[name=mail]");
+    pomoc.addEventListener("change", function () {
+      mail.required = pomoc.checked;
+      form.querySelector("[data-mail-lbl]").textContent = pomoc.checked ? "E-mail (abychom se mohli ozvat)" : "E-mail (nepovinný)";
+      mail.placeholder = pomoc.checked ? "napište nám kontakt" : "ozveme se, až okruh vznikne";
+    });
     form.addEventListener("submit", function (e) {
       e.preventDefault();
-      var nv = { obec: form.querySelector("[name=obec]").value, drb: form.querySelector("[name=drb]").value, mail: form.querySelector("[name=mail]").value, at: Date.now() };
-      state.navrhy.push(nv); save(); form.reset();
+      var drb = form.querySelector("[name=drb]").value;
+      // server bere jen text, takže zájem o spolupráci jde na začátek zprávy
+      if (pomoc.checked) drb = "✋ CHCE POMOCT S PŘÍBĚHEM. " + drb;
+      var nv = { obec: form.querySelector("[name=obec]").value, drb: drb, pomoc: pomoc.checked, mail: mail.value, at: Date.now() };
+      state.navrhy.push(nv); save(); form.reset(); pomoc.dispatchEvent(new Event("change"));
       if (SEND) { SEND.navrh(OBEC.id, nv); toast(navigator.onLine === false ? "Návrh počká v telefonu a odešle se, až chytíte signál. Díky!" : "Návrh odeslaný. Díky!"); }
       else toast("Návrh uložený. Díky!");
       if (onSent) onSent();
@@ -1187,7 +1198,7 @@
     var sheet = $("#navrh"); sheet.innerHTML = ""; sheet.hidden = false; sheet.scrollTop = 0;
     sheet.appendChild(sheetHead("Navrhněte další obec", function () { closeSheet("navrh"); }));
     var body = el("div", { class: "sheet-body" });
-    body.appendChild(el("p", { text: "Víte o obci, kde se drbe? Napište nám, kde to je a co se tam šušká. Ze zajímavých tipů uděláme další okruh." }));
+    body.appendChild(el("p", { text: "Víte o obci, kde se drbe? Napište nám, kde to je a co se tam šušká. Ze zajímavých tipů uděláme další okruh. A jestli chcete s příběhem pomoct, budeme moc rádi." }));
     body.appendChild(navrhForm(function () { closeSheet("navrh"); }));
     sheet.appendChild(body);
   }
