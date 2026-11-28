@@ -108,24 +108,33 @@ def kase():
 
 
 def esus():
+    """Vojenský ešus z boku: hliníková „ledvina“ s drátěným uchem, víčko s plochou rukojetí,
+    pod pootevřeným víčkem vykukují plátky krkovice a kolečko okurky."""
     p = "pe-"
     b = ""
-    body = "M28 44 C24 44 22 50 22 56 L24 76 C25 82 30 84 36 84 L102 84 C110 84 114 80 114 74 L116 54 C116 48 112 44 106 44 Z"
-    b += f'<path d="{body}" fill="#dcd9cf"/>' + hatch(p, body, ".35") + line(p, body, 2.3)
-    b += line(p, "M24 62 C50 64 90 64 115 62", 1.1)
-    # rukojeť (sklopná)
-    b += line(p, "M114 54 L134 50 L134 56 L116 60", 2)
-    # obsah nad okrajem: plátky krkovice a kolečka okurek
-    for x, y, r in ((34, 42, -18), (52, 38, -4), (70, 39, 10), (86, 42, 22)):
-        sl = f"M{x - 9} {y + 4} C{x - 10} {y - 4} {x - 2} {y - 9} {x + 6} {y - 7} C{x + 12} {y - 5} {x + 12} {y + 3} {x + 7} {y + 6} Z"
-        b += f'<g transform="rotate({r} {x} {y})"><path d="{sl}" fill="#d9b8a8"/>' + hatch(p, sl, ".45") + line(p, sl, 1.7) + "</g>"
-    for cx, cy in ((98, 40), (104, 45), (62, 44)):
-        b += f'<circle cx="{cx}" cy="{cy}" r="5.2" fill="#e9efd6"/>' + line(p, f"M{cx - 5.2} {cy} a5.2 5.2 0 1 0 10.4 0 a5.2 5.2 0 1 0 -10.4 0", 1.4)
-        b += f'<g fill="{INK}" opacity=".6"><circle cx="{cx - 1.6}" cy="{cy - 1}" r=".7"/><circle cx="{cx + 1.5}" cy="{cy - .6}" r=".7"/><circle cx="{cx}" cy="{cy + 1.8}" r=".7"/></g>'
-    # víčko opřené vzadu
-    lid = "M30 30 C30 14 108 12 110 28 L108 34 C90 30 50 30 32 36 Z"
-    b = f'<path d="{lid}" fill="#e9e6dd"/>' + hatch(p, lid, ".3", "x") + line(p, lid, 2) + b
-    return svg(p, b, "Ešus s plátky krkovice a okurkovým salátem")
+    # drátěné ucho (za tělem)
+    b += line(p, "M44 40 C44 10 98 10 98 40", 1.8)
+    b += line(p, "M44 40 l-3 2 M98 40 l3 2", 1.4)
+    body = "M40 40 L102 40 L102 76 C102 84 96 86 88 86 L54 86 C46 86 40 84 40 76 Z"
+    b += f'<path d="{body}" fill="#d8d8d3"/>' + hatch(p, "M84 40 L102 40 L102 76 C102 84 96 86 88 86 L84 86 Z", ".55")
+    # lesk hliníku
+    b += '<path d="M50 46 L50 80 M56 46 L56 80" stroke="#fff" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>'
+    b += line(p, body, 2.3)
+    # prolis (žlábek) kolem těla
+    b += line(p, "M40 50 C60 52 82 52 102 50", 1.1)
+    # obsah pod pootevřeným víčkem
+    b += f'<path d="M46 40 C46 30 58 28 66 32 C70 30 78 30 80 36 L80 40 Z" fill="#d9b8a8"/>' + hatch(p, "M46 40 C46 30 58 28 66 32 C70 30 78 30 80 36 L80 40 Z", ".45")
+    b += line(p, "M46 40 C46 30 58 28 66 32 C70 30 78 30 80 36", 1.7) + line(p, "M52 36 C56 33 62 33 64 35", .9)
+    b += '<circle cx="74" cy="37" r="5" fill="#e9efd6"/>' + line(p, "M69 37 a5 5 0 1 0 10 0 a5 5 0 1 0 -10 0", 1.3)
+    b += f'<g fill="{INK}" opacity=".6"><circle cx="72.5" cy="36" r=".7"/><circle cx="75.6" cy="36.4" r=".7"/><circle cx="74" cy="39" r=".7"/></g>'
+    # víčko (mělká miska) pootevřené, s plochou sklopnou rukojetí doprava
+    lid = "M40 18 L104 34 L103 41 L38 25 Z"
+    b += f'<path d="{lid}" fill="#e6e6e1"/>' + hatch(p, lid, ".3", "x") + line(p, lid, 2.1)
+    b += line(p, "M104 35.5 L129 41.8 L128 47 L103 41", 1.9)
+    b += '<circle cx="125" cy="43.6" r="1.3" fill="none" stroke="#2f2c28" stroke-width="1"/>'
+    # pára
+    b += line(p, "M30 22 C27 18 33 15 30 10 M24 30 C21 26 27 23 24 18", 1.2)
+    return svg(p, b, "Ešus s krkovicí a okurkovým salátem")
 
 
 if __name__ == "__main__":
