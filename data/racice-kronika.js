@@ -49,7 +49,7 @@
         cj: "Č. j. MNV-pivovod 23/1958",
         datum: "Došlo: 14. července 1958",
         odstavce: [
-          { nadpis: "Žadatel", ruka: "domácnost Račice č. 112" },
+          { nadpis: "Žadatel", ruka: "domácnost Račice č. 95" },
           { nadpis: "Žádám o zřízení", ruka: "přípojky pro 1 domácnost, kohout v kuchyni" },
           { nadpis: "Odůvodnění", ruka: "Tchán je u nás na návštěvě, prý do odvolání. Do hostince to má blízko, ale vrací se pozdě." },
           { nadpis: "Předpokládaný odběr", ruka: "~~5~~ 3 půllitry denně" },
