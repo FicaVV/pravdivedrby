@@ -102,6 +102,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 900; line-height: 1.
 }
 .obec-soon b { font-family: var(--font-display); font-weight: 800; font-size: 18px; color: var(--ink); }
 .obec-soon span { font-size: 15px; }
+.obec-soon .btn { align-self: flex-start; margin-top: 10px; color: var(--ink); }
 
 .obec-card { background: var(--surface); border: var(--stroke) solid var(--ink); border-radius: var(--r); overflow: hidden; }
 .obec-pic { height: 150px; background: #f7f4ec; border-bottom: var(--stroke) solid var(--ink); display: flex; justify-content: center; align-items: flex-end; }

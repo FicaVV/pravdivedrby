@@ -1163,6 +1163,35 @@
     sheet.appendChild(body);
   }
 
+  // formulář „Navrhněte další obec“: na konci okruhu i rovnou z úvodu
+  var nvSeq = 0;
+  function navrhForm(onSent) {
+    var p = "nv" + (++nvSeq) + "-";
+    var form = el("form", { class: "form" });
+    form.innerHTML = '<label for="'+p+'obec">Obec</label><input id="'+p+'obec" name="obec" required placeholder="např. Horní Dolní">' +
+      '<label for="'+p+'drb">Co se tam šušká?</label><textarea id="'+p+'drb" name="drb" placeholder="Historka, kterou znáte z hospody nebo přes plot"></textarea>' +
+      '<label for="'+p+'mail">E-mail (nepovinný)</label><input id="'+p+'mail" name="mail" type="email" placeholder="ozveme se, až okruh vznikne">' +
+      '<button class="btn btn-primary" type="submit">Odeslat návrh</button>' +
+      '<p class="draft-note">' + (SEND ? "Návrh dorazí k autorům hry. Bez signálu počká v telefonu a odešle se sám, jakmile budete online. E-mail použijeme jen k tomu, abychom se ozvali." : "V ukázce se návrh uloží jen v tomto prohlížeči.") + '</p>';
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var nv = { obec: form.querySelector("[name=obec]").value, drb: form.querySelector("[name=drb]").value, mail: form.querySelector("[name=mail]").value, at: Date.now() };
+      state.navrhy.push(nv); save(); form.reset();
+      if (SEND) { SEND.navrh(OBEC.id, nv); toast(navigator.onLine === false ? "Návrh počká v telefonu a odešle se, až chytíte signál. Díky!" : "Návrh odeslaný. Díky!"); }
+      else toast("Návrh uložený. Díky!");
+      if (onSent) onSent();
+    });
+    return form;
+  }
+  function openNavrh() {
+    var sheet = $("#navrh"); sheet.innerHTML = ""; sheet.hidden = false; sheet.scrollTop = 0;
+    sheet.appendChild(sheetHead("Navrhněte další obec", function () { closeSheet("navrh"); }));
+    var body = el("div", { class: "sheet-body" });
+    body.appendChild(el("p", { text: "Víte o obci, kde se drbe? Napište nám, kde to je a co se tam šušká. Ze zajímavých tipů uděláme další okruh." }));
+    body.appendChild(navrhForm(function () { closeSheet("navrh"); }));
+    sheet.appendChild(body);
+  }
+
   // ---------- finále ----------
   function openFinale() {
     var sheet = $("#finale"); sheet.innerHTML = ""; sheet.hidden = false; sheet.scrollTop = 0;
@@ -1188,20 +1217,7 @@
     body.appendChild(stars);
 
     body.appendChild(el("h3", { text: "Navrhněte další obec" }));
-    var form = el("form", { class: "form" });
-    form.innerHTML = '<label for="nv-obec">Obec</label><input id="nv-obec" required placeholder="např. Horní Dolní">' +
-      '<label for="nv-drb">Co se tam šušká?</label><textarea id="nv-drb" placeholder="Historka, kterou znáte z hospody nebo přes plot"></textarea>' +
-      '<label for="nv-mail">E-mail (nepovinný)</label><input id="nv-mail" type="email" placeholder="ozveme se, až okruh vznikne">' +
-      '<button class="btn btn-primary" type="submit">Odeslat návrh</button>' +
-      '<p class="draft-note">' + (SEND ? "Návrh dorazí k autorům hry. Bez signálu počká v telefonu a odešle se sám, jakmile budete online. E-mail použijeme jen k tomu, abychom se ozvali." : "V ukázce se návrh uloží jen v tomto prohlížeči.") + '</p>';
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var nv = { obec: $("#nv-obec").value, drb: $("#nv-drb").value, mail: $("#nv-mail").value, at: Date.now() };
-      state.navrhy.push(nv); save(); form.reset();
-      if (SEND) { SEND.navrh(OBEC.id, nv); toast(navigator.onLine === false ? "Návrh počká v telefonu a odešle se, až chytíte signál. Díky!" : "Návrh odeslaný. Díky!"); }
-      else toast("Návrh uložený. Díky!");
-    });
-    body.appendChild(form);
+    body.appendChild(navrhForm());
     body.appendChild(el("button", { class: "btn btn-ghost", text: "Zpět na úvod", onclick: function () { closeSheet("finale"); show("home"); renderHome(); } }));
     sheet.appendChild(body);
   }
@@ -1334,6 +1350,7 @@
     toast("Režim úprav vypnutý, značky jdou zase otevírat");
   });
   $("#btn-settings-home").addEventListener("click", openSettings);
+  $("#btn-navrh-home").addEventListener("click", openNavrh);
   $("#btn-home").addEventListener("click", function () { show("home"); renderHome(); });
   $("#btn-chronicle").addEventListener("click", openChronicle);
   $("#btn-settings").addEventListener("click", openSettings);
