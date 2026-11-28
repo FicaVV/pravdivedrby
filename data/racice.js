@@ -70,14 +70,14 @@ window.PD_OBCE.push({
       pozice: [49.277029, 16.871080], // RÚIAN, čp. 296 (sídlo SDH Račice)
       priblizne: false,
       text: [
-        "Kvůli hygienickým patáliím se nedoporučovalo, aby hasiči měli odpolední schůzi v hostinci. Přesunuli se tedy do nedaleké hasičárny. Aby neměli žízeň, propojili výčep se zbrojnicí hasičskou hadicí a cestou pivo chladili v nádrži s vodou. Mělo to ohromný úspěch. Náčelník pivovod dokonce vyhlásil za vzorný příklad socialistické spolupráce a o přípojku se brzy hlásili sousedé z celé obce.",
-        "Později se rozhořel spor, jestli dobře vychlazená desítka uhasí oheň stejně spolehlivě jako žízeň. Chlapi se vsadili a hned to šli vyzkoušet."
+        "Kvůli hygienickým patáliím se nedoporučovalo, aby hasiči měli odpolední schůzi v hostinci. Přesunuli se tedy do nedaleké hasičárny. Aby neměli žízeň, propojili výčep se zbrojnicí hasičskou hadicí a cestou pivo chladili v neckách s ledem.",
+        "Mělo to ohromný úspěch. Náčelník pivovod vyhlásil za vzorný příklad socialistické spolupráce a o přípojku se brzy hlásili sousedé z celé obce. Hostinský nestačil narážet sudy."
       ],
       // minihra (js/hry.js → haseni), syčení hadice: audio/racice/hadice.mp3
       hra: {
         typ: "haseni",
         nadpis: "Uhas hasičárnu pivem",
-        zadani: "Hasičárna hoří! Klepej na plameny a stříkej na ně pivo z hadice. Pozor: neuhašený plamen přeskočí na vedlejší okno a piva v sudu moc není.",
+        zadani: "Při třetím půllitru se rozhořel spor, jestli dobře vychlazená desítka uhasí oheň stejně spolehlivě jako žízeň. Chlapi se vsadili a jako pokusný objekt posloužila, jak jinak, sama hasičárna. Teď hoří! Klepej na plameny a stříkej na ně pivo z hadice. Neuhašený plamen přeskočí na vedlejší okno a piva v sudu moc není.",
         hotovo: "Uhašeno! Sud je prázdný, hasičárna ohořelá a sázka nerozhodnutá. Opravu si chlapi zaplatili ze svého a rok opravy vytesali do zdi, aby nezapomněli, že pivo je jen k pití. Rozhlédni se po něm venku.",
         zvuk: "audio/racice/hadice.mp3"
       }
