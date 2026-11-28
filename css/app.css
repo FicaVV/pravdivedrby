@@ -802,6 +802,16 @@ button.compass { font: inherit; color: var(--ink); cursor: pointer; padding: 0; 
 .listina .ls-razitko { position: absolute; right: 26%; bottom: 4px; width: 104px; height: 104px; border: 2.6px solid #6a4fa3; color: #6a4fa3; border-radius: 50%;
   display: grid; place-items: center; text-align: center; font-size: 10px; line-height: 1.15; font-weight: 700; opacity: .78; transform: rotate(-14deg); mix-blend-mode: multiply; pointer-events: none; }
 .listina .ls-razitko::after { content: ""; position: absolute; inset: 6px; border: 1.2px solid #6a4fa3; border-radius: 50%; }
+/* vyplněný tiskopis: pole psaná rukou, poznámka úředníka, hranaté razítko, kroužky od půllitru */
+.listina .ls-pole { border-bottom: 1px dotted #8a7f6a; padding-bottom: 2px; }
+.listina .ls-ruka { font-family: Caveat, "Segoe Print", cursive; font-weight: 700; font-size: 17px; line-height: 1.15; color: #1f4e8c; }
+.listina .ls-uredni { border-bottom: 0; margin-top: 10px; }
+.listina .ls-uredni .ls-ruka { color: #6a4fa3; font-size: 16.5px; }
+.listina .ls-obdelnik { position: absolute; left: 6%; bottom: 14px; padding: 5px 9px; border: 2.4px solid #c2341e; color: #c2341e; font-size: 12px; font-weight: 700;
+  letter-spacing: .06em; transform: rotate(7deg); opacity: .78; mix-blend-mode: multiply; pointer-events: none; white-space: nowrap; }
+.listina .ls-obdelnik::after { content: ""; position: absolute; inset: 2px; border: 1px solid #c2341e; }
+.listina .ls-krouzek { position: absolute; aspect-ratio: 1; border-radius: 50%; pointer-events: none; mix-blend-mode: multiply;
+  border: 3px solid rgba(196,150,40,.26); box-shadow: inset 0 0 0 1px rgba(196,150,40,.14), 0 0 0 1px rgba(196,150,40,.1); }
 .listina .ls-kopyto { position: absolute; left: 10px; top: 8px; width: 26px; height: 24px; fill: #6b5a3a; opacity: .55; }
 
 .listina-nahled { display: flex; gap: 12px; align-items: center; width: 100%; padding: 8px; margin: 4px 0 8px; background: rgba(255,253,248,.55);
