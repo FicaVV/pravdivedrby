@@ -709,7 +709,7 @@
       var wrap = el("div", { class: "hra-wrap" });
       var znovu = el("button", { class: "btn btn-small hra-znovu", type: "button", html: ICO_ZNOVU + "Zahrát si znovu" });
       wrap.appendChild(znovu);
-      var cur = hra(b, !!rec, function () { odemkni(); znovu.hidden = false; skip.hidden = true; });
+      var cur = ukolHlas(hra(b, !!rec, function () { odemkni(); znovu.hidden = false; skip.hidden = true; }), b.hra);
       wrap.insertBefore(cur, znovu);
       znovu.hidden = !rec;
       // Přeskočit úkol: v testovacím režimu hned, jinak až po minutě a půl hraní (kdyby to venku nešlo).
@@ -722,7 +722,7 @@
         else setTimeout(function () { if (!odemceno && wrap.isConnected) skip.hidden = false; }, 90000);
       }
       znovu.addEventListener("click", function () {
-        var n = hra(b, false, function () { znovu.hidden = false; });
+        var n = ukolHlas(hra(b, false, function () { znovu.hidden = false; }), b.hra);
         wrap.replaceChild(n, cur); cur = n; znovu.hidden = true;
         n.scrollIntoView({ behavior: "smooth", block: "start" });
       });
@@ -761,6 +761,21 @@
       poHre.appendChild(box);
     }
     sheet.appendChild(body);
+  }
+  // Karta minihry: vedle nadpisu úkolu kulaté tlačítko, které přečte nadpis a zadání nahlas.
+  // Stejné úseky (hra.nadpis, hra.zadani) namlouvá tools/namluvit.mjs, takže čte namluvený vypravěč.
+  function ukolHlas(box, h) {
+    if (!box || !h || !h.zadani || !canSpeak()) return box;
+    var k = box.querySelector(":scope > .kicker"), t = box.querySelector(":scope > h3");
+    if (!k || !t) return box;
+    var hd = el("div", { class: "ukol-hlava" });
+    box.insertBefore(hd, k);
+    hd.appendChild(el("div", {}, [k, t]));
+    var btn = el("button", { class: "icon-btn tts tts-male", type: "button", "aria-label": "Přečíst úkol nahlas", "data-label": "Přečíst úkol nahlas",
+      html: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>' });
+    btn.addEventListener("click", function () { speak([h.nadpis, h.zadani], btn); });
+    hd.appendChild(btn);
+    return box;
   }
   // Kresba tužkou (img/<obec>/*.svg). V jednosouborové ukázce jsou kresby vložené jako data URI v PD_IMG.
   function obrazekKresby(src, popis, cls) {

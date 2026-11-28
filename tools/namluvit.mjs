@@ -227,8 +227,10 @@ const segs = new Set(), modlitby = new Set();
 for (const obec of ctx.window.PD_OBCE || []) {
   for (const b of obec.body) {
     (b.text || []).forEach((t) => segs.add(norm(t)));
-    // stejné úseky jako prayerSegs/questionSegs v js/app.js
+    // stejné úseky jako prayerSegs/questionSegs/ukolHlas v js/app.js
     if (b.modlitba) b.modlitba.concat(b.modlitbaKonec || []).forEach((sl) => { segs.add(norm(lines(sl))); modlitby.add(norm(lines(sl))); });
+    // úkol minihry (nadpis + zadání): stejné úseky jako ukolHlas v js/app.js
+    if (b.hra) ["nadpis", "zadani"].forEach((k) => { if (b.hra[k]) segs.add(norm(b.hra[k])); });
     if (b.otazka) {
       if (b.predOtazkou) segs.add(norm(b.predOtazkou));
       segs.add(norm(b.otazka));

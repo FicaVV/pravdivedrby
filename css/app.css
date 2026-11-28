@@ -763,3 +763,9 @@ button.compass { font: inherit; color: var(--ink); cursor: pointer; padding: 0; 
 .listina-okno .btn { flex: none; }
 .rb-listina { margin: 10px 0 0; padding: 6px 12px; border: 2px dashed var(--ink); border-radius: 10px; font-weight: 700; background: #fbf6e8; animation: rb-text .5s .9s ease both; }
 @media (prefers-reduced-motion: reduce) { .listina-okno, .rb-listina { animation: none; } }
+
+/* předčítání úkolu: tlačítko vedle nadpisu minihry */
+.ukol-hlava { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ukol-hlava > div { display: flex; flex-direction: column; gap: 12px; }
+.icon-btn.tts-male { width: 44px; height: 44px; }
+.icon-btn.tts-male svg { width: 20px; height: 20px; }
