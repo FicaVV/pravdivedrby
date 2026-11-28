@@ -59,7 +59,7 @@ window.PD_OBCE.push({
     {
       id: 2,
       nazev: "Hasičská zbrojnice",
-      ilustrace: { obrazek: "img/racice/2-zbrojnice.svg", popis: "Hasičská zbrojnice napojená hadicí na pivní sud", mezi: [{ po: 0, src: "img/racice/2-pivovod.svg", popis: "Pivovod: hadice ze sudu v hostinci přes necky s ledem až k hasičovi s půllitrem" }] },
+      ilustrace: { obrazek: "img/racice/2-zbrojnice.svg", popis: "Hasičská zbrojnice napojená hadicí na pivní sud", mezi: [{ po: 1, src: "img/racice/2-predel-pullitr.svg", popis: "Půllitr vychlazené desítky", maly: true }, { po: 0, src: "img/racice/2-pivovod.svg", popis: "Pivovod: hadice ze sudu v hostinci přes necky s ledem až k hasičovi s půllitrem" }] },
       adresa: "Račice 296",
       pozice: [49.277029, 16.871080], // RÚIAN, čp. 296 (sídlo SDH Račice)
       priblizne: false,
@@ -80,7 +80,7 @@ window.PD_OBCE.push({
       id: 3,
       nazev: "Mateřská škola",
       // predtim: bílá školka s kaší a nápisem NA KAŠI ZÁLEŽÍ, ukazuje se, dokud hráč úkol nesplní
-      ilustrace: { obrazek: "img/racice/3-skolka.svg", predtim: "img/racice/3-skolka-bila.svg", popis: "Žlutá školka s nápisem NAŠÍ MLÁDEŽI", mezi: [{ po: 1, src: "img/racice/3-kybl.svg", popis: "Převržený kýbl s kaší" }] },
+      ilustrace: { obrazek: "img/racice/3-skolka.svg", predtim: "img/racice/3-skolka-bila.svg", popis: "Žlutá školka s nápisem NAŠÍ MLÁDEŽI", mezi: [{ po: 0, src: "img/racice/3-predel-budik.svg", popis: "Budík, na syna se zapomnělo", maly: true }, { po: 3, src: "img/racice/3-predel-stetec.svg", popis: "Štětec s červenou barvou", maly: true }, { po: 4, src: "img/racice/3-predel-barva.svg", popis: "Plechovka žluté barvy", maly: true }, { po: 1, src: "img/racice/3-kybl.svg", popis: "Převržený kýbl s kaší" }] },
       adresa: "Račice 170",
       pozice: [49.279924, 16.873720], // RÚIAN, čp. 170 (sídlo MŠ Račice-Pístovice)
       priblizne: false,
@@ -138,7 +138,7 @@ window.PD_OBCE.push({
     {
       id: 5,
       nazev: "Fotbalový stadion",
-      ilustrace: { obrazek: "img/racice/5-stadion.svg", popis: "Koza u branky a amplion s klubovou hymnou", mezi: [{ po: 1, src: "img/racice/5-amplion.svg", popis: "Amplion zasažený kamenem" }] },
+      ilustrace: { obrazek: "img/racice/5-stadion.svg", popis: "Koza u branky a amplion s klubovou hymnou", mezi: [{ po: 0, src: "img/racice/5-predel-mic.svg", popis: "Kožený fotbalový míč", maly: true }, { po: 2, src: "img/racice/5-predel-civka.svg", popis: "Cívka magnetofonového pásku", maly: true }, { po: 1, src: "img/racice/5-amplion.svg", popis: "Amplion zasažený kamenem" }] },
       adresa: "49°16'42.041\"N, 16°52'49.512\"E",
       pozice: [49.278345, 16.880420],
       priblizne: false,
@@ -170,7 +170,7 @@ window.PD_OBCE.push({
     {
       id: 6,
       nazev: "Sochy sv. Floriána a Vendelína",
-      ilustrace: { obrazek: "img/racice/6-florian.svg", popis: "Socha sv. Floriána v gumácích", mezi: [{ po: 0, src: "img/racice/6-moskvic.svg", popis: "Moskvič 402 ve smyku" }] },
+      ilustrace: { obrazek: "img/racice/6-florian.svg", popis: "Socha sv. Floriána v gumácích", mezi: [{ po: 1, src: "img/racice/6-predel-holinka.svg", popis: "Gumák", maly: true }, { po: 0, src: "img/racice/6-moskvic.svg", popis: "Moskvič 402 ve smyku" }] },
       adresa: "49°16'32.743\"N, 16°52'35.467\"E",
       pozice: [49.275762, 16.876519],
       priblizne: false,
@@ -188,7 +188,7 @@ window.PD_OBCE.push({
     {
       id: 7,
       nazev: "Sokolovna",
-      ilustrace: { obrazek: "img/racice/7-sokolovna.svg", popis: "Sokolovna", mezi: [{ po: 2, src: "img/racice/7-stany.svg", popis: "Stany na loukách za vsí" }] },
+      ilustrace: { obrazek: "img/racice/7-sokolovna.svg", popis: "Sokolovna", mezi: [{ po: 1, src: "img/racice/7-predel-kruhy.svg", popis: "Gymnastické kruhy", maly: true }, { po: 2, src: "img/racice/7-stany.svg", popis: "Stany na loukách za vsí" }] },
       adresa: "Račice 44",
       pozice: [49.275736, 16.874337], // RÚIAN, čp. 44
       priblizne: false,
@@ -207,7 +207,7 @@ window.PD_OBCE.push({
     {
       id: 8,
       nazev: "Obecní úřad",
-      ilustrace: { obrazek: "img/racice/8-urad.svg", popis: "Místní národní výbor", mezi: [{ po: 0, src: "img/racice/8-kocarky.svg", popis: "Tři kočárky" }] },
+      ilustrace: { obrazek: "img/racice/8-urad.svg", popis: "Místní národní výbor", mezi: [{ po: 1, src: "img/racice/8-predel-razitko.svg", popis: "Úřední razítko Schváleno", maly: true }, { po: 2, src: "img/racice/8-predel-dudlik.svg", popis: "Dva dudlíky", maly: true }, { po: 0, src: "img/racice/8-kocarky.svg", popis: "Tři kočárky" }] },
       adresa: "Račice 72",
       pozice: [49.275929, 16.872666], // RÚIAN, čp. 72 (oficiální adresa OÚ)
       priblizne: false,
