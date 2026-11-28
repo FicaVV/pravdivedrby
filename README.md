@@ -106,13 +106,14 @@ Počítadlo je odhad z naší strany; skutečnou spotřebu ukazuje Google Cloud 
 Bod má jako úkol `hra: { typ: "dojeni", klepnuti, nadpis, zadani, hotovo, meceni: [mp3…] }`.
 Koza je `img/racice/1-dojeni-koza.svg` (celá, hlavou k hráči; hlavu zepředu dokreslil `python3 tools/koza-hlava.py`), vemeno, vědro a mléko kreslí a animuje `js/app.js`.
 Koza zamečí při chybě (náhodně jedna z nahrávek v `meceni`, pokaždé trochu jinou výškou) zavrtí hlavou a kopne zadní nohou (výřezy DJ_HLAVA a DJ_NOHA z obrázku); scéna se nehýbe.
-Trefa do struku cákne čurek do vědra (syntetizovaný zvuk, s plnějším vědrem hlubší).
+Trefa do struku cákne čurek do vědra (nahrávka `audio/zvuky/dojeni-1.mp3` a `-2.mp3` se střídají, s plnějším vědrem hlouběji).
 Po 2., 4. a 6. podojení přiběhnou k vědru kočky (rezavá, černobílá a šedé koťátko, `DJ_KOCKY` v `js/app.js`,
 kreslené přímo v kódu). Mrkají, vrtí ocasem a leknou se, když koza kopne. Na konci hráč klepne na kočku, ta dostane
 cák mléka, zkřiví se („Fuj, hořké!“) a všechny utečou; teprve pak se kapitola zapíše. Když hráč 9 s neklepne,
-rezavá si lízne z vědra sama. Zvuky koček jsou syntetizované; nahrávky jde doplnit přes
+rezavá si lízne z vědra sama. Zvuky koček jsou nahrávky z Pixabay, nastavené přes
 `hra.kocky = { mnau: [mp3 pro každou kočku], vyska: [rychlost přehrání pro každou kočku], fuj: mp3 }` (soubory přidat i do `SHELL` v `sw.js`).
 Nahrávky kozy jsou CC0 od uživatele Kinoton z Freesound, přehled licencí je v `audio/racice/LICENSE.md`.
+Když se nahrávka nenačte, hra zvuk syntetizuje ve Web Audiu.
 
 ## Minihry na ostatních stanovištích
 
@@ -124,9 +125,9 @@ Ostatní minihry jsou v `js/hry.js` (styly v `css/hry.css`), bod je zapne přes 
 | Školka | `kase` | prstem stírá kaši z bílé školky a natírá ji na žluto, nápis NA KAŠI ZÁLEŽÍ se mění na NAŠÍ MLÁDEŽI | `audio/racice/umyvani.mp3` (hraje, dokud se prst hýbe) |
 | Kříž | `svicka` (`pred: true`) | škrtne sirkou a zapálí svíčku, pak se odemkne modlitba; kapitola se zapíše a razítko bouchne až po dočtení modlitby (nebo po „Amen. Zapsat do kroniky“) | `audio/racice/sirka.mp3` (škrtnutí sirky) |
 | Stadion | `amplion` | tahem prstu nahoru hází kameny na 3 ampliony, každý zásah hymnu ztiší a rozladí | `audio/racice/hymna-kdo-je-tady-doma.mp3` (ve smyčce, dokud nejsou ampliony zmlklé) |
-| Sochy | `gumaky` | přetahuje kusy rozbitého odlitku na obrys boty; kus stačí pustit zhruba na místo (tolerance `SNAP`) | syntetizovaný |
-| Sokolovna | `kruhy` | v rohu obrázku kmitá ručička tachometru, klepnutí do obrázku ve chvíli, kdy je v zeleném (obrázek se orámuje zeleně), = další prvek sestavy; klepnutí platí i chvilku po výjezdu ze zeleného a po dvou chybách se pole rozšíří | syntetizovaný |
-| Úřad | `vynos` | kamera najede na každý ze 7 hraničních kamenů, klepnutím ve chvíli, kdy je síla úderu v zeleném, kámen zatluče (ve žlutém zajede méně); hranice se dotahuje mezi kameny, pak orazítkuje a podepíše výnos | syntetizovaný |
+| Sochy | `gumaky` | přetahuje kusy rozbitého odlitku na obrys boty; kus stačí pustit zhruba na místo (tolerance `SNAP`) | efekty z `audio/zvuky/` |
+| Sokolovna | `kruhy` | v rohu obrázku kmitá ručička tachometru, klepnutí do obrázku ve chvíli, kdy je v zeleném (obrázek se orámuje zeleně), = další prvek sestavy; klepnutí platí i chvilku po výjezdu ze zeleného a po dvou chybách se pole rozšíří | efekty z `audio/zvuky/` |
+| Úřad | `vynos` | kamera najede na každý ze 7 hraničních kamenů, klepnutím ve chvíli, kdy je síla úderu v zeleném, kámen zatluče (ve žlutém zajede méně); hranice se dotahuje mezi kameny, pak orazítkuje a podepíše výnos | efekty z `audio/zvuky/` |
 
 Minihra je úkolem stanoviště: po dohrání se kapitola zapíše do kroniky a bouchne razítko. Otázky s možnostmi
 hra už nemá (kód je pořád umí přes `otazka`, `moznosti`, `answer`, `napoveda`). V testovacím režimu je nad hrou tlačítko **Přeskočit úkol** (testovací režim se ukládá v každém zařízení zvlášť, v telefonu ho zapněte v Nastavení). Pod dohranou hrou je
@@ -134,7 +135,11 @@ hra už nemá (kód je pořád umí přes `otazka`, `moznosti`, `answer`, `napov
 
 Zvuk `hra.zvuk` je MP3, které se načte do Web Audia (jde pak přehrávat úryvky a přes sebe). Musí být v `SHELL`
 v `sw.js`, aby hrálo offline. Když se nenačte (třeba v jednosouborové ukázce), hra použije syntetický zvuk.
-Ostatní zvuky se syntetizují ve Web Audio. Kresby používají obrázky stanovišť, nové kresby (svíčka, ampliony, formy na gumáky, kruhy, jesle, plánek, výnos)
+Ostatní efekty (zvoneček, lupnutí, žuchnutí, cvaknutí, tužka, syčení, buben, hod, zásah amplionu, fanfára na konci hry,
+razítko v kronice) jsou krátké nahrávky v `audio/zvuky/` (Freesound, CC0, přehled v `audio/zvuky/LICENSE.md`),
+seznam je v `NAHR` v `js/hry.js`. Nahrávky jsou oříznuté, mono a hlasitostně sjednocené; každý
+efekt má v kódu syntetickou zálohu pro chvíli, než se nahrávka načte. Nové zvuky jde najít workflow **Najít zvuky**
+(dotazy v `tools/zvuky.json`, odkazy se vypíšou do souhrnu běhu). Kresby používají obrázky stanovišť, nové kresby (svíčka, ampliony, formy na gumáky, kruhy, jesle, plánek, výnos)
 jsou přímo v kódu.
 
 Školka má dvě kresby: `3-skolka-bila.svg` (bílá, kaše, NA KAŠI ZÁLEŽÍ) se ukazuje, dokud úkol není splněný
@@ -256,7 +261,7 @@ s indexem `po` (0 = za první odstavec). Nová kresba se musí přidat i do sezn
 
 Logika je v `js/kronika.js`, nastavení stanovišť v `data/racice-kronika.js` (doplňuje body z `data/racice.js` podle `id`).
 
-- **Razítka.** Po dokončení stanoviště se přes obrazovku „bouchne“ razítko (animace, zvuk složený ve WebAudio, vibrace)
+- **Razítka.** Po dokončení stanoviště se přes obrazovku „bouchne“ razítko (animace, nahrávka `audio/zvuky/razitko.mp3`, vibrace)
   s názvem místa. Zůstane 6,5 s (klepnutím zmizí dřív) a objeví se v kronice v řadě razítek a u kapitoly. Kresby `img/racice/razitko-1…8.svg` (tužka + žlutá) vyrábí
   `node tools/kronika-kresby.mjs`; ikony jsou převzaté z návrhů razítek.
 - **Kde je koza?** (teď vypnuté, zapíná se `hledatKozu: true` u obce v `data/racice.js`) V hlavní kresbě každého stanoviště je schovaná strakatá koza (`img/racice/koza-schovana.svg`,

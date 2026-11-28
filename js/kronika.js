@@ -132,7 +132,16 @@
       return el("img", { class: cls || "razitko", src: url(b.razitko), alt: "Razítko: zapsáno " + b.id, decoding: "async" });
     }
     var actx = null;
+    // Bouchnutí razítka: nahrávka (Freesound, CC0, audio/zvuky/LICENSE.md), když se nepřehraje, syntéza.
     function zvukRazitka() {
+      try {
+        var a = new Audio("audio/zvuky/razitko.mp3"); a.volume = 0.9;
+        var p = a.play();
+        if (p && p.catch) { p.catch(synRazitka); return; }
+        return;
+      } catch (e) { synRazitka(); }
+    }
+    function synRazitka() {
       try {
         var AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
         actx = actx || new AC(); if (actx.state === "suspended") actx.resume();

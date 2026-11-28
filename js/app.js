@@ -1002,8 +1002,12 @@
     return djAudio;
   }
   // Čurek mléka do vědra: krátký šum přes pásmovou propust + cinknutí; čím plnější vědro, tím hlubší.
-  var djNoise = null;
+  // Nahrávka (Freesound, CC0, audio/zvuky/LICENSE.md): dva úryvky se střídají, výška klesá s plnějším vědrem.
+  // Syntéza pod tím je záloha, než se nahrávka načte.
+  var djNoise = null, DJ_STRIK = ["audio/zvuky/dojeni-1.mp3", "audio/zvuky/dojeni-2.mp3"], djStrikK = 0;
   function djSquirt(full) {
+    djStrikK = 1 - djStrikK;
+    if (djZvuk(DJ_STRIK[djStrikK], 1.12 - 0.22 * full + Math.random() * 0.06, 0.9)) return;
     var c = djCtx(); if (!c) return;
     if (!djNoise) {
       djNoise = c.createBuffer(1, Math.floor(c.sampleRate * 0.4), c.sampleRate);
@@ -1257,7 +1261,7 @@
     kTaps.forEach(function (b, i) { b.addEventListener("click", function () { djCtx(); ochutnej(i, false); }); });
     function milk(side) {
       if (n >= need || lock) return;
-      djLoad(h.meceni);
+      djLoad((h.meceni || []).concat(DJ_STRIK));
       tip.hidden = true;
       if (side !== want) {
         // vedle: koza ucukne, vědro se zhoupne a kus mléka vyšplíchne
@@ -1285,7 +1289,7 @@
     }
     taps.forEach(function (t, k) { t.addEventListener("click", function () { milk(k); }); });
     if (hotovo) svg.classList.add("mee");
-    else djLoad(h.meceni);
+    else djLoad((h.meceni || []).concat(DJ_STRIK));
     paint();
     return box;
   }
