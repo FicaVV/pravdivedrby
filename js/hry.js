@@ -170,11 +170,17 @@
     fanfare: { src: "audio/zvuky/fanfara.mp3", gain: 0.8 },
     // jen nahrávky (dřív tón přímo ve hře)
     zasah: { src: "audio/zvuky/zasah.mp3", gain: 1, vary: 0.08 },
-    dopad: { src: "audio/zvuky/zbuch.mp3", gain: 0.35, rate: 1.3, vary: 0.1 }
+    dopad: { src: "audio/zvuky/zbuch.mp3", gain: 0.35, rate: 1.3, vary: 0.1 },
+    vzplanuti: { src: "audio/zvuky/vzplanuti.mp3", gain: 0.6, vary: 0.15 },
+    sud: { src: "audio/zvuky/sud.mp3", gain: 0.8 },
+    praskani: { src: "audio/zvuky/praskani.mp3" } // smyčka, hraje ji hasičárna sama (ne přes SFX)
   };
   var ZALOHA = {
     zasah: function () { tone({ f: 880, to: 300, dur: 0.35, gain: 0.18, type: "square" }); },
-    dopad: function () { tone({ f: 180, to: 90, dur: 0.08, gain: 0.25, type: "triangle" }); }
+    dopad: function () { tone({ f: 180, to: 90, dur: 0.08, gain: 0.25, type: "triangle" }); },
+    vzplanuti: function () { noise({ f: 300, to: 900, q: 0.7, dur: 0.4, gain: 0.12, att: 0.05 }); },
+    sud: function () { noise({ type: "lowpass", f: 260, dur: 1.1, gain: 0.35, att: 0.15 }); },
+    praskani: function () {}
   };
   Object.keys(NAHR).forEach(function (k) {
     var n = NAHR[k], syn = SFX[k] || ZALOHA[k];
@@ -253,12 +259,21 @@
     var NOZ = { x: 150, y: 95 };
     var VB = [20, 40, 150, 112.5]; // přiblížení na zbrojnici, ať se na telefonu líp trefuje
     var svg = '<svg viewBox="' + VB.join(" ") + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Hořící hasičská zbrojnice a sud piva s hadicí">' +
-      defs(P) + backdrop("img/racice/2-zbrojnice.svg") +
+      defs(P, '<radialGradient id="' + P + 'saze" cx=".5" cy=".75" r=".6"><stop offset="0" stop-color="#2f2c28" stop-opacity=".8"/>' +
+        '<stop offset=".6" stop-color="#3a3631" stop-opacity=".45"/><stop offset="1" stop-color="#3a3631" stop-opacity="0"/></radialGradient>') +
+      backdrop("img/racice/2-zbrojnice.svg") +
       // proudnice napojená na sud
       ln(P, "M168 108 C166 100 160 97 154 96.5", 2.4) +
       '<path d="M146 93 L155 94.5 L154.4 98.6 L145.6 97.4 Z" fill="#e9e5db"/>' + ln(P, "M146 93 L155 94.5 L154.4 98.6 L145.6 97.4 Z", 1.4) +
       F.map(function (p, k) {
         return '<g class="hs-fire" data-k="' + k + '" transform="translate(' + p[0] + ' ' + p[1] + ') scale(1.35)">' +
+          // po uhašení: saze nad oknem, kaluž pivní pěny a slabý kouř
+          '<g class="hs-saze"><ellipse cx="0" cy="-12" rx="8" ry="13" fill="url(#' + P + 'saze)" filter="url(#' + P + 'w2)"/>' +
+            ln(P, "M-4 -3 C-5 -9 -3 -14 -4 -19 M0 -2 C1 -8 -1 -15 1 -21 M4 -3 C5 -9 3 -13 4 -17", 0.6, ' opacity=".55"') + '</g>' +
+          '<g class="hs-kaluz"><path d="M-7 1.2 C-6 -0.6 -2 -0.4 0 0 C3 -0.6 7 -0.4 7.5 1.2 C5 2.6 -5 2.6 -7 1.2 Z" fill="#fff6d6"/>' +
+            ln(P, "M-7 1.2 C-6 -0.6 -2 -0.4 0 0 C3 -0.6 7 -0.4 7.5 1.2 C5 2.6 -5 2.6 -7 1.2 Z", 0.5) +
+            '<g fill="#fffdf7" stroke="' + INK + '" stroke-width=".35"><circle cx="-3" cy="0" r="1"/><circle cx="2" cy="-0.3" r="1.2"/><circle cx="5" cy="0.4" r=".7"/></g></g>' +
+          '<g class="hs-dym" fill="#b8b2a6"><circle cx="-1" cy="-14" r="2.6"/><circle cx="1" cy="-14" r="3"/><circle cx="0" cy="-14" r="2.2"/></g>' +
           '<g class="hs-smoke" fill="#b8b2a6" opacity="0"><circle cx="-2" cy="-6" r="3"/><circle cx="2" cy="-11" r="3.6"/><circle cx="-1" cy="-17" r="4"/></g>' +
           '<g class="hs-fl" style="animation-delay:-' + (k * 0.17).toFixed(2) + 's">' +
             '<path d="' + flame + '" fill="#f6dcc9"/><path d="' + flame + '" fill="url(#' + P + 'red)" opacity=".9"/>' +
@@ -270,6 +285,13 @@
       '<g class="hs-beer"><path class="hs-jet" pathLength="100" stroke="#c99400" stroke-width="3" fill="none" stroke-linecap="round"/>' +
         '<path class="hs-jet" pathLength="100" stroke="#eeb33b" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>' +
       '<g class="hs-foam" fill="#fffdf7" stroke="' + INK + '" stroke-width=".5"><circle r="2.2"/><circle r="1.8"/><circle r="1.6"/><circle r="1.3"/></g>' +
+      // nový sud: přikutálí se zprava, když dojde pivo
+      '<g transform="translate(144 129)"><g class="hs-sud"><g class="hs-sud-in">' +
+        '<circle r="10" fill="#e3c79a"/><circle r="10" fill="url(#' + P + 'x)" opacity=".35"/>' +
+        ln(P, "M0 -10 A10 10 0 1 1 -.1 -10 Z", 1.4) + ln(P, "M0 -7.4 A7.4 7.4 0 1 1 -.1 -7.4 Z", 0.9) +
+        ln(P, "M-7 -3 L7 -3 M-7.4 1 L7.4 1 M-6 5 L6 5", 0.6) +
+        '<circle cx="0" cy="-5" r="1.4" fill="#5b5750"/>' +
+      '</g></g></g>' +
       '</svg>';
     var g = shell(b, hotovo, { svg: svg, tip: "Klepej na plameny", label: "Hořící zbrojnice" });
     g.onDone(onDone);
@@ -278,7 +300,10 @@
     // a přiškrcený plamen se zase rozhoří. Piva je v sudu omezeně; když dojde, hostinský přivalí nový sud.
     var BEER = 16, SPREAD = 3000, REGROW = 2600;
     var beerLeft = BEER, started = false, refilling = false, timer = null, lastHit = F.map(function () { return 0; });
-    var hp = F.map(function (p, k) { return hotovo ? 0 : (k === 0 || k === 2 || k === 3 || k === 5) ? HP : 0; });
+    var START = [0, 2, 3, 5];
+    var hp = F.map(function (p, k) { return hotovo ? 0 : START.indexOf(k) >= 0 ? HP : 0; });
+    var ohorelo = F.map(function (p, k) { return START.indexOf(k) >= 0; }); // tady zůstanou saze
+    var sud = g.svg.querySelector(".hs-sud"), praskani = null;
     var fires = g.svg.querySelectorAll(".hs-fire");
     var jets = g.svg.querySelectorAll(".hs-jet"), beer = g.svg.querySelector(".hs-beer"), foam = g.svg.querySelector(".hs-foam");
     // ukazatel piva v sudu (vpravo nahoře)
@@ -295,12 +320,20 @@
     function paint() {
       Array.prototype.forEach.call(fires, function (f, k) {
         f.setAttribute("data-hp", hp[k]);
+        if (hp[k] > 0) ohorelo[k] = true;
+        f.classList.toggle("ohorele", ohorelo[k] && hp[k] === 0);
         var fl = f.querySelector(".hs-fl"); fl.style.transform = hp[k] === HP ? "" : hp[k] ? "scale(.55)" : "scale(0)";
         btns[k].disabled = g.finished || hp[k] === 0;
       });
       var r = beerLeft / BEER;
       level.setAttribute("y", f1(44 + 34 * (1 - r))); level.setAttribute("height", f1(34 * r));
       gauge.classList.toggle("low", beerLeft <= 3);
+      // praskání ohně: čím víc plamenů, tím hlasitěji
+      if (praskani) {
+        var c = ac(), v = g.finished ? 0 : 0.15 + 0.85 * burning() / F.length;
+        if (c) praskani.gain.gain.setTargetAtTime(v * 0.7, c.currentTime, 0.25);
+        if (g.finished) { praskani.stop(); praskani = null; }
+      }
     }
     function sprayTo(tx, ty) {
       var mx = (NOZ.x + tx) / 2, my = Math.min(NOZ.y, ty) - 30;
@@ -321,7 +354,15 @@
       if (beerLeft <= 0) {
         refilling = true;
         g.say("Sud je prázdný! Hostinský valí nový, a oheň zatím nečeká.");
-        setTimeout(function () { refilling = false; beerLeft = BEER; paint(); if (!g.finished) g.say("Nový sud je napíchnutý. Šetři pivem!"); }, 2600);
+        // hostinský přikutálí nový sud, narazí ho a teprve pak teče
+        setTimeout(function () { sud.classList.remove("pryc"); sud.classList.add("vali"); SFX.sud(); }, 300);
+        setTimeout(function () { SFX.thump(0, false, { gain: 0.6 }); }, 1500);
+        setTimeout(function () { SFX.tick(0, false, { rate: 0.8 }); setTimeout(function () { SFX.tick(0, false, { rate: 0.7 }); }, 160); }, 2050);
+        setTimeout(function () {
+          refilling = false; beerLeft = BEER; paint();
+          sud.classList.remove("vali"); sud.classList.add("pryc");
+          if (!g.finished) g.say("Nový sud je naražený. Šetři pivem!");
+        }, 2600);
       }
       return true;
     }
@@ -329,10 +370,12 @@
       if (started || hotovo) return;
       started = true;
       timer = setInterval(tick, 400);
+      praskani = sample(NAHR.praskani.src, { loop: true, gain: 0.0001, fadeIn: 0.01 });
+      paint();
     }
     var lastSpread = 0;
     function tick() {
-      if (g.finished || !g.box.isConnected) { clearInterval(timer); return; }
+      if (g.finished || !g.box.isConnected) { clearInterval(timer); if (praskani) { praskani.stop(); praskani = null; } return; }
       var now = performance.now(); if (!lastSpread) lastSpread = now;
       // přiškrcený plamen se po chvíli znovu rozhoří
       hp.forEach(function (x, k) { if (x > 0 && x < HP && now - lastHit[k] > REGROW) { hp[k] = HP; paint(); } });
@@ -348,7 +391,7 @@
       var j = cand[Math.floor(Math.random() * cand.length)];
       hp[j] = HP; lastHit[j] = now;
       restart(fires[j], "puff");
-      noise({ f: 300, to: 900, q: 0.7, dur: 0.4, gain: 0.12, att: 0.05 }); // vzplanutí
+      SFX.vzplanuti();
       g.say("Oheň přeskočil! Hoří už " + mist(burning()) + ".");
       paint();
     }

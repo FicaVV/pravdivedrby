@@ -29,6 +29,22 @@
 @keyframes hs-fade { 0% { opacity: 0; } 15% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }
 
 .hs-level { transition: y .3s, height .3s; }
+/* po uhašení: saze, kaluž pěny a kouř; sud od hostinského */
+.hs-saze, .hs-kaluz { opacity: 0; transition: opacity 1.2s ease-out .25s; }
+.hs-fire.ohorele .hs-saze { opacity: .9; }
+.hs-fire.ohorele .hs-kaluz { opacity: 1; }
+.hs-dym circle { opacity: 0; transform-box: fill-box; transform-origin: 50% 50%; }
+.hs-fire.ohorele .hs-dym circle { animation: hs-dym 3.2s ease-out infinite; }
+.hs-fire.ohorele .hs-dym circle:nth-child(2) { animation-delay: 1.07s; }
+.hs-fire.ohorele .hs-dym circle:nth-child(3) { animation-delay: 2.13s; }
+@keyframes hs-dym { 0% { opacity: 0; transform: translate(0, 0) scale(.6); } 20% { opacity: .55; } 100% { opacity: 0; transform: translate(4px, -16px) scale(1.7); } }
+.hs-sud { translate: 40px 0; opacity: 0; }
+.hs-sud-in { transform-box: fill-box; transform-origin: 50% 50%; }
+.hs-sud.vali { opacity: 1; animation: hs-sud-x 1.2s cubic-bezier(.25, .7, .4, 1) both; }
+.hs-sud.vali .hs-sud-in { animation: hs-sud-r 1.2s cubic-bezier(.25, .7, .4, 1) both; }
+.hs-sud.pryc { translate: 0 0; opacity: 0; transition: opacity .6s; }
+@keyframes hs-sud-x { from { translate: 40px 0; } 88% { translate: -1.5px 0; } to { translate: 0 0; } }
+@keyframes hs-sud-r { from { transform: rotate(0); } to { transform: rotate(-250deg); } }
 .hs-gauge.low .hs-level { fill: #c2341e; animation: hs-low .6s ease-in-out infinite alternate; }
 @keyframes hs-low { to { opacity: .45; } }
 
@@ -116,7 +132,7 @@
 @keyframes vy-pop { 0% { opacity: 0; } 30% { opacity: 1; } }
 
 @media (prefers-reduced-motion: reduce) {
-  .hs-fl > *, .sv-fl, .hs-fire.puff .hs-smoke, .ks-spark, .am-note { animation: none; }
+  .hs-fl > *, .sv-fl, .hs-fire.puff .hs-smoke, .hs-fire.ohorele .hs-dym circle, .hs-sud.vali, .hs-sud.vali .hs-sud-in, .ks-spark, .am-note { animation: none; }
   .ks-top { transition: opacity .2s; }
 }
 

@@ -65,7 +65,7 @@ window.PD_OBCE.push({
     {
       id: 2,
       nazev: "Hasičská zbrojnice",
-      ilustrace: { obrazek: "img/racice/2-pivovod.svg", popis: "Pivovod: hadice ze sudu v hostinci přes necky s ledem až k hasičovi s půllitrem", mezi: [{ po: 1, src: "img/racice/2-predel-pullitr.svg", popis: "Půllitr vychlazené desítky", maly: true }] },
+      ilustrace: { obrazek: "img/racice/2-pivovod.svg", popis: "Pivovod: hadice ze sudu v hostinci přes necky s ledem až k hasičovi s půllitrem", mezi: [{ po: 0, src: "img/racice/2-predel-prilba.svg", popis: "Hasičská přilba", maly: true }, { po: 1, src: "img/racice/2-predel-pullitr.svg", popis: "Půllitr vychlazené desítky", maly: true }] },
       adresa: "Račice 296",
       pozice: [49.277029, 16.871080], // RÚIAN, čp. 296 (sídlo SDH Račice)
       priblizne: false,
