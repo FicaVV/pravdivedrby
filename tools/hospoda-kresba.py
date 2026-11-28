@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Hlavní kresba zápisu 1: hostinec U Pastorku a za plotem malá koza hostinského.
+"""Hlavní kresba zápisu 1: hostinec (v roce 1958 ještě bez jména U Pastorku) a za plotem malá koza hostinského.
 
 python3 tools/hospoda-kresba.py  →  img/racice/1-hospoda.svg
 Kozu bere z img/racice/1-koza.svg (bez pozadí, trávy a plotu), zmenší ji a postaví za vlastní plaňkový plot.
@@ -49,7 +49,6 @@ b.append(line("M14 126 L126 126", 1.2))
 # štít s nápisem
 b.append(shape("M30 76 L110 76 L110 90 L30 90 Z", "#fff", 1.8))
 b.append(f'<text x="70" y="86.6" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="900" font-size="8.4" letter-spacing=".6" fill="{INK}">HOSTINEC</text>')
-b.append(f'<text x="70" y="98.5" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-style="italic" font-weight="700" font-size="6" fill="{INK}">U Pastorku</text>')
 # okna s křížem
 for x in (22, 100):
     b.append(shape(f"M{x} 98 L{x + 18} 98 L{x + 18} 118 L{x} 118 Z", "#e9e5db", 2, "h1", ".45"))
@@ -78,7 +77,7 @@ b.append(f'<g transform="translate(104 57) scale(.55)">{telo}</g>')
 b.append(line("M4 134 L196 134", 1.8))
 
 svg = (f'<svg data-barvy="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150" role="img" '
-       f'aria-label="Hostinec U Pastorku, za plotem se pase koza hostinského">{defs}{"".join(b)}</svg>\n')
+       f'aria-label="Hostinec, za plotem se pase koza hostinského">{defs}{"".join(b)}</svg>\n')
 cesta = os.path.join(ROOT, "img/racice/1-hospoda.svg")
 open(cesta, "w", encoding="utf-8").write(svg)
 print(cesta)

@@ -29,7 +29,7 @@ window.PD_OBCE.push({
     {
       id: 1,
       nazev: "Hospoda U Pastorku",
-      ilustrace: { obrazek: "img/racice/1-hospoda.svg", popis: "Hostinec U Pastorku, za plotem se pase koza hostinského",
+      ilustrace: { obrazek: "img/racice/1-hospoda.svg", popis: "Hostinec, za plotem se pase koza hostinského",
         // malé kresby jednoho předmětu mezi odstavci (maly: true), vyrábí python3 tools/predely-kresby.py
         mezi: [
           { po: 1, src: "img/racice/1-predel-kopriva.svg", popis: "Kopřiva", maly: true },
@@ -41,7 +41,7 @@ window.PD_OBCE.push({
       priblizne: false,
       text: [
         "Otevíráme obecní kroniku Račic na létě roku 1958. Právě tady začínají události, které o dva roky později vedly ke sloučení Račic a Pístovic.",
-        "Všechno začalo docela nevinně. Svítilo slunce a ve vsi byl klid. Jen koza hostinského se u plotu za hospodou přejedla kopřiv. Nateklo jí vemeno a mléko v něm zhořklo.",
+        "Všechno začalo docela nevinně. Svítilo slunce a ve vsi byl klid. Jen koza hostinského se u plotu za hostincem přejedla kopřiv. Nateklo jí vemeno a mléko v něm zhořklo.",
         "Vinou hospodářské neobratnosti to hořké mléko přesto skončilo v bramborové kaši. A ta se ten den podávala k oblíbené uzené krkovici. Oběd byl rázem nepoživatelný. Někteří hosté si stěžovali hned. Jiní neodolali vůni uzeného a ozvali se až po výplachu žaludku.",
         "Na místo dorazil okresní hygienik. Mával protokolem a hrozil všem okolo. Nakonec si jako polehčující okolnost nechal do ešusu nabrat čtyři poctivé plátky krkovice a pořádnou dávku okurkového salátu. Kaši si nevzal."
       ],
