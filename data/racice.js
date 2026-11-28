@@ -65,12 +65,12 @@ window.PD_OBCE.push({
     {
       id: 2,
       nazev: "Hasičská zbrojnice",
-      ilustrace: { obrazek: "img/racice/2-zbrojnice.svg", popis: "Hasičská zbrojnice napojená hadicí na pivní sud", mezi: [{ po: 1, src: "img/racice/2-predel-pullitr.svg", popis: "Půllitr vychlazené desítky", maly: true }, { po: 0, src: "img/racice/2-pivovod.svg", popis: "Pivovod: hadice ze sudu v hostinci přes necky s ledem až k hasičovi s půllitrem" }] },
+      ilustrace: { obrazek: "img/racice/2-pivovod.svg", popis: "Pivovod: hadice ze sudu v hostinci přes necky s ledem až k hasičovi s půllitrem", mezi: [{ po: 1, src: "img/racice/2-predel-pullitr.svg", popis: "Půllitr vychlazené desítky", maly: true }] },
       adresa: "Račice 296",
       pozice: [49.277029, 16.871080], // RÚIAN, čp. 296 (sídlo SDH Račice)
       priblizne: false,
       text: [
-        "Kvůli hygienickým patáliím se nedoporučovalo, aby hasiči měli odpolední schůzi v hostinci. Přesunuli se tedy do nedaleké hasičárny. Aby neměli žízeň, propojili výčep se zbrojnicí hasičskou hadicí a cestou pivo chladili v nádrži s vodou. Náčelník to zařízení prohlásil za největší technické dílo v obci od zavedení rozhlasu.",
+        "Kvůli hygienickým patáliím se nedoporučovalo, aby hasiči měli odpolední schůzi v hostinci. Přesunuli se tedy do nedaleké hasičárny. Aby neměli žízeň, propojili výčep se zbrojnicí hasičskou hadicí a cestou pivo chladili v nádrži s vodou. Mělo to ohromný úspěch. Náčelník pivovod dokonce vyhlásil za vzorný příklad socialistické spolupráce a o přípojku se brzy hlásili sousedé z celé obce.",
         "Později se rozhořel spor, jestli dobře vychlazená desítka uhasí oheň stejně spolehlivě jako žízeň. Chlapi se vsadili a hned to šli vyzkoušet."
       ],
       // minihra (js/hry.js → haseni), syčení hadice: audio/racice/hadice.mp3
