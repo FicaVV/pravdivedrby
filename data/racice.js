@@ -76,9 +76,9 @@ window.PD_OBCE.push({
       // minihra (js/hry.js → haseni), syčení hadice: audio/racice/hadice.mp3
       hra: {
         typ: "haseni",
-        nadpis: "Uhas hasičárnu pivem",
-        zadani: "Při třetím půllitru se rozhořel spor, jestli dobře vychlazená desítka uhasí oheň stejně spolehlivě jako žízeň. Chlapi se vsadili a jako pokusný objekt posloužila, jak jinak, sama hasičárna. Teď hoří! Klepej na plameny a stříkej na ně pivo z hadice. Neuhašený plamen přeskočí na vedlejší okno a piva v sudu moc není.",
-        hotovo: "Uhašeno! Sud je prázdný, hasičárna ohořelá a sázka nerozhodnutá. Opravu si chlapi zaplatili ze svého a rok opravy vytesali do zdi, aby nezapomněli, že pivo je jen k pití. Rozhlédni se po něm venku.",
+        nadpis: "Voda, nebo pivo?",
+        zadani: "Při třetím půllitru se rozhořel spor, jestli dobře vychlazená desítka uhasí oheň stejně spolehlivě jako žízeň. Chlapi se vsadili a jako pokusný objekt posloužila, jak jinak, sama hasičárna. Nejdřív ji uhas vodou z cisterny, pak ji chlapi zapálí znovu a hasí se pivem z hadice. Rozhodne čas. Neuhašený plamen přeskočí na vedlejší okno a piva v sudu moc není.",
+        hotovo: "Hasičárna je ohořelá a sud prázdný. Opravu si chlapi zaplatili ze svého a rok opravy vytesali do zdi, aby nezapomněli, že pivo je jen k pití. Rozhlédni se po něm venku.",
         zvuk: "audio/racice/hadice.mp3"
       }
     },

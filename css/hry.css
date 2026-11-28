@@ -19,6 +19,11 @@
 .hs-fl > * { animation: hs-flick .5s ease-in-out infinite alternate; transform-box: fill-box; transform-origin: 50% 100%; }
 .hs-fire.puff .hs-smoke { animation: hs-smoke 1.1s ease-out; }
 .hs-beer { opacity: 0; }
+.hs-jet-a { stroke: #c99400; } .hs-jet-b { stroke: #eeb33b; }
+.hs-voda .hs-jet-a { stroke: #4f86c6; } .hs-voda .hs-jet-b { stroke: #bcd6ee; }
+.hs-proud-voda { display: none; } .hs-voda .hs-proud-voda { display: inline; } .hs-voda .hs-proud-pivo { opacity: .35; }
+.hs-voda .hs-level { fill: #4f86c6; }
+.hs-voda .hs-kaluz > path:first-child { fill: #dcebf6; }
 .hs-beer.go { animation: hs-fade .55s ease-out; }
 .hs-beer.go .hs-jet { stroke-dasharray: 100; animation: hs-jet .3s ease-out both; }
 .hs-foam { opacity: 0; }
