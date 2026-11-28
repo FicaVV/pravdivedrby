@@ -1,0 +1,26 @@
+name: Najít zvuky
+
+# Hledá zvukové efekty podle tools/zvuky.json (Pixabay, Freesound, Wikimedia Commons)
+# a odkazy s autorem, licencí a délkou vypíše do souhrnu běhu. Nic necommituje.
+# Běží na GitHubu, protože tam síť není omezená.
+
+on:
+  push:
+    paths: ["tools/zvuky.json", "tools/najdi-zvuky.mjs", ".github/workflows/zvuky.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  najit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: ffprobe
+        run: command -v ffprobe || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+      - name: Najít
+        run: node tools/najdi-zvuky.mjs
