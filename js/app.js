@@ -840,6 +840,9 @@
   function djUdderTip(scale, left) {         // špička struku v souřadnicích kresby
     return { x: UDDER.x + ((left ? 101.5 : 122.5) - 112) * UDDER.s, y: UDDER.y + (42 * scale + 1) * UDDER.s };
   }
+  // výřezy v kresbě 1-dojeni-koza.svg: hlava s rohy, ušima a bradkou; spodní část zadní nohy od kolena
+  var DJ_HLAVA = "M28 14 L82 14 L82 47 L64.5 48.5 L62.5 56 L58.5 63 L55 66 L54.2 79 L45.6 79 L45.2 66 L28 48 Z";
+  var DJ_NOHA = "M145.8 113 L159.6 113 L159.6 140.4 L145.8 140.4 Z";
   function djRimY() { return BUCKET.y - 26 * BUCKET.s; }
   function dojeniSvg() {
     var P = "dj-", ink = "#2f2c28";
@@ -865,7 +868,14 @@
       '<pattern id="' + P + 'red" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)"><path d="M0 0 V3" stroke="#c2341e" stroke-width=".9"/></pattern>' +
       '<clipPath id="' + P + 'in"><path d="M82 121 L142 121 L136.6 144.5 L87.4 144.5 Z"/></clipPath>' +
       '</defs>' +
-      '<image href="' + url + '" width="200" height="150"/>' +
+      // koza je jeden obrázek; hlava a zadní noha jsou jeho výřezy, které se při chybě pohnou
+      // (zavrtění hlavou, kopnutí), tělo má v těch místech díru (evenodd)
+      '<clipPath id="' + P + 'tel"><path clip-rule="evenodd" d="M0 0H200V150H0Z ' + DJ_HLAVA + ' ' + DJ_NOHA + '"/></clipPath>' +
+      '<clipPath id="' + P + 'hla"><path d="' + DJ_HLAVA + '"/></clipPath>' +
+      '<clipPath id="' + P + 'noh"><path d="' + DJ_NOHA + '"/></clipPath>' +
+      '<image href="' + url + '" width="200" height="150" clip-path="url(#' + P + 'tel)"/>' +
+      '<g class="dj-noha" style="transform-origin:152px 114px"><image href="' + url + '" width="200" height="150" clip-path="url(#' + P + 'noh)"/></g>' +
+      '<g class="dj-hlava" style="transform-origin:55px 63px"><image href="' + url + '" width="200" height="150" clip-path="url(#' + P + 'hla)"/></g>' +
       // vemeno (nateklé, při dojení splaskne) a čárky bolesti kolem něj
       '<g ' + at(UDDER) + '>' +
         '<g class="dj-pain" fill="none" stroke="#c2341e" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">' +
@@ -898,26 +908,9 @@
       // proud mléka (střídavě z levého a pravého struku) a kapky nad vědrem
       stream("dj-l") + stream("dj-r") +
       '<g class="dj-splash" fill="#fff" stroke="' + ink + '" stroke-width=".5"><circle r="1.1"/><circle r=".9"/><circle r=".8"/></g>' +
-      // zlost při chybě: koza svraští obočí a u hlavy se zatřesou čárky (obrázek zůstává na místě)
-      '<g class="dj-zlost" fill="none" stroke="' + ink + '" stroke-width="1.6" stroke-linecap="round">' +
-        '<path d="M48.5 41.5 L55.5 44"/><path d="M66 41.5 L59 44"/>' +
-        '<g stroke="#c2341e" stroke-width="1.8"><path d="M41 47 L37 45 M40.5 52 L36 52 M41 57 L37 59"/><path d="M73 47 L77 45 M73.5 52 L78 52 M73 57 L77 59"/></g>' +
-      '</g>' +
-      // kopřiva, po které se koza natahuje (klepnutím se vytrhne)
-      '<g class="dj-kop"><g class="dj-kop-in">' +
-        '<path d="M31 142 C30 130 32 118 31 104" fill="none" stroke="' + ink + '" stroke-width="1.8" stroke-linecap="round"/>' +
-        [[31, 134, -1, 11], [31, 132, 1, 11], [31, 121, -1, 9], [31, 119, 1, 9], [31, 109, -1, 6.5], [31, 108, 1, 6.5]].map(function (q) {
-          var x = q[0], y = q[1], d = q[2], l = q[3], tx = x + d * l, ty = y - l * 0.55;
-          var leaf = "M" + x + " " + y + " C" + (x + d * l * 0.3) + " " + (y + l * 0.35) + " " + (x + d * l * 0.9) + " " + (y + l * 0.05) + " " + tx + " " + ty +
-            " C" + (x + d * l * 0.75) + " " + (y - l * 0.6) + " " + (x + d * l * 0.2) + " " + (y - l * 0.45) + " " + x + " " + y + " Z";
-          return '<path d="' + leaf + '" fill="#dfe8c9" stroke="' + ink + '" stroke-width="1.3" stroke-linejoin="round" stroke-dasharray="2.2 .6"/>' +
-            '<path d="M' + x + ' ' + y + ' L' + (tx - d * 1.5) + ' ' + (ty + 0.8) + '" stroke="' + ink + '" stroke-width=".6" opacity=".6"/>';
-        }).join("") +
-        '<g fill="#c2341e"><circle cx="31" cy="99" r="2.6"/><rect x="30.1" y="90" width="1.8" height="6.5" rx=".9"/></g>' +
-      '</g></g>' +
       // zamečení u hlavy
       '<g transform="translate(66 0)"><g class="dj-mee"><path d="M6 30 C6 20 46 20 46 30 C46 39 34 39 30 39 L32 47 L23 39 C14 39 6 38 6 30Z" fill="#fff" stroke="' + ink + '" stroke-width="1.2" filter="url(#' + P + 'w1)"/>' +
-        '<text x="26" y="33.5" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="900" font-size="10" fill="' + ink + '" class="dj-mee-t">Méé!</text></g></g>' +
+        '<text x="26" y="33.5" text-anchor="middle" font-family="Fraunces, Georgia, serif" font-weight="900" font-size="10" fill="' + ink + '">Méé!</text></g></g>' +
       '</svg>';
   }
 
@@ -948,14 +941,6 @@
     o.frequency.setValueAtTime(f * 0.42, t + 0.12); o.frequency.exponentialRampToValueAtTime(f * 0.28, t + 0.22);
     og.gain.setValueAtTime(0.0001, t + 0.12); og.gain.exponentialRampToValueAtTime(0.16, t + 0.135); og.gain.exponentialRampToValueAtTime(0.0001, t + 0.26);
     o.connect(og); og.connect(c.destination); o.start(t + 0.12); o.stop(t + 0.3);
-  }
-  // vytržení kopřivy: krátké šustnutí
-  function djRustle() {
-    var c = djCtx(); if (!c || !djNoise) return;
-    var t = c.currentTime, src = c.createBufferSource(); src.buffer = djNoise;
-    var hp = c.createBiquadFilter(); hp.type = "highpass"; hp.frequency.value = 3000;
-    var g = c.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.35, t + 0.03); g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
-    src.connect(hp); hp.connect(g); g.connect(c.destination); src.start(t); src.stop(t + 0.25);
   }
   function djLoad(files) {
     var c = djCtx(); if (!c) return;
@@ -997,9 +982,6 @@
     taps.forEach(function (t) { stage.appendChild(t); });
     var tip = el("span", { class: "dj-tip", text: "Klepni na žlutý struk" });
     stage.appendChild(tip);
-    // kopřiva vlevo dole: klepnutím ji hráč vytrhne, než ji koza spase
-    var kopBtn = el("button", { class: "dj-kop-tap", type: "button", "aria-label": "Vytrhnout kopřivu", hidden: "" });
-    stage.appendChild(kopBtn);
     box.appendChild(stage);
     var dots = el("div", { class: "dj-dots", "aria-hidden": "true" });
     for (var k = 0; k < need; k++) dots.appendChild(el("i"));
@@ -1008,8 +990,7 @@
     box.appendChild(live);
     var fb = el("div", { class: "feedback ok", hidden: "", text: h.hotovo });
     box.appendChild(fb);
-    var svg = stage.querySelector("svg"), mee = svg.querySelector(".dj-mee"), meeT = svg.querySelector(".dj-mee-t");
-    var zlost = svg.querySelector(".dj-zlost"), kop = svg.querySelector(".dj-kop");
+    var svg = stage.querySelector("svg"), mee = svg.querySelector(".dj-mee");
     // který struk je na řadě (0 levý, 1 pravý); vybírá se náhodně, takže je potřeba se dívat
     var want = Math.random() < 0.5 ? 0 : 1, lock = false, misses = 0;
 
@@ -1037,54 +1018,16 @@
       Array.prototype.forEach.call(sp.children, function (c, k) { c.setAttribute("cx", (t.x - 3 + k * 3).toFixed(1)); c.setAttribute("cy", (rim - 1 - (k % 2) * 2).toFixed(1)); });
       sp.classList.remove("go"); void sp.getBBox(); sp.classList.add("go");
     }
-    function bleat(text) {
-      meeT.textContent = text || "Méé!";
+    function bleat() {
       mee.classList.remove("pop"); void mee.getBBox(); mee.classList.add("pop");
-      if (!text) djBleat(h.meceni);
+      djBleat(h.meceni);
     }
-    // koza se rozzlobí: obočí a čárky u hlavy, vemeno cukne (obrázek ani scéna se nehýbou)
-    function zlobi() {
-      zlost.classList.remove("go"); void zlost.getBBox(); zlost.classList.add("go");
-      var ud = svg.querySelector(".dj-udder");
-      ud.classList.remove("cuk"); void ud.getBBox(); ud.classList.add("cuk");
+    // koza se ohradí: zavrtí hlavou a kopne zadní nohou, vemeno cukne (scéna se nehýbe)
+    function ohradi() {
+      ["dj-hlava", "dj-noha", "dj-udder"].forEach(function (c) {
+        var g = svg.querySelector("." + c); g.classList.remove("cuk"); void g.getBBox(); g.classList.add("cuk");
+      });
     }
-
-    // Kopřivy (h.koprivy = kolikrát nejvýš vyroste, výchozí 3): objeví se po druhém podojení a pak
-    // každých pár vteřin; když na ni hráč do h.kopCas ms neklepne, koza ji spase a vemeno zase nateče.
-    var kopMax = h.koprivy == null ? 3 : h.koprivy, kopKolik = 0, kopVen = false, kopT = 0;
-    function vidimScenu() { var r = stage.getBoundingClientRect(); return !document.hidden && r.top < window.innerHeight - 60 && r.bottom > 60; }
-    function planujKopr(ms) {
-      clearTimeout(kopT);
-      if (kopKolik >= kopMax || n >= need) return;
-      kopT = setTimeout(function () {
-        if (!box.isConnected || n >= need) return;
-        if (!vidimScenu() || lock) { planujKopr(1200); return; }
-        kopVen = true; kopKolik++;
-        kop.classList.remove("pryc", "snezena"); void kop.getBBox(); kop.classList.add("roste");
-        kopBtn.hidden = false;
-        if (kopKolik === 1) paint("Koza se natahuje po kopřivě! Klepni na ni a vytrhni ji.");
-        kopT = setTimeout(snez, h.kopCas || 2800);
-      }, ms);
-    }
-    function vytrhni() {
-      if (!kopVen) return;
-      kopVen = false; clearTimeout(kopT); kopBtn.hidden = true;
-      kop.classList.remove("roste"); kop.classList.add("pryc");
-      djRustle(); vibrate(15);
-      paint("Kopřiva je pryč, dojíme dál.");
-      planujKopr(2500 + Math.random() * 2500);
-    }
-    function snez() {
-      if (!kopVen || !box.isConnected) return;
-      kopVen = false; kopBtn.hidden = true;
-      kop.classList.remove("roste"); kop.classList.add("snezena");
-      bleat("Mňam!");
-      if (n > 0 && n < need) n--;
-      setTimeout(function () { zlobi(); djBleat(h.meceni); }, 500);
-      paint("Koza spásla kopřivu a vemeno zase nateklo.");
-      planujKopr(3000 + Math.random() * 2500);
-    }
-    kopBtn.addEventListener("click", vytrhni);
     function milk(side) {
       if (n >= need || lock) return;
       djLoad(h.meceni);
@@ -1097,14 +1040,13 @@
         bk.classList.remove("rock"); void bk.getBBox(); bk.classList.add("rock");
         sp.classList.remove("go"); void sp.getBBox(); sp.classList.add("go");
         vibrate([40, 40, 40]);
-        zlobi(); bleat();
+        ohradi(); bleat();
         lock = true; setTimeout(function () { lock = false; }, 500);
         paint(misses > 1 && n === 0 ? "Vedle! Klepej jen na struk se žlutým kroužkem." : "Vedle! Koza ucukla a kus mléka vyšplíchl.");
         return;
       }
       n++;
       squirt(side === 0); djSquirt(n / need);
-      if (n === 2 && kopKolik === 0) planujKopr(1500 + Math.random() * 1500);
       vibrate(n >= need ? [30, 60, 30, 60, 90] : 25);
       if (n >= need) bleat(); // koza zamečí jen při chybě a na konci
       // další struk: většinou ten druhý, ale občas zase stejný
@@ -1112,9 +1054,6 @@
       lock = true; setTimeout(function () { lock = false; }, 220);
       paint();
       if (n >= need) {
-        clearTimeout(kopT); kopVen = false; kopBtn.hidden = true;
-        if (kop.classList.contains("roste")) { kop.classList.remove("roste"); kop.classList.add("pryc"); }
-        meeT.textContent = "Méé!";
         setTimeout(function () { svg.classList.add("mee"); }, 450);
         if (onDone) setTimeout(onDone, 900);
       }

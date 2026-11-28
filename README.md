@@ -105,10 +105,8 @@ Počítadlo je odhad z naší strany; skutečnou spotřebu ukazuje Google Cloud 
 
 Bod má jako úkol `hra: { typ: "dojeni", klepnuti, nadpis, zadani, hotovo, meceni: [mp3…] }`.
 Koza je `img/racice/1-dojeni-koza.svg` (celá, hlavou k hráči; hlavu zepředu dokreslil `python3 tools/koza-hlava.py`), vemeno, vědro a mléko kreslí a animuje `js/app.js`.
-Koza zamečí při chybě (náhodně jedna z nahrávek v `meceni`, pokaždé trochu jinou výškou) a zamračí se; obrázek se nehýbe.
+Koza zamečí při chybě (náhodně jedna z nahrávek v `meceni`, pokaždé trochu jinou výškou) zavrtí hlavou a kopne zadní nohou (výřezy DJ_HLAVA a DJ_NOHA z obrázku); scéna se nehýbe.
 Trefa do struku cákne čurek do vědra (syntetizovaný zvuk, s plnějším vědrem hlubší).
-Po druhém podojení začnou u kozy růst kopřivy (`koprivy`, výchozí 3, `kopCas` ms na klepnutí, výchozí 2800):
-klepnutím se kopřiva vytrhne, jinak ji koza spase a ubude jedno podojení.
 Nahrávky kozy jsou CC0 od uživatele Kinoton z Freesound, přehled licencí je v `audio/racice/LICENSE.md`.
 
 ## Minihry na ostatních stanovištích
