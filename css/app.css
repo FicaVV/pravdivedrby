@@ -445,6 +445,10 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 900; line-height: 1.
 .form label { font-weight: 700; font-size: 15px; }
 .form input, .form textarea { font: inherit; padding: 12px; border: 2px solid var(--ink); border-radius: 10px; background: var(--surface); width: 100%; }
 .form textarea { min-height: 96px; resize: vertical; }
+.form label.check { display: flex; gap: 12px; align-items: flex-start; font-weight: 400; background: var(--surface); border: 2px solid var(--ink); border-radius: 12px; padding: 12px; cursor: pointer; }
+.form label.check input { width: 24px; height: 24px; flex: none; margin: 1px 0 0; padding: 0; accent-color: var(--done); }
+.form label.check b { display: block; font-size: 16px; }
+.form label.check small { display: block; font-size: 14px; color: var(--muted); line-height: 1.4; margin-top: 2px; }
 .draft-note { font-size: 14px; color: var(--muted); margin: 0; }
 
 /* ---------- nastavení ---------- */
