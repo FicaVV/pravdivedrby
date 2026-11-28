@@ -65,7 +65,7 @@
   }
   function backdrop(src) { return '<image href="' + img(src) + '" width="200" height="150"/>'; }
 
-  // ---------- zvuky (Web Audio, nic se nestahuje) ----------
+  // ---------- zvuky: nahrávky z audio/zvuky/ (NAHR níž), syntéza ve Web Audiu jako záloha ----------
   var AC = null, NOISE = null;
   function ac() {
     try { AC = AC || new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { AC = null; }
@@ -136,7 +136,7 @@
     var c = ac(), buf = src && BUF[src];
     if (!c || !buf || buf === "loading") { loadSample(src); return null; }
     o = o || {};
-    var t = c.currentTime, peak = o.gain || 1, fi = o.fadeIn || 0.015, fo = o.fadeOut || 0.12;
+    var t = Math.max(c.currentTime, o.at || 0), peak = o.gain || 1, fi = o.fadeIn || 0.015, fo = o.fadeOut || 0.12;
     var s = c.createBufferSource(); s.buffer = buf; s.loop = !!o.loop;
     if (o.rate) s.playbackRate.value = o.rate;
     var gn = c.createGain();
@@ -153,10 +153,48 @@
     } };
   }
 
+  // Efekty z nahrávek (Freesound, CC0, viz audio/zvuky/LICENSE.md). Každý SFX.x nejdřív zkusí nahrávku
+  // a teprve když není načtená (první klepnutí, bez sítě mimo cache), zahraje syntetickou zálohu.
+  // o: gain, rate (výška), vary (náhodná odchylka výšky), slice (náhodný úryvek dané délky)
+  var NAHR = {
+    spray: null, wipe: null, match: null, slide: null, // mají vlastní nahrávku ve hře (b.hra.zvuk) nebo se nepoužívají
+    hiss: { src: "audio/zvuky/syk.mp3", gain: 0.9 },
+    clap: null,
+    drum: { src: "audio/zvuky/buben.mp3", gain: 0.9 },
+    thump: { src: "audio/zvuky/zbuch.mp3", gain: 0.9, vary: 0.12 },
+    pen: { src: "audio/zvuky/tuzka.mp3", gain: 0.55, slice: 0.16 },
+    pop: { src: "audio/zvuky/pop.mp3", gain: 0.8, vary: 0.2 },
+    bell: { src: "audio/zvuky/zvonek.mp3", gain: 0.8 },
+    tick: { src: "audio/zvuky/klik.mp3", gain: 0.8, vary: 0.1 },
+    whoosh: { src: "audio/zvuky/hod.mp3", gain: 0.8, vary: 0.1 },
+    fanfare: { src: "audio/zvuky/fanfara.mp3", gain: 0.8 },
+    // jen nahrávky (dřív tón přímo ve hře)
+    zasah: { src: "audio/zvuky/zasah.mp3", gain: 1, vary: 0.08 },
+    dopad: { src: "audio/zvuky/zbuch.mp3", gain: 0.35, rate: 1.3, vary: 0.1 }
+  };
+  var ZALOHA = {
+    zasah: function () { tone({ f: 880, to: 300, dur: 0.35, gain: 0.18, type: "square" }); },
+    dopad: function () { tone({ f: 180, to: 90, dur: 0.08, gain: 0.25, type: "triangle" }); }
+  };
+  Object.keys(NAHR).forEach(function (k) {
+    var n = NAHR[k], syn = SFX[k] || ZALOHA[k];
+    if (!n) return;
+    SFX[k] = function (at, hi, o) {
+      o = o || {};
+      var buf = BUF[n.src], d = n.slice && buf && buf.duration;
+      var rate = (o.rate || n.rate || 1) * (hi ? 1.25 : 1) * (1 + (n.vary || 0) * (Math.random() - 0.5));
+      var h = sample(n.src, { at: at, gain: (n.gain || 1) * (o.gain || 1), rate: rate, fadeIn: 0.004, fadeOut: n.slice ? 0.05 : 0.02,
+        offset: d ? Math.random() * (d - n.slice) : 0, dur: d ? n.slice : 0 });
+      if (!h) syn(at, hi);
+    };
+  });
+  function nactiZvuky() { Object.keys(NAHR).forEach(function (k) { if (NAHR[k]) loadSample(NAHR[k].src); }); }
+
   // ---------- společný rámeček minihry ----------
   // o = { svg, dots, tip, label } → api { box, stage, svg, set(n), say(t), finish(), finished }
   function shell(b, hotovo, o) {
     var h = b.hra;
+    nactiZvuky();
     var box = E("div", { class: "hra hr-" + h.typ });
     box.appendChild(E("span", { class: "kicker", text: h.kicker || "Úkol" }));
     box.appendChild(E("h3", { text: h.nadpis }));
@@ -797,7 +835,7 @@
     function bonk(k) {
       hit[k] = true; hits++; g.set(hits);
       var n = amps[k]; n.classList.add("hit"); restart(n, "bonk");
-      SFX.thump(); tone({ f: 880, to: 300, dur: 0.35, gain: 0.18, type: "square" }); vibrate(40); g.bump();
+      SFX.zasah(); vibrate(40); g.bump();
       tune();
       if (hits < AMP.length) g.say(hits === 1 ? "Trefa! Hymna trochu zeslábla. Ještě dva." : "Už jen jeden amplion a bude klid.");
       else {
@@ -821,7 +859,7 @@
         }
         stone.setAttribute("transform", "translate(" + f1(p.x) + " " + f1(p.y) + ") rotate(" + f1(p.x * 6) + ")");
         if (p.y > 146 || p.x < -10 || p.x > 210) {
-          if (p.y > 140) tone({ f: 180, to: 90, dur: 0.08, gain: 0.25, type: "triangle" });
+          if (p.y > 140) SFX.dopad();
           if (!g.finished) g.say(v.y < 0 || p.y < 60 ? "Vedle. Zamiř víc k amplionu." : "Krátký hod. Táhni prstem dál.");
           return land();
         }
@@ -1179,7 +1217,7 @@
       ac(); g.hideTip();
       if (inZone(ang) || performance.now() - lastIn < GRACE_MS) {
         var pr = PRVKY[k]; busy = true; misses = 0; EXTRA = 0; st.classList.remove("kr-in");
-        tone({ f: 660 + k * 60, dur: 0.12, gain: 0.12, type: "triangle" }); vibrate(30);
+        SFX.tick(0, false, { rate: 1 + k * 0.08 }); vibrate(30);
         showName(pr.t); g.say(pr.t + "!");
         var last6 = k === PRVKY.length - 1;
         poseTo(pr.p, last6 ? 900 : 600, function () {
@@ -1404,7 +1442,7 @@
         sunk = Math.min(DEEP, sunk + z.sink);
         aim(); vibrate(z === SILA[0] ? 40 : 15); g.bump();
         if (z === SILA[0]) { SFX.thump(); restart(stEls[cur], "drt"); weak = 0; }
-        else if (z === SILA[1]) { SFX.thump(); weak++; }
+        else if (z === SILA[1]) { SFX.thump(0, false, { gain: 0.6 }); weak++; }
         else { SFX.tick(); weak++; }
         var p = STONES[cur];
         bum.textContent = z.t; bum.setAttribute("fill", z.c);

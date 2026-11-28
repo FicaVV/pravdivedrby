@@ -409,6 +409,56 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 900; line-height: 1.
 @keyframes dj-vrti { 15% { transform: rotate(-9deg); } 35% { transform: rotate(8deg); } 55% { transform: rotate(-6deg); } 75% { transform: rotate(3deg); } }
 @keyframes dj-kopne { 30% { transform: rotate(-50deg); } 60% { transform: rotate(-42deg); } }
 @keyframes dj-cuk { 35% { translate: 0 -3px; } }
+/* kočky u vědra: přijdou z boku, mrkají a vrtí ocasem; leknou se kopnutí; na konci jedna ochutná a všechny utečou */
+.dj-kocka { opacity: 0; transition: opacity .35s, translate .9s cubic-bezier(.2, .8, .3, 1); pointer-events: none; }
+.dj-kocka-l { translate: 34px 0; }
+.dj-kocka-p { translate: -34px 0; }
+.dj-kocka.tu { opacity: 1; translate: 0 0; }
+.dj-kocka.tu .dj-k-in { animation: dj-k-prijde .9s ease-out; }
+.dj-kocka.lize { translate: -9px 0; transition: translate .45s ease-in-out; }
+.dj-kocka.lize .dj-k-in { rotate: -14deg; transition: rotate .45s; }
+.dj-kocka-l.pryc { translate: 70px 0; opacity: 0; transition: translate .7s cubic-bezier(.5, 0, .9, .6), opacity .5s .25s; }
+.dj-kocka-p.pryc { translate: -80px 0; opacity: 0; transition: translate .7s cubic-bezier(.5, 0, .9, .6), opacity .5s .25s; }
+.dj-kocka.pryc .dj-k-in { animation: dj-k-utika .18s linear infinite; }
+.dj-k-ocas { animation: dj-ocas 1.7s ease-in-out infinite alternate; }
+.dj-kocka[data-k="strakata"] .dj-k-ocas { animation-duration: 2.3s; animation-delay: -.8s; }
+.dj-kocka[data-k="kote"] .dj-k-ocas { animation-duration: 1.1s; }
+.dj-k-oci { animation: dj-mrk 4.2s infinite; transform-box: fill-box; transform-origin: center; }
+.dj-kocka[data-k="strakata"] .dj-k-oci { animation-delay: -1.7s; }
+.dj-kocka[data-k="kote"] .dj-k-oci { animation-duration: 3.1s; animation-delay: -.6s; }
+.dj-k-fuj, .dj-k-pusa, .dj-k-jazyk, .dj-k-mleko { display: none; }
+.dj-kocka.chce .dj-k-hlava { animation: dj-k-kouka 1.6s ease-in-out infinite alternate; }
+.dj-kocka.chce .dj-k-in { animation: dj-k-poskok 1.2s ease-in-out infinite; }
+.dj-kocka[data-k="strakata"].chce .dj-k-in { animation-delay: -.4s; }
+.dj-kocka[data-k="kote"].chce .dj-k-in { animation-delay: -.8s; animation-duration: .8s; }
+.dj-kocka.pije .dj-k-usmev { display: none; }
+.dj-kocka.pije .dj-k-pusa { display: inline; }
+.dj-kocka.fuj .dj-k-oci, .dj-kocka.fuj .dj-k-usmev, .dj-kocka.fuj .dj-k-pusa { display: none; }
+.dj-kocka.fuj .dj-k-fuj, .dj-kocka.fuj .dj-k-jazyk, .dj-kocka.fuj .dj-k-mleko { display: inline; }
+.dj-kocka.fuj .dj-k-hlava { animation: dj-k-vrti .75s ease-in-out; }
+.dj-kocka.fuj .dj-k-in { animation: dj-k-otres .75s ease-in-out; }
+.dj-kocka.tu .dj-k-in.lek { animation: dj-k-lek .45s cubic-bezier(.2, .9, .3, 1); }
+.dj-kocka.tu .dj-k-in.lek-vic { animation: dj-k-lek-vic .6s cubic-bezier(.2, .9, .3, 1); }
+.dj-cak { opacity: 0; }
+.dj-cak.go { animation: dj-cak-mizi .9s ease-out forwards; }
+.dj-cak.go path { animation: dj-cak-leti .32s ease-out forwards; }
+.dj-k-bubl { opacity: 0; pointer-events: none; }
+.dj-k-bubl.pop { animation: dj-mee 1.6s ease-out; transform-box: fill-box; transform-origin: 50% 100%; }
+.dj-kocka-tap { position: absolute; border: 0; background: transparent; border-radius: 40%; cursor: pointer; touch-action: manipulation; z-index: 2; }
+.dj-kocka-tap[hidden] { display: none; }
+.dj-kocka-tap:focus-visible { outline: 3px solid var(--sky); }
+@keyframes dj-ocas { from { transform: rotate(-9deg); } to { transform: rotate(11deg); } }
+@keyframes dj-mrk { 0%, 90%, 100% { transform: none; } 94% { transform: scaleY(.12); } }
+@keyframes dj-k-prijde { 0% { transform: translateY(0); } 20% { transform: translateY(-2px); } 40% { transform: translateY(0); } 60% { transform: translateY(-2px); } 80% { transform: translateY(0); } }
+@keyframes dj-k-poskok { 0%, 70%, 100% { transform: none; } 82% { transform: translateY(-3px) scaleY(1.03); } }
+@keyframes dj-k-kouka { from { transform: rotate(-6deg); } to { transform: rotate(5deg); } }
+@keyframes dj-k-vrti { 15% { transform: rotate(-16deg); } 35% { transform: rotate(14deg); } 55% { transform: rotate(-12deg); } 75% { transform: rotate(8deg); } 100% { transform: none; } }
+@keyframes dj-k-otres { 0%, 100% { transform: none; } 20% { transform: scale(1.04, .94); } 45% { transform: scale(.97, 1.04); } }
+@keyframes dj-k-lek { 35% { transform: translateY(-7px) scale(.96, 1.06); } 70% { transform: translateY(0) scale(1.04, .95); } }
+@keyframes dj-k-lek-vic { 30% { transform: translate(5px, -16px) rotate(8deg); } 65% { transform: translate(2px, 0) scale(1.05, .93); } }
+@keyframes dj-k-utika { 50% { transform: translateY(-2.5px); } }
+@keyframes dj-cak-leti { to { stroke-dashoffset: 0; } }
+@keyframes dj-cak-mizi { 0% { opacity: 1; } 55% { opacity: 1; } 100% { opacity: 0; } }
 .dj-tap:focus-visible { outline: 3px solid var(--sky); }
 .dj-tap:disabled { cursor: default; }
 .dj-tip {
@@ -428,7 +478,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 900; line-height: 1.
 @keyframes dj-throb { 50% { transform: scale(1.06); } }
 @keyframes dj-pulse { 50% { transform: translateX(-50%) scale(1.06); } }
 @media (prefers-reduced-motion: reduce) {
-  .dj-stage.bump, .dj-hlava.cuk, .dj-noha.cuk, .dj-udder.cuk, .dj-pain, .dj-tip, .dj-splash.go, .dj-hl.on, .dj-bucket.rock { animation: none; }
+  .dj-stage.bump, .dj-hlava.cuk, .dj-noha.cuk, .dj-udder.cuk, .dj-k-ocas, .dj-k-oci, .dj-kocka .dj-k-in, .dj-kocka .dj-k-hlava, .dj-pain, .dj-tip, .dj-splash.go, .dj-hl.on, .dj-bucket.rock { animation: none; }
   .dj-udder, .dj-milk, .dj-mee { transition: none; }
 }
 

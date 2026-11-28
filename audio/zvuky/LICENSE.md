@@ -1,0 +1,19 @@
+# Licence nahrávek v audio/zvuky/
+
+Všechny zvuky jsou z Freesound pod licencí CC0 1.0 (volné dílo, https://creativecommons.org/publicdomain/zero/1.0/).
+Uvedení autora se nevyžaduje, ale patří se. Soubory jsou oříznuté, převedené na mono a mají sjednocenou hlasitost.
+
+| Soubor | Původ | Autor | Úprava |
+|---|---|---|---|
+| `dojeni-1.mp3`, `dojeni-2.mp3` | „goats milking pouring out milk from bucket“, https://freesound.org/people/Denis%20Chapon/sounds/191823/ | Denis Chapon | dva úryvky po 0,4 s |
+| `syk.mp3` | „Match Sizzle 02“, https://freesound.org/people/squareal/sounds/237407/ | squareal | 1,2 s |
+| `pop.mp3` | „Cork Pop“, https://freesound.org/people/Qvantor/sounds/882264/ | Qvantor | bez ticha na konci |
+| `zvonek.mp3` | „Small Bell #2“, https://freesound.org/people/steffcaffrey/sounds/452379/ | steffcaffrey | |
+| `buben.mp3` | „KICK_NATURAL2.wav“, https://freesound.org/people/jannevse/sounds/614398/ | jannevse | |
+| `zasah.mp3` | „rock lands on metal.aiff“, https://freesound.org/people/SoundCollectah/sounds/109358/ | SoundCollectah | první náraz, 0,6 s |
+| `hod.mp3` | „Throwing / Whip Effect“, https://freesound.org/people/denao270/sounds/346373/ | denao270 | |
+| `zbuch.mp3` | „Thump.mp3“, https://freesound.org/people/mpuffenbarger/sounds/683031/ | mpuffenbarger | bez ticha na začátku |
+| `klik.mp3` | „Wooden Short Click!“, https://freesound.org/people/Robo9418/sounds/840321/ | Robo9418 | |
+| `tuzka.mp3` | „pencil writing.mp3“, https://freesound.org/people/krismar1230/sounds/411026/ | krismar1230 | hra hraje náhodné úryvky |
+| `razitko.mp3` | „traditional stamp.wav“, https://freesound.org/people/I.fekry/sounds/470710/ | I.fekry | jen úder, 0,6 s |
+| `fanfara.mp3` | „Tada Fanfare A“, https://freesound.org/people/plasterbrain/sounds/397355/ | plasterbrain | bez ticha na konci |

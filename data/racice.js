@@ -51,8 +51,14 @@ window.PD_OBCE.push({
         klepnuti: 8,
         // skutečné zamečení: „Single Goat Bleating 2x“ od Kinoton, Freesound, CC0 (viz audio/racice/LICENSE.md)
         meceni: ["audio/racice/koza-1.mp3", "audio/racice/koza-2.mp3"],
+        // kočky u vědra: nahrávky z Pixabay (viz audio/racice/LICENSE.md), vyska = rychlost přehrání pro každou kočku
+        kocky: {
+          mnau: ["audio/racice/kocka-mnau.mp3", "audio/racice/kocka-mnau.mp3", "audio/racice/kocka-kote.mp3"],
+          vyska: [1, 0.86, 1],
+          fuj: "audio/racice/kocka-fuj.mp3"
+        },
         nadpis: "Pomoz koze od bolesti",
-        zadani: "Koze po kopřivách nateklo vemeno a bolí ji. Podoj ji do vědra: klepej vždycky na ten struk, který svítí žlutě. Když se spleteš, koza ucukne a kus mléka vyšplíchne.",
+        zadani: "Koze po kopřivách nateklo vemeno a bolí ji. Podoj ji do vědra: klepej vždycky na ten struk, který svítí žlutě. Když se spleteš, koza ucukne a kus mléka vyšplíchne. Až bude vědro plné, dej ochutnat kočkám, které se k němu seběhnou.",
         hotovo: "Koze se ulevilo a vědro je plné. Jenže mléko je hořké… a teď už víš, kam se to vědro nakonec dostalo."
       },
     },

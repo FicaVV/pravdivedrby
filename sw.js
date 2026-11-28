@@ -1,5 +1,5 @@
 /* Service worker: aplikace funguje offline, prohlédnuté mapové dlaždice se ukládají. */
-const VERSION = "pd-0.7.8";
+const VERSION = "pd-0.7.11";
 const SHELL = [
   "./", "index.html", "css/app.css", "js/config.js", "js/odesilani.js", "js/app.js", "data/racice.js", "audio/audio.js",
   "js/listiny.js", "js/kronika.js", "data/racice-kronika.js",
@@ -10,6 +10,10 @@ const SHELL = [
   "css/hry.css", "js/hry.js",
   "audio/racice/hymna-kdo-je-tady-doma.mp3", "audio/racice/zvony-modlitba.mp3",
   "audio/racice/koza-1.mp3", "audio/racice/koza-2.mp3",
+  "audio/racice/kocka-mnau.mp3", "audio/racice/kocka-kote.mp3", "audio/racice/kocka-fuj.mp3",
+  "audio/zvuky/dojeni-1.mp3", "audio/zvuky/dojeni-2.mp3", "audio/zvuky/syk.mp3", "audio/zvuky/pop.mp3", "audio/zvuky/zvonek.mp3",
+  "audio/zvuky/buben.mp3", "audio/zvuky/zasah.mp3", "audio/zvuky/hod.mp3", "audio/zvuky/zbuch.mp3", "audio/zvuky/klik.mp3",
+  "audio/zvuky/tuzka.mp3", "audio/zvuky/razitko.mp3", "audio/zvuky/fanfara.mp3",
   "audio/racice/hadice.mp3", "audio/racice/umyvani.mp3", "audio/racice/sirka.mp3",
   // kresby tužkou
   "img/racice/1-cedule.svg", "img/racice/1-koza.svg", "img/racice/1-hospoda.svg", "img/racice/1-predel-kopriva.svg", "img/racice/1-predel-kase.svg", "img/racice/1-predel-esus.svg", "img/racice/2-predel-pullitr.svg", "img/racice/3-predel-barva.svg", "img/racice/3-predel-budik.svg", "img/racice/3-predel-stetec.svg", "img/racice/5-predel-civka.svg", "img/racice/5-predel-mic.svg", "img/racice/6-predel-holinka.svg", "img/racice/7-predel-kruhy.svg", "img/racice/8-predel-dudlik.svg", "img/racice/8-predel-razitko.svg", "img/racice/1-dojeni-koza.svg", "img/racice/2-pivovod.svg", "img/racice/2-zbrojnice.svg",
