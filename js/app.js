@@ -686,9 +686,13 @@
     // (a bouchne razítko) až po jejím dočtení nebo po klepnutí na „Amen“.
     var cekaNaModlitbu = hraJeUkol && pred && !!b.modlitba && !rec;
     var zapsano = false;
+    // Dobová listina (b.listina, js/listiny.js): po zapsání kapitoly zůstane na stránce jako vlepený papír.
+    var lsBox = b.listina && window.PDL ? el("div", { class: "ls-na-strance" }, [el("span", { class: "kicker", text: "Do kroniky přibyla listina" }), PDL.nahled(b.listina)]) : null;
+    if (lsBox && !rec) lsBox.hidden = true;
+    function ukazListinu() { if (lsBox) lsBox.hidden = false; }
     function zapis() {
       if (zapsano) return; zapsano = true;
-      markDone(b, preskoceno ? { ok: true, skip: true } : { ok: true });
+      markDone(b, preskoceno ? { ok: true, skip: true } : { ok: true }); ukazListinu();
       if (!dalsi.firstChild) dalsi.appendChild(nextButton(b, i, true));
       if (amen) amen.hidden = true;
       setTimeout(function () { dalsi.scrollIntoView({ behavior: "smooth", block: "center" }); }, 900);
@@ -696,7 +700,7 @@
     var amen = null;
     function odemkni(skip) {
       if (odemceno) return; odemceno = true; preskoceno = !!skip;
-      if (hraJeUkol && !cekaNaModlitbu) { markDone(b, skip ? { ok: true, skip: true } : { ok: true }); dalsi.appendChild(nextButton(b, i, true)); }
+      if (hraJeUkol && !cekaNaModlitbu) { markDone(b, skip ? { ok: true, skip: true } : { ok: true }); ukazListinu(); dalsi.appendChild(nextButton(b, i, true)); }
       // kresba „před“ (školka s kaší) se po splnění vymění za dnešní podobu
       var im = ilu.predtim && body.querySelector(".ilu-hlavni .ilu-img");
       if (im) setTimeout(function () { im.src = (window.PD_IMG && window.PD_IMG[ilu.obrazek]) || ilu.obrazek; }, 2400);
@@ -745,6 +749,7 @@
     if (hra && !pred) body.appendChild(hraBlok());
     body.appendChild(poHre);
 
+    if (lsBox) poHre.appendChild(lsBox);
     if (hraJeUkol) { if (rec) dalsi.appendChild(nextButton(b, i, true)); poHre.appendChild(dalsi); }
     else if (b.otazka) poHre.appendChild(task(b, i, rec));
     else {
@@ -1084,18 +1089,34 @@
     return box;
   }
 
+  // Pěší vzdálenost mezi stanovišti i a j: po kreslené trase (MAPA.trasa[i] vede z bodu i do i+1),
+  // jinak vzdušnou čarou.
+  function pesky(i, j) {
+    var g = j === i + 1 && MAPA && MAPA.trasa && MAPA.trasa[i];
+    if (!g) return distance(OBEC.body[i].pozice, OBEC.body[j].pozice);
+    var m = 0, la = 0, ln = 0, prev = null;
+    for (var k = 0; k < g.length; k += 2) { la += g[k]; ln += g[k + 1]; var pt = [la / 1e5, ln / 1e5]; if (prev) m += distance(prev, pt); prev = pt; }
+    return m;
+  }
+  function asi(m) {
+    if (m >= 1000) return "asi " + (Math.round(m / 100) / 10).toString().replace(".", ",") + " km";
+    return "asi " + (m < 100 ? Math.max(10, Math.round(m / 10) * 10) : Math.round(m / 50) * 50) + " m";
+  }
   function nextButton(b, i, done) {
-    var last = i === OBEC.body.length - 1;
+    // kam se jde: číslo, název a pěší vzdálenost dalšího nesplněného stanoviště
+    var dal = current(), j = dal ? OBEC.body.indexOf(dal) : -1;
+    var kam = dal && j !== i ? el("small", { text: dal.id + " · " + dal.nazev + " · " + asi(pesky(i, j)) }) : null;
+    var nad = done ? (dal ? "Na další stanoviště" : "Závěrečná stránka") : "Pokračovat na další stanoviště";
     return el("button", {
-      class: "btn btn-primary btn-block",
-      text: done ? (current() ? "Na další stanoviště" : "Závěrečná stránka") : "Pokračovat na další stanoviště",
+      class: "btn btn-primary btn-block" + (kam ? " btn-kam" : ""),
+      "aria-label": kam ? nad + ": " + kam.textContent : nad,
       onclick: function () {
         if (!state.done[b.id]) markDone(b, { ok: true });
         closeSheet("stop");
         if (!current()) openFinale();
         else { toast("Další zastávka: " + current().nazev); if (map) map.panTo(current().pozice); }
       }
-    });
+    }, [el("span", { text: nad }), kam]);
   }
 
   function markDone(b, rec) {
