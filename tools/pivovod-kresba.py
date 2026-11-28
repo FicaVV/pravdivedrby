@@ -90,10 +90,11 @@ def svg(v):
     o.append(hatch("M141 114 H151 L150.4 128 H141.6 Z", "yel", 1))
     o.append(sh("M139 111 C138 106 143 104 146 107 C148 104 154 105 153 110 Z", "#fffdf7", 1))
     o.append(ln("M152 115 C157 115 157 124 151 124", 1.1))
-    # nápis nahoře
+    # nápis nahoře (posunutý dolů a zmenšený: v hlavičce stránky se horní pruh kresby ořízne)
+    o.append('<g transform="translate(100 31) scale(.8) translate(-100 -15)">')
     o.append(sh("M60 8 H140 L136 15 L140 22 H60 L64 15 Z", "#fffdf7", 1.1))
     o.append(txt(100, 17.6, "PIVOVOD · 1958", 7, napis))
-    o.append(txt(100, 28, "největší technické dílo v obci", 4.4, "#554c40", 700, 0, "Atkinson Hyperlegible Next, sans-serif"))
+    o.append('</g>')
     o.append(ln("M0 140 C40 139 80 141 120 140 C150 139 180 141 200 140", 1))
     o.append('</svg>')
     return "".join(o)

@@ -155,6 +155,35 @@ def pullitr():
     return svg(p, b, "Půllitr vychlazené desítky")
 
 
+def prilba():
+    """Hasičská přilba z 50. let z boku: vysoká černá klenba, mosazný hřeben, kšilt vpředu, delší týlní krempa vzadu."""
+    p = "p2h-"
+    dome = "M36 64 C32 40 46 18 70 17 C94 18 108 40 104 64 Z"
+    b = f'<path d="{dome}" fill="#5b5750"/>' + hatch(p, dome, ".5", "x")
+    b += '<path d="M46 40 C50 30 58 24 66 22" stroke="#fffdf7" stroke-width="2.6" fill="none" stroke-linecap="round" opacity=".7"/>'  # odlesk
+    b += line(p, dome, 2.4)
+    # vysoký mosazný hřeben (ploutev) přes temeno
+    comb = "M44 34 C50 14 62 6 74 6 C86 6 96 16 98 34 C92 22 84 17 72 17 C60 17 50 23 44 34 Z"
+    b += f'<path d="{comb}" fill="#eeb33b"/>' + hatch(p, "M84 9 C92 14 96 23 98 34 C94 26 90 21 84 19 Z", ".55") + line(p, comb, 1.9)
+    for x0, y0, x1, y1 in ((52, 24, 50, 17), (60, 19, 59, 10), (68, 17, 68, 7), (77, 17, 78, 7), (86, 19, 88, 11), (93, 25, 95, 19)):
+        b += line(p, f"M{x0} {y0} L{x1} {y1}", .9)
+    for x, y in ((48, 30), (58, 21), (70, 18), (82, 19), (93, 27)):
+        b += f'<circle cx="{x}" cy="{y}" r="1" fill="#2f2c28"/>'
+    # krempa: vzadu (vlevo) delší týlní, vpředu (vpravo) kšilt šikmo dolů
+    brim = "M18 74 C24 68 30 64 40 64 L100 64 C110 64 118 66 126 72 C120 75 110 73 100 70 L42 70 C34 71 26 74 18 74 Z"
+    b += f'<path d="{brim}" fill="#47443e"/>' + line(p, brim, 2.2)
+    # mosazná hvězda vpředu
+    st = []
+    for k in range(10):
+        a = math.radians(-90 + k * 36); r = 7 if k % 2 == 0 else 3
+        st.append(f"{95 + r * math.cos(a):.1f} {48 + r * math.sin(a):.1f}")
+    star = "M" + " L".join(st) + " Z"
+    b += f'<path d="{star}" fill="#eeb33b"/>' + line(p, star, 1.3)
+    # podbradní řemínek
+    b += line(p, "M44 70 C48 82 62 86 74 82", 1.4)
+    return svg(p, b, "Hasičská přilba")
+
+
 # ---------- zápis 3: školka ----------
 def budik():
     p = "p3b-"
@@ -293,7 +322,7 @@ def dudlik():
 
 KRESBY = {
     1: (("kopriva", kopriva), ("kase", kase), ("esus", esus)),
-    2: (("pullitr", pullitr),),
+    2: (("pullitr", pullitr), ("prilba", prilba)),
     3: (("budik", budik), ("stetec", stetec), ("barva", barva)),
     5: (("mic", mic), ("civka", civka)),
     6: (("holinka", holinka),),

@@ -17,3 +17,6 @@ Uvedení autora se nevyžaduje, ale patří se. Soubory jsou oříznuté, převe
 | `tuzka.mp3` | „pencil writing.mp3“, https://freesound.org/people/krismar1230/sounds/411026/ | krismar1230 | hra hraje náhodné úryvky |
 | `razitko.mp3` | „traditional stamp.wav“, https://freesound.org/people/I.fekry/sounds/470710/ | I.fekry | jen úder, 0,6 s |
 | `fanfara.mp3` | „Tada Fanfare A“, https://freesound.org/people/plasterbrain/sounds/397355/ | plasterbrain | bez ticha na konci |
+| `vzplanuti.mp3` | „Fire Burst Flash“, https://freesound.org/people/Za-Games/sounds/539972/ | Za-Games | |
+| `praskani.mp3` | „fire crackling loop.wav“, https://freesound.org/people/soundofsong/sounds/650574/ | soundofsong | smyčka, hraje se pod hašením |
+| `sud.mp3` | „Rolling Metal Barrel“, https://freesound.org/people/Mateusz_Chenc/sounds/512215/ | Mateusz_Chenc | úryvek 1,25 s |
