@@ -400,10 +400,31 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 900; line-height: 1.
 .dj-bucket.rock { animation: dj-rock .55s ease-in-out; }
 .dj-spill { opacity: 0; }
 .dj-spill.go { animation: dj-splash .6s ease-out; }
-.dj-stage.kick { animation: dj-kick .3s ease-out; }
 @keyframes dj-hl { from { transform: scale(.92); } to { transform: scale(1.08); } }
 @keyframes dj-rock { 20% { transform: rotate(-7deg); } 50% { transform: rotate(5deg); } 75% { transform: rotate(-2deg); } }
-@keyframes dj-kick { 30% { transform: translateX(-4px); } 60% { transform: translateX(3px); } }
+/* chyba: koza se zamračí, u hlavy se zatřesou čárky a vemeno cukne; obrázek zůstává na místě */
+.dj-zlost { opacity: 0; }
+.dj-zlost.go { animation: dj-zlost .9s ease-out; }
+.dj-udder.cuk { animation: dj-cuk .35s ease-out; }
+@keyframes dj-zlost { 0% { opacity: 0; } 12% { opacity: 1; } 25% { transform: translateX(-.6px); } 40% { transform: translateX(.6px); } 55% { transform: none; } 80% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes dj-cuk { 35% { translate: 0 -3px; } }
+/* kopřiva: vyroste, klepnutím vyletí pryč, nebo ji koza spase */
+.dj-kop { opacity: 0; pointer-events: none; }
+.dj-kop-in { transform-box: fill-box; transform-origin: 50% 100%; }
+.dj-kop.roste { opacity: 1; }
+.dj-kop.roste .dj-kop-in { animation: dj-kop-roste .5s cubic-bezier(.3, 1.5, .5, 1), dj-kop-kyv 1.1s ease-in-out .5s infinite alternate; }
+.dj-kop.pryc .dj-kop-in { animation: dj-kop-pryc .55s ease-in forwards; }
+.dj-kop.pryc { animation: dj-mizi .55s forwards; }
+.dj-kop.snezena .dj-kop-in { animation: dj-kop-snez .6s ease-in forwards; }
+.dj-kop.snezena { animation: dj-mizi .6s forwards; }
+@keyframes dj-kop-roste { from { transform: scaleY(.1) scaleX(.6); } to { transform: none; } }
+@keyframes dj-kop-kyv { from { transform: rotate(-4deg); } to { transform: rotate(4deg); } }
+@keyframes dj-kop-pryc { to { transform: translate(-6px, -40px) rotate(-50deg); } }
+@keyframes dj-kop-snez { to { transform: scaleY(0); } }
+@keyframes dj-mizi { 0% { opacity: 1; } 70% { opacity: 1; } 100% { opacity: 0; } }
+.dj-kop-tap { position: absolute; left: 1%; top: 58%; width: 22%; height: 40%; border: 0; background: transparent; cursor: pointer; border-radius: 12px; touch-action: manipulation; }
+.dj-kop-tap[hidden] { display: none; }
+.dj-kop-tap:focus-visible { outline: 3px solid var(--sky); }
 .dj-tap:focus-visible { outline: 3px solid var(--sky); }
 .dj-tap:disabled { cursor: default; }
 .dj-tip {
@@ -423,7 +444,7 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 900; line-height: 1.
 @keyframes dj-throb { 50% { transform: scale(1.06); } }
 @keyframes dj-pulse { 50% { transform: translateX(-50%) scale(1.06); } }
 @media (prefers-reduced-motion: reduce) {
-  .dj-stage.bump, .dj-stage.kick, .dj-pain, .dj-tip, .dj-splash.go, .dj-hl.on, .dj-bucket.rock { animation: none; }
+  .dj-stage.bump, .dj-zlost.go, .dj-udder.cuk, .dj-kop.roste .dj-kop-in, .dj-pain, .dj-tip, .dj-splash.go, .dj-hl.on, .dj-bucket.rock { animation: none; }
   .dj-udder, .dj-milk, .dj-mee { transition: none; }
 }
 
