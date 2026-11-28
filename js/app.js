@@ -855,8 +855,8 @@
           '<path d="' + teatL + ' Z" fill="#f6e2da"/>' + line(teatL, 2.4) +
           '<path d="' + teatR + ' Z" fill="#f6e2da"/>' + line(teatR, 2.4) +
           // který struk je na řadě: žlutý kroužek kolem něj
-          '<g class="dj-hl dj-hl-l"><ellipse cx="101.5" cy="97" rx="13" ry="15" fill="#f5c400" opacity=".6"/><ellipse cx="101.5" cy="97" rx="13" ry="15" fill="none" stroke="' + ink + '" stroke-width="2" stroke-dasharray="3 2.5"/></g>' +
-          '<g class="dj-hl dj-hl-r"><ellipse cx="122.5" cy="97" rx="13" ry="15" fill="#f5c400" opacity=".6"/><ellipse cx="122.5" cy="97" rx="13" ry="15" fill="none" stroke="' + ink + '" stroke-width="2" stroke-dasharray="3 2.5"/></g>' +
+          '<g class="dj-hl dj-hl-l"><ellipse cx="101.5" cy="97" rx="13" ry="15" fill="#eeb33b" opacity=".6"/><ellipse cx="101.5" cy="97" rx="13" ry="15" fill="none" stroke="' + ink + '" stroke-width="2" stroke-dasharray="3 2.5"/></g>' +
+          '<g class="dj-hl dj-hl-r"><ellipse cx="122.5" cy="97" rx="13" ry="15" fill="#eeb33b" opacity=".6"/><ellipse cx="122.5" cy="97" rx="13" ry="15" fill="none" stroke="' + ink + '" stroke-width="2" stroke-dasharray="3 2.5"/></g>' +
           '<path d="' + udder + '" fill="#f6e2da"/>' +
           '<path class="dj-sore" d="' + udder + '" fill="url(#' + P + 'red)" opacity=".55"/>' +
           line(udder.replace(/ Z$/, ""), 2.6) + line("M112 70 C111 78 112 84 113 90", 1) +
@@ -1108,7 +1108,7 @@
 
   // ---------- kronika ----------
   var ICO_ZNOVU = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>';
-  var ICO_CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#16130f"/><path d="M7 12l3.5 3.5L17 9" fill="none" stroke="#f5c400" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  var ICO_CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#16130f"/><path d="M7 12l3.5 3.5L17 9" fill="none" stroke="#eeb33b" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   var ICO_LOCK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
   function openChronicle() {
     var sheet = $("#chronicle"); sheet.innerHTML = ""; sheet.hidden = false; sheet.scrollTop = 0;
@@ -1163,6 +1163,35 @@
     sheet.appendChild(body);
   }
 
+  // formulář „Navrhněte další obec“: na konci okruhu i rovnou z úvodu
+  var nvSeq = 0;
+  function navrhForm(onSent) {
+    var p = "nv" + (++nvSeq) + "-";
+    var form = el("form", { class: "form" });
+    form.innerHTML = '<label for="'+p+'obec">Obec</label><input id="'+p+'obec" name="obec" required placeholder="např. Horní Dolní">' +
+      '<label for="'+p+'drb">Co se tam šušká?</label><textarea id="'+p+'drb" name="drb" placeholder="Historka, kterou znáte z hospody nebo přes plot"></textarea>' +
+      '<label for="'+p+'mail">E-mail (nepovinný)</label><input id="'+p+'mail" name="mail" type="email" placeholder="ozveme se, až okruh vznikne">' +
+      '<button class="btn btn-primary" type="submit">Odeslat návrh</button>' +
+      '<p class="draft-note">' + (SEND ? "Návrh dorazí k autorům hry. Bez signálu počká v telefonu a odešle se sám, jakmile budete online. E-mail použijeme jen k tomu, abychom se ozvali." : "V ukázce se návrh uloží jen v tomto prohlížeči.") + '</p>';
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var nv = { obec: form.querySelector("[name=obec]").value, drb: form.querySelector("[name=drb]").value, mail: form.querySelector("[name=mail]").value, at: Date.now() };
+      state.navrhy.push(nv); save(); form.reset();
+      if (SEND) { SEND.navrh(OBEC.id, nv); toast(navigator.onLine === false ? "Návrh počká v telefonu a odešle se, až chytíte signál. Díky!" : "Návrh odeslaný. Díky!"); }
+      else toast("Návrh uložený. Díky!");
+      if (onSent) onSent();
+    });
+    return form;
+  }
+  function openNavrh() {
+    var sheet = $("#navrh"); sheet.innerHTML = ""; sheet.hidden = false; sheet.scrollTop = 0;
+    sheet.appendChild(sheetHead("Navrhněte další obec", function () { closeSheet("navrh"); }));
+    var body = el("div", { class: "sheet-body" });
+    body.appendChild(el("p", { text: "Víte o obci, kde se drbe? Napište nám, kde to je a co se tam šušká. Ze zajímavých tipů uděláme další okruh." }));
+    body.appendChild(navrhForm(function () { closeSheet("navrh"); }));
+    sheet.appendChild(body);
+  }
+
   // ---------- finále ----------
   function openFinale() {
     var sheet = $("#finale"); sheet.innerHTML = ""; sheet.hidden = false; sheet.scrollTop = 0;
@@ -1188,20 +1217,7 @@
     body.appendChild(stars);
 
     body.appendChild(el("h3", { text: "Navrhněte další obec" }));
-    var form = el("form", { class: "form" });
-    form.innerHTML = '<label for="nv-obec">Obec</label><input id="nv-obec" required placeholder="např. Horní Dolní">' +
-      '<label for="nv-drb">Co se tam šušká?</label><textarea id="nv-drb" placeholder="Historka, kterou znáte z hospody nebo přes plot"></textarea>' +
-      '<label for="nv-mail">E-mail (nepovinný)</label><input id="nv-mail" type="email" placeholder="ozveme se, až okruh vznikne">' +
-      '<button class="btn btn-primary" type="submit">Odeslat návrh</button>' +
-      '<p class="draft-note">' + (SEND ? "Návrh dorazí k autorům hry. Bez signálu počká v telefonu a odešle se sám, jakmile budete online. E-mail použijeme jen k tomu, abychom se ozvali." : "V ukázce se návrh uloží jen v tomto prohlížeči.") + '</p>';
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      var nv = { obec: $("#nv-obec").value, drb: $("#nv-drb").value, mail: $("#nv-mail").value, at: Date.now() };
-      state.navrhy.push(nv); save(); form.reset();
-      if (SEND) { SEND.navrh(OBEC.id, nv); toast(navigator.onLine === false ? "Návrh počká v telefonu a odešle se, až chytíte signál. Díky!" : "Návrh odeslaný. Díky!"); }
-      else toast("Návrh uložený. Díky!");
-    });
-    body.appendChild(form);
+    body.appendChild(navrhForm());
     body.appendChild(el("button", { class: "btn btn-ghost", text: "Zpět na úvod", onclick: function () { closeSheet("finale"); show("home"); renderHome(); } }));
     sheet.appendChild(body);
   }
@@ -1334,6 +1350,7 @@
     toast("Režim úprav vypnutý, značky jdou zase otevírat");
   });
   $("#btn-settings-home").addEventListener("click", openSettings);
+  $("#btn-navrh-home").addEventListener("click", openNavrh);
   $("#btn-home").addEventListener("click", function () { show("home"); renderHome(); });
   $("#btn-chronicle").addEventListener("click", openChronicle);
   $("#btn-settings").addEventListener("click", openSettings);
