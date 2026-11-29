@@ -786,6 +786,135 @@
     return g.box;
   };
 
+  // ---------- 3) Najdi rozdíly: dvě bílé školky nad sebou, dole je 6 změn ----------
+  // [id, x, y, poloměr zásahu, kresba] v souřadnicích kresby 200 × 150
+  var ROZDILY = [
+    ["kocka", 31, 54, 10, function (P) {
+      return '<g transform="translate(31 62)">' + shape(P, "M-5 0 C-6 -5 -4 -9 -1 -9 C1 -9 4 -7 4 0 Z", "#8a847a", 1) +
+        shape(P, "M-3 -9 C-4 -12 -3 -14 -2.2 -15.5 L-0.6 -13.2 L1 -15.5 C2 -14 2.4 -11.5 1.6 -9 Z", "#8a847a", 1) +
+        ln(P, "M4 -1 C8 -1 9 -5 7 -8", 1) + '</g>';
+    }],
+    ["komin", 185, 50, 11, function (P) {
+      return shape(P, "M181 62 V50 H189 V62", "#c9a38a", 1.1) + ln(P, "M180 50 H190", 1.2) +
+        '<g fill="#d8d3c8">' + '<circle cx="186" cy="44" r="3"/><circle cx="189" cy="38" r="3.6"/><circle cx="185" cy="32" r="3"/></g>' +
+        ln(P, "M183 44 A3 3 0 1 1 189 44 M185.5 38 A3.6 3.6 0 1 1 192.5 38 M182 32 A3 3 0 1 1 188 32", 0.7);
+    }],
+    ["prapor", 105, 11, 10, function (P) {
+      return ln(P, "M100 20 V3.5", 1.1) + shape(P, "M100.5 4 C104 3 108 5.5 113 4.2 V11 C108 12.3 104 9.8 100.5 11 Z", "#c2341e", 1);
+    }],
+    ["kvetina", 152, 84, 9, function (P) {
+      return ln(P, "M152.5 87 V80", 0.9) + shape(P, "M152.5 80 m-2.6 0 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0", "#f2a7b8", 0.8) +
+        shape(P, "M148.5 87 H156.5 L155.6 92 H149.4 Z", "#b5652b", 1);
+    }],
+    ["okno", 47, 120, 11, function () {
+      return '<rect x="38.6" y="106.6" width="16.8" height="26.8" fill="#fbfaf6"/>';
+    }],
+    ["kybl", 105, 135, 8, function (P) {
+      return shape(P, "M100.6 131 H109.4 L108.4 140 H101.6 Z", "#9fc3ee", 1) + ln(P, "M100.6 131 C101 126.5 109 126.5 109.4 131", 0.8) +
+        '<ellipse cx="105" cy="131" rx="4.4" ry="1.1" fill="#f7e6a4"/>';
+    }]
+  ];
+  HRY.rozdily = function (b, hotovo, onDone) {
+    var P = "rz-", CISTA = b.hra.obrazek || "img/racice/3-skolka-cista.svg", DY = 156;
+    var svg = '<svg viewBox="0 0 200 306" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dva obrázky školky nad sebou, dole je šest rozdílů">' +
+      defs(P) + backdrop(CISTA) +
+      '<g transform="translate(0 ' + DY + ')">' + backdrop(CISTA) + ROZDILY.map(function (r) { return r[4](P); }).join("") + '</g>' +
+      '<path d="M0 153 H200" stroke="' + INK + '" stroke-width="1.2" stroke-dasharray="3 3"/>' +
+      '<g class="rz-krouzky" fill="none" stroke="#c2341e" stroke-width="1.8"></g><g class="rz-vedle"></g></svg>';
+    var g = shell(b, hotovo, { svg: svg, dots: ROZDILY.length, tip: "Klepni na rozdíl", label: "Najdi šest rozdílů mezi obrázky" });
+    g.onDone(onDone);
+    var kr = g.svg.querySelector(".rz-krouzky"), vedle = g.svg.querySelector(".rz-vedle");
+    var nasel = {};
+    function krouzek(r) {
+      [0, DY].forEach(function (dy) {
+        var c = document.createElementNS("http://www.w3.org/2000/svg", "ellipse");
+        c.setAttribute("cx", r[1]); c.setAttribute("cy", r[2] + dy); c.setAttribute("rx", r[3] + 1); c.setAttribute("ry", r[3]);
+        c.setAttribute("filter", "url(#" + P + "w1)"); c.setAttribute("class", "rz-kr");
+        kr.appendChild(c);
+      });
+    }
+    if (hotovo) { ROZDILY.forEach(krouzek); return g.box; }
+    g.stage.addEventListener("click", function (e) {
+      if (g.finished) return;
+      var p = pt(g.svg, e), y = p.y >= DY - 3 ? p.y - DY : p.y;
+      g.hideTip();
+      var r = ROZDILY.filter(function (q) { return !nasel[q[0]] && Math.hypot(q[1] - p.x, q[2] - y) < q[3] + 3; })[0];
+      if (r) {
+        nasel[r[0]] = 1; krouzek(r); SFX.pop(); vibrate(20);
+        var n = Object.keys(nasel).length; g.set(n);
+        if (n === ROZDILY.length) g.finish();
+        else g.say("Máš " + n + " z " + ROZDILY.length + ".");
+      } else {
+        var x = document.createElementNS("http://www.w3.org/2000/svg", "path");
+        x.setAttribute("d", "M" + (p.x - 3) + " " + (p.y - 3) + " l6 6 m0 -6 l-6 6");
+        x.setAttribute("class", "rz-x"); vedle.appendChild(x);
+        setTimeout(function () { x.remove(); }, 700);
+        SFX.tick(); g.bump();
+      }
+    });
+    return g.box;
+  };
+
+  // ---------- 3) Kopnutí do kýble: krátká animace bez hraní ----------
+  HRY.kopanec = function (b, hotovo, onDone) {
+    var P = "kp-";
+    var svg = '<svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kluk u školky a kýbl s kaší">' +
+      defs(P) + backdrop(b.hra.obrazek || "img/racice/3-skolka-cista.svg") +
+      '<g class="kp-kase">' + backdrop(b.hra.potom || "img/racice/3-skolka-kase.svg") + '</g>' +
+      '<g class="kp-kid" transform="translate(120 130) scale(1.5)">' +
+        '<g class="kp-noha">' + ln(P, "M2 -1 L3 6", 2) + '</g>' + ln(P, "M-2 -1 L-3 6", 2) +
+        shape(P, "M-7 0 C-7 -10 -5 -16 0 -16 C5 -16 7 -10 7 0 Z", "#9fc3ee", 1.3) +
+        '<circle cx="0" cy="-21" r="6.2" fill="#f6e2da"/>' + ln(P, "M-6.2 -21 A6.2 6.2 0 1 0 6.2 -21 A6.2 6.2 0 1 0 -6.2 -21", 1.3) +
+        ln(P, "M-5.5 -24 C-3 -29 3 -29 5.8 -24 M-3 -27 L-1 -24 M1 -27.5 L2.5 -24", 1.1) +
+        '<g class="kp-zly">' + ln(P, "M-3 -23 L-1 -22 M3 -23 L1 -22 M-2 -17.8 C-1 -18.8 1 -18.8 2 -17.8", 0.9) + '</g>' +
+        '<g class="kp-smich">' + ln(P, "M-2.4 -21.5 V-20.6 M2.4 -21.5 V-20.6 M-2.4 -18.6 C-1 -16.6 1 -16.6 2.4 -18.6", 0.9) + '</g>' +
+        ln(P, "M-5 -13 L-9 -6 M5 -13 L9 -6", 1.6) +
+      '</g>' +
+      '<g class="kp-kybl" transform="translate(134 140)">' + shape(P, "M-5 -10 H5 L4 0 H-4 Z", "#9fc3ee", 1.1) +
+        ln(P, "M-5 -10 C-4.6 -15 4.6 -15 5 -10", 0.8) + '<ellipse cx="0" cy="-10" rx="4.8" ry="1.2" fill="#f7e6a4"/></g>' +
+      '</svg>';
+    var g = shell(b, hotovo, { svg: svg, label: "Kluk u školky a kýbl s kaší" });
+    g.onDone(onDone);
+    var kid = g.svg.querySelector(".kp-kid"), kybl = g.svg.querySelector(".kp-kybl");
+    if (hotovo) { g.svg.classList.add("kp-po"); kybl.style.display = "none"; return g.box; }
+    var btn = E("button", { class: "btn btn-primary btn-block", type: "button", text: "A co bylo dál?" });
+    g.box.insertBefore(btn, g.box.querySelector(".dj-count"));
+    btn.addEventListener("click", function () {
+      btn.hidden = true;
+      kid.classList.add("kopa"); SFX.thump(); vibrate(30);
+      var t0 = performance.now(), D = 700;
+      (function let_() {
+        var k = Math.min(1, (performance.now() - t0) / D);
+        var x = 134 - 40 * k, y = 140 - 70 * Math.sin(k * Math.PI * 0.85) - 10 * k;
+        kybl.setAttribute("transform", "translate(" + f1(x) + " " + f1(y) + ") rotate(" + f1(-200 * k) + ")");
+        if (k < 1) return requestAnimationFrame(let_);
+        g.svg.classList.add("kp-po");
+        var c = ac(); [0, 0.12, 0.26].forEach(function (d) { SFX.pop(c && d ? c.currentTime + d : undefined); });
+        vibrate([20, 40, 20, 40, 40]);
+        kybl.style.display = "none"; kid.classList.remove("kopa");
+        setTimeout(function () { g.finish(false, true); }, 900);
+      })();
+    });
+    return g.box;
+  };
+
+  // ---------- 3) Zabav kluka: pexeso → rozdíly → kopnutí, jeden úkol z několika kroků ----------
+  HRY.zabav = function (b, hotovo, onDone) {
+    var wrap = E("div", { class: "hr-zabav" });
+    var kroky = b.hra.kroky || [];
+    var hlas = window.PD_UKOL_HLAS || function (n) { return n; };
+    function sub(k) { return { id: b.id, ilustrace: b.ilustrace, hra: k }; }
+    if (hotovo) { kroky.forEach(function (k) { wrap.appendChild(hlas(HRY[k.typ](sub(k), true, null), k)); }); return wrap; }
+    var i = 0;
+    (function dalsi() {
+      if (i >= kroky.length) { if (onDone) onDone(); return; }
+      var k = kroky[i++], n = hlas(HRY[k.typ](sub(k), false, dalsi), k);
+      wrap.appendChild(n);
+      if (i > 1) setTimeout(function () { n.scrollIntoView({ behavior: "smooth", block: "start" }); }, 150);
+    })();
+    return wrap;
+  };
+
   // =====================================================================
   // 4) Kříž: zapal svíčku
   // =====================================================================

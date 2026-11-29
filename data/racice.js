@@ -91,18 +91,35 @@ window.PD_OBCE.push({
       pozice: [49.279924, 16.873720], // RÚIAN, čp. 170 (sídlo MŠ Račice-Pístovice)
       priblizne: false,
       text: [
-        "Náčelník hasičů měl toho dne plné ruce práce. Hlídal tlak v hadici, teplotu v chladicí nádrži a kontroloval, jestli pivo teče od výčepu až do hasičárny. Kvůli tomu úplně zapomněl vyzvednout syna ze školky.",
-        "Chlapec zrovna prožíval období vzdoru. Čekal sám a nudil se. A tak ze vzdoru kopl do kýble, ve kterém od oběda stála hořká bramborová kaše z hostince.",
+        "Náčelník měl s pivovodem tolik práce, že úplně zapomněl vyzvednout syna ze školky.",
+        "Chlapec zrovna prožíval období vzdoru. Čekal sám a nudil se. A tak ze vzdoru kopl do kýble s hořkou bramborovou kaší z hostince. Stála tam od oběda, protože ji žádné dítě nechtělo ani ochutnat.",
         "Kaše se rozprskla po zdech, oknech i dveřích. Bílá školka byla během chvíle celá flekatá.",
         "Starostliví rodiče se postavili za stravování svých dětí. Na protest přestali chodit na sběr hluchavek. Ti odvážnější v noci namalovali na štít školky velký červený nápis: Na kaši záleží!",
-        "Ráno poslal národní výbor malíře, ať ostudu co nejrychleji napraví. Měl setřít kaši ze zdí a celou školku přetřít na žluto, aby se fleky ztratily. Upravil i nápis: z „Na kaši záleží“ bylo rázem „Naší mládeži“."
+        "Ráno poslal národní výbor malíře, ať ostudu napraví. Školku přetřel na žluto, aby fleky nebyly vidět, a nápis jen trochu upravil: z „Na kaši záleží“ bylo „Naší mládeži“. Zní to skoro stejně, a tak rodiče mávli rukou."
       ],
-      // minihra (js/hry.js → pexeso): 6 dvojic školkových značek, pokaždé jinak zamíchané; časy se neukládají
+      // minihra (js/hry.js → zabav): návrat do toho odpoledne; hráč zabavuje kluka pexesem a rozdíly,
+      // ale nakonec stejně kopne do kýble (krátká animace bez hraní)
       hra: {
-        typ: "pexeso",
-        nadpis: "Čí je to značka?",
-        zadani: "Než si pro kluka někdo přišel, seděl v šatně pod věšáky. Každé dítě tu mělo svou značku, aby si nepopletlo kabátek. Najdi všech šest dvojic. Poslední, která zbude, patří zapomenutému klukovi. Čas běží od první otočené kartičky.",
-        hotovo: "Hotovo! Poslední dvojice: {znacka}. Tuhle značku měl na věšáku náčelníkův syn."
+        typ: "zabav",
+        kroky: [{
+          typ: "pexeso",
+          kicker: "Úkol 1 ze 2",
+          nadpis: "Zabav kluka: pexeso",
+          zadani: "Vraťme se k tomu odpoledni. Kluk sedí v šatně pod věšáky a nudí se. Každé dítě tu má svou značku, aby si nepopletlo kabátek. Zahraj si s ním pexeso a najdi všech šest dvojic. Poslední, která zbude, je jeho značka. Čas běží od první otočené kartičky.",
+          hotovo: "Poslední dvojice: {znacka}. Tuhle značku měl na věšáku náčelníkův syn. Jenže kluka už pexeso nebaví."
+        }, {
+          typ: "rozdily",
+          kicker: "Úkol 2 ze 2",
+          nadpis: "Zabav kluka: najdi rozdíly",
+          zadani: "Tak zkus obrázky. Dole je školka trochu jiná než nahoře. Najdi s klukem šest rozdílů a klepni na ně.",
+          hotovo: "Všech šest! Kluk se ale pořád ošívá a kouká po kýblu, co stojí u dveří."
+        }, {
+          typ: "kopanec",
+          kicker: "Konec odpoledne",
+          nadpis: "Kluka to přestalo bavit",
+          zadani: "Táta pořád nejde a období vzdoru je silnější než pexeso i obrázky.",
+          hotovo: "Plesk! Zbytek už znáš: v noci nápis, ráno malíř a žlutá barva. Snažil ses, ale vzdor zvítězil."
+        }]
       }
     },
     {

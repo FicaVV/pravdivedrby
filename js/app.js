@@ -771,6 +771,8 @@
   }
   // Karta minihry: vedle nadpisu úkolu kulaté tlačítko, které přečte nadpis a zadání nahlas.
   // Stejné úseky (hra.nadpis, hra.zadani) namlouvá tools/namluvit.mjs, takže čte namluvený vypravěč.
+  // složené úkoly (js/hry.js → zabav) si hlavičku s předčítáním dělají pro každý krok zvlášť
+  window.PD_UKOL_HLAS = function (box, h) { return ukolHlas(box, h); };
   function ukolHlas(box, h) {
     if (!box || !h || !h.zadani || !canSpeak()) return box;
     var k = box.querySelector(":scope > .kicker"), t = box.querySelector(":scope > h3");

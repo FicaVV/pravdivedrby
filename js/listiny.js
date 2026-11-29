@@ -13,9 +13,13 @@
  *   kopyto:    true = otisk kozího kopyta v rohu,
  *   obdelnik:  text hranatého razítka (vyřizovací razítko úřadu),
  *   krouzky:   [[x %, y %, průměr %], …] mokré kroužky od půllitru,
- *   ohorely:   true = ohořelý pravý horní roh
+ *   ohorely:   true = ohořelý pravý horní roh,
+ *   barva:     [[x %, y %, průměr %], …] kapky žluté fasádní barvy (stékají dolů),
+ *   adresat:   [řádky] adresát dopisu (vlevo pod hlavičkou),
+ *   vec:       řádek „Věc:“ úředního dopisu
  * Odstavec může mít místo text/body i ruka: text vyplněný rukou do tiskopisu (inkoust, ~~škrt~~ funguje taky),
- * a uredni: true = poznámka úředníka (fialová tužka).
+ * a uredni: true = poznámka úředníka (fialová tužka). Odstavec { tabulka: [[záhlaví…], [buňky…], …] } vykreslí
+ * strojopisnou tabulku položek; buňka může mít ~~škrt~~ i _kurzívu_.
  * }
  */
 (function () {
@@ -35,7 +39,16 @@
     var h = l.hlavicka || [];
     var html = '<div class="ls-hl">' + esc(h[0] || "") + (h[1] ? "<b>" + esc(h[1]) + "</b>" : "") + esc(h[2] || "") + "</div>";
     if (l.cj || l.datum) html += '<div class="ls-cj"><span>' + esc(l.cj || "") + "</span><span>" + esc(l.datum || "") + "</span></div>";
+    if (l.adresat) html += '<div class="ls-adresat">' + l.adresat.map(esc).join("<br>") + "</div>";
+    if (l.vec) html += '<p class="ls-vec">Věc: <b>' + md(l.vec) + "</b></p>";
     (l.odstavce || []).forEach(function (o) {
+      if (o.tabulka) {
+        html += '<table class="ls-tab">' + o.tabulka.map(function (r, k) {
+          var t = k ? "td" : "th";
+          return "<tr>" + r.map(function (c) { return "<" + t + ">" + md(c) + "</" + t + ">"; }).join("") + "</tr>";
+        }).join("") + "</table>";
+        return;
+      }
       var nad = o.nadpis ? "<u>" + esc(o.nadpis) + ":</u> " : "";
       if (o.ruka != null) html += '<p class="ls-pole' + (o.uredni ? " ls-uredni" : "") + '">' + nad + '<span class="ls-ruka">' + md(o.ruka) + "</span></p>";
       else if (o.body) html += "<p>" + nad + "</p><ol>" + o.body.map(function (t) { return "<li>" + md(t) + "</li>"; }).join("") + "</ol>";
@@ -54,6 +67,9 @@
       html += '<i class="ls-krouzek" style="left:' + k[0] + "%;top:" + k[1] + "%;width:" + k[2] + '%"></i>';
     });
     if (l.obdelnik) html += '<div class="ls-obdelnik" aria-hidden="true">' + esc(l.obdelnik) + "</div>";
+    (l.barva || []).forEach(function (k) {
+      html += '<i class="ls-barva" style="left:' + k[0] + "%;top:" + k[1] + "%;width:" + k[2] + '%"></i>';
+    });
     if (l.ohorely) html += '<i class="ls-ohorely" aria-hidden="true"></i>';
     if (l.kopyto) html += KOPYTO;
     var d = document.createElement("article");
