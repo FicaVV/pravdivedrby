@@ -83,6 +83,25 @@
       koza: { x: 9, y: 82, s: 0.3, orez: [0, 70, 46, 105.5], hlaska: "Pst! Za sudem je chládek a sem tam něco ukápne. Hasit pivem? Já bych radši vodu." }
     },
     3: {
+      listina: {
+        nazev: "Objednávka fasádní barvy",
+        typ: "objednavka",
+        hlavicka: ["MÍSTNÍ NÁRODNÍ VÝBOR V RAČICÍCH", "OBJEDNÁVKA MATERIÁLU", "ze skladu stavebnin ve Vyškově"],
+        cj: "Č. j. 41/1958",
+        datum: "Račice, 13. 7. 1958, 6.15 hod.",
+        odstavce: [
+          { nadpis: "Předmět", ruka: "barva fasádní vápenná, odstín ~~bílý~~ žlutý, 40 kg" },
+          { nadpis: "Odstín", ruka: "co nejpodobnější bramborové kaši (vzorek přiložen)" },
+          { nadpis: "Dále", ruka: "červená 1 plechovka (na nápis), štětce 2 ks, hadry dle potřeby" },
+          { nadpis: "Účel", ruka: "přetření mateřské školy č. 170 po mimořádné události" },
+          { nadpis: "Termín", ruka: "ihned, nejpozději do příchodu dětí" },
+          { nadpis: "Vyřízení", ruka: "Vzorek kaše sklad nepřijal. Odstín vybrán od oka.", uredni: true }
+        ],
+        podpisy: ["Za MNV", "Převzal malíř"],
+        razitko: ["MÍSTNÍ", "NÁRODNÍ VÝBOR", "RAČICE"],
+        obdelnik: "VYDÁNO ZE SKLADU",
+        barva: [[84, 2, 9], [76, 11, 4], [90, 40, 5]]
+      },
       koza: { x: 99.1, y: 50.6, s: 0.36, orez: [107.6, 54.6, 128.2, 83.6], hlaska: "Z okna školky je nejlepší výhled na tu flekatou spoušť. Já jsem jen dodala mléko, kaši jsem nekopla!" }
     },
     4: {

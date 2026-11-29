@@ -13,7 +13,8 @@
  *   kopyto:    true = otisk kozího kopyta v rohu,
  *   obdelnik:  text hranatého razítka (vyřizovací razítko úřadu),
  *   krouzky:   [[x %, y %, průměr %], …] mokré kroužky od půllitru,
- *   ohorely:   true = ohořelý pravý horní roh
+ *   ohorely:   true = ohořelý pravý horní roh,
+ *   barva:     [[x %, y %, průměr %], …] kapky žluté fasádní barvy (stékají dolů)
  * Odstavec může mít místo text/body i ruka: text vyplněný rukou do tiskopisu (inkoust, ~~škrt~~ funguje taky),
  * a uredni: true = poznámka úředníka (fialová tužka).
  * }
@@ -54,6 +55,9 @@
       html += '<i class="ls-krouzek" style="left:' + k[0] + "%;top:" + k[1] + "%;width:" + k[2] + '%"></i>';
     });
     if (l.obdelnik) html += '<div class="ls-obdelnik" aria-hidden="true">' + esc(l.obdelnik) + "</div>";
+    (l.barva || []).forEach(function (k) {
+      html += '<i class="ls-barva" style="left:' + k[0] + "%;top:" + k[1] + "%;width:" + k[2] + '%"></i>';
+    });
     if (l.ohorely) html += '<i class="ls-ohorely" aria-hidden="true"></i>';
     if (l.kopyto) html += KOPYTO;
     var d = document.createElement("article");

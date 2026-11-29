@@ -91,11 +91,11 @@ window.PD_OBCE.push({
       pozice: [49.279924, 16.873720], // RÚIAN, čp. 170 (sídlo MŠ Račice-Pístovice)
       priblizne: false,
       text: [
-        "Náčelník hasičů měl toho dne plné ruce práce. Hlídal tlak v hadici, teplotu v chladicí nádrži a kontroloval, jestli pivo teče od výčepu až do hasičárny. Kvůli tomu úplně zapomněl vyzvednout syna ze školky.",
-        "Chlapec zrovna prožíval období vzdoru. Čekal sám a nudil se. A tak ze vzdoru kopl do kýble, ve kterém od oběda stála hořká bramborová kaše z hostince.",
+        "Náčelník měl s pivovodem tolik práce, že úplně zapomněl vyzvednout syna ze školky.",
+        "Chlapec zrovna prožíval období vzdoru. Čekal sám a nudil se. A tak ze vzdoru kopl do kýble s hořkou bramborovou kaší z hostince. Stála tam od oběda, protože ji žádné dítě nechtělo ani ochutnat.",
         "Kaše se rozprskla po zdech, oknech i dveřích. Bílá školka byla během chvíle celá flekatá.",
         "Starostliví rodiče se postavili za stravování svých dětí. Na protest přestali chodit na sběr hluchavek. Ti odvážnější v noci namalovali na štít školky velký červený nápis: Na kaši záleží!",
-        "Ráno poslal národní výbor malíře, ať ostudu co nejrychleji napraví. Měl setřít kaši ze zdí a celou školku přetřít na žluto, aby se fleky ztratily. Upravil i nápis: z „Na kaši záleží“ bylo rázem „Naší mládeži“."
+        "Ráno poslal národní výbor malíře, ať ostudu napraví. Školku přetřel na žluto, aby fleky nebyly vidět, a nápis jen trochu upravil: z „Na kaši záleží“ bylo „Naší mládeži“. Zní to skoro stejně, a tak rodiče mávli rukou."
       ],
       // minihra (js/hry.js → pexeso): 6 dvojic školkových značek, pokaždé jinak zamíchané; časy se neukládají
       hra: {

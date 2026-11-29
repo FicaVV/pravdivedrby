@@ -815,6 +815,8 @@ button.compass { font: inherit; color: var(--ink); cursor: pointer; padding: 0; 
 .listina .ls-ohorely { position: absolute; right: -2px; top: -2px; width: 96px; height: 80px; pointer-events: none;
   background: radial-gradient(ellipse at 100% 0, #f7f4ec00 0, #2b2722 0 30%, #5a3b1c 38%, rgba(140,90,40,.45) 50%, rgba(160,120,60,.12) 62%, transparent 72%);
   clip-path: polygon(100% 0, 18% 0, 28% 12%, 22% 22%, 40% 30%, 36% 44%, 58% 52%, 62% 70%, 80% 74%, 86% 92%, 100% 100%); }
+.listina .ls-barva { position: absolute; aspect-ratio: 1; border-radius: 47% 53% 44% 56%; pointer-events: none; mix-blend-mode: multiply; background: rgba(240,184,0,.55); }
+.listina .ls-barva::after { content: ""; position: absolute; left: 42%; top: 70%; width: 16%; height: 120%; border-radius: 0 0 40% 40% / 0 0 20% 20%; background: inherit; }
 .listina .ls-kopyto { position: absolute; left: 10px; top: 8px; width: 26px; height: 24px; fill: #6b5a3a; opacity: .55; }
 
 .listina-nahled { display: flex; gap: 12px; align-items: center; width: 100%; padding: 8px; margin: 4px 0 8px; background: rgba(255,253,248,.55);
