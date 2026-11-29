@@ -97,11 +97,11 @@ window.PD_OBCE.push({
         "Starostliví rodiče se postavili za stravování svých dětí. Na protest přestali chodit na sběr hluchavek. Ti odvážnější v noci namalovali na štít školky velký červený nápis: Na kaši záleží!",
         "Ráno poslal národní výbor malíře, ať ostudu co nejrychleji napraví. Měl setřít kaši ze zdí a celou školku přetřít na žluto, aby se fleky ztratily. Upravil i nápis: z „Na kaši záleží“ bylo rázem „Naší mládeži“."
       ],
-      // minihra (js/hry.js → pexeso): 6 dvojic školkových značek, pokaždé jinak zamíchané; časy se ukládají v telefonu
+      // minihra (js/hry.js → pexeso): 6 dvojic školkových značek, pokaždé jinak zamíchané; časy se neukládají
       hra: {
         typ: "pexeso",
         nadpis: "Čí je to značka?",
-        zadani: "Než si pro kluka někdo přišel, seděl v šatně pod věšáky. Každé dítě tu mělo svou značku, aby si nepopletlo kabátek. Najdi všech šest dvojic. Poslední, která zbude, patří zapomenutému klukovi. Čas běží od první otočené kartičky, tak se můžeš poměřit s kamarády.",
+        zadani: "Než si pro kluka někdo přišel, seděl v šatně pod věšáky. Každé dítě tu mělo svou značku, aby si nepopletlo kabátek. Najdi všech šest dvojic. Poslední, která zbude, patří zapomenutému klukovi. Čas běží od první otočené kartičky. Chceš se poměřit s kamarády? Zapamatuj si ho!",
         hotovo: "Hotovo! Poslední dvojice: {znacka}. Tuhle značku měl na věšáku náčelníkův syn."
       }
     },

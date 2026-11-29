@@ -670,7 +670,7 @@
 
   // =====================================================================
   // 3) Mateřská škola: pexeso se školkovými značkami (6 dvojic, pokaždé jinak zamíchané)
-  // Časy se ukládají v telefonu (localStorage), ať si to může zahrát víc lidí a porovnat se.
+  // Stopky a počet otočení; časy se nikam neukládají, kdo se chce poměřit, musí si je pamatovat.
   // =====================================================================
   var ZNACKY = {
     hruska: { jm: "hruška", d: [
@@ -716,9 +716,6 @@
       return (c[1] ? '<path d="' + c[0] + '" fill="' + c[1] + '"/>' : "") + ln(P, c[0], c[2] || 1.6, "", c[3]);
     }).join("") + '</svg>';
   }
-  var PX_KEY = "pd-pexeso-casy";
-  function pxCasy() { try { return JSON.parse(localStorage.getItem(PX_KEY)) || []; } catch (e) { return []; } }
-  function pxUloz(l) { try { localStorage.setItem(PX_KEY, JSON.stringify(l)); } catch (e) { /* soukromé okno */ } }
   function pxCas(s) {
     var m = Math.floor(s / 60), r = (s - m * 60).toFixed(1).replace(".", ",");
     return m ? m + ":" + (s - m * 60 < 10 ? "0" : "") + r : r + " s";
@@ -742,49 +739,13 @@
     var casEl = E("span", { class: "px-cas", text: "0,0 s" }), tahEl = E("span", { class: "px-tahy", text: "0 otočení" });
     bar.appendChild(casEl); bar.appendChild(tahEl);
     g.box.insertBefore(bar, g.stage);
-    var tab = E("div", { class: "px-tab", hidden: "" });
-    g.box.appendChild(tab);
     var els = Array.prototype.slice.call(g.stage.querySelectorAll(".px-k"));
     var otoc = [], hotovych = 0, tahy = 0, t0 = 0, stopky = null, zamek = false;
-
-    function ukazTabulku(nove) {
-      var l = pxCasy();
-      if (!l.length) return;
-      tab.innerHTML = "";
-      tab.appendChild(E("h4", { text: "Nejlepší časy v tomhle telefonu" }));
-      var ol = E("ol");
-      var top = l.slice(0, 5);
-      if (nove && top.indexOf(nove) < 0) top.push(nove);
-      top.forEach(function (z) {
-        var li = E("li", { class: z === nove ? "px-ja" : "" }, [
-          E("span", { class: "px-por", text: (l.indexOf(z) + 1) + "." }),
-          E("span", { class: "px-jm", text: z.jm || "Hráč" }),
-          E("span", { class: "px-t", text: pxCas(z.t) }),
-          E("span", { class: "px-o", text: z.o + "×" })]);
-        ol.appendChild(li);
-      });
-      tab.appendChild(ol);
-      if (nove) {
-        // jméno k novému času (předvyplní se poslední použité)
-        var inp = E("input", { type: "text", maxlength: "16", placeholder: "Jméno", "aria-label": "Jméno k tomuto času", value: nove.jm || "" });
-        var ok = E("button", { type: "button", class: "btn btn-small", text: "Uložit jméno" });
-        function uloz() {
-          var v = inp.value.trim().slice(0, 16); nove.jm = v;
-          try { localStorage.setItem(PX_KEY + "-jm", v); } catch (e) {}
-          var l2 = pxCasy(); l2.forEach(function (z) { if (z.id === nove.id) z.jm = v; }); pxUloz(l2);
-          ukazTabulku(null);
-        }
-        ok.addEventListener("click", uloz);
-        inp.addEventListener("keydown", function (e) { if (e.key === "Enter") uloz(); });
-        tab.appendChild(E("div", { class: "px-jmeno" }, [inp, ok]));
-      }
-      tab.hidden = false;
-    }
 
     if (hotovo) {
       els.forEach(function (el) { el.classList.add("lic", "par"); el.disabled = true; });
       bar.hidden = true;
-      ukazTabulku(null);
+      fb.textContent = "Všechny značky mají svou dvojici. Zahraj si znovu a zkus být rychlejší!";
       return g.box;
     }
     function tik() { casEl.textContent = pxCas((performance.now() - t0) / 1000); }
@@ -792,15 +753,10 @@
       clearInterval(stopky);
       var t = Math.round((performance.now() - t0) / 100) / 10;
       casEl.textContent = pxCas(t);
-      var posledni = ZNACKY[karty[otoc.length ? otoc[0] : els.filter(function (e) { return e.dataset.last; })[0].dataset.i]];
-      var jm = ""; try { jm = localStorage.getItem(PX_KEY + "-jm") || ""; } catch (e) {}
-      var z = { id: Date.now(), t: t, o: tahy, jm: jm };
-      var l = pxCasy(); l.push(z); l.sort(function (a, c) { return a.t - c.t || a.o - c.o; }); pxUloz(l.slice(0, 20));
-      var poradi = pxCasy().map(function (q) { return q.id; }).indexOf(z.id);
+      var posledni = ZNACKY[karty[otoc[0]]];
       fb.textContent = (b.hra.hotovo || "").replace("{znacka}", posledni ? posledni.jm : "") +
-        " Tvůj čas: " + pxCas(t) + " a " + tahy + " otočení" + (poradi === 0 && l.length > 1 ? ". Nový rekord!" : ".");
+        " Tvůj čas: " + pxCas(t) + " a " + tahy + " otočení.";
       g.finish();
-      ukazTabulku(pxCasy().filter(function (q) { return q.id === z.id; })[0] || null);
     }
     els.forEach(function (el) {
       el.addEventListener("click", function () {
@@ -814,7 +770,6 @@
         var a = els[otoc[0]], c = els[otoc[1]];
         if (karty[otoc[0]] === karty[otoc[1]]) {
           hotovych++; g.set(hotovych);
-          a.dataset.last = c.dataset.last = "1";
           setTimeout(function () { a.classList.add("par"); c.classList.add("par"); a.disabled = c.disabled = true; SFX.pop(); vibrate(20); }, 250);
           var posl = otoc[0]; otoc = [];
           if (hotovych === PARU) { otoc = [posl]; setTimeout(konec, 700); }
