@@ -670,7 +670,7 @@
 
   // =====================================================================
   // 3) Mateřská škola: pexeso se školkovými značkami (6 dvojic, pokaždé jinak zamíchané)
-  // Stopky a počet otočení; časy se nikam neukládají, kdo se chce poměřit, musí si je pamatovat.
+  // Stopky a počet otočení, nic se neukládá.
   // =====================================================================
   var ZNACKY = {
     hruska: { jm: "hruška", d: [

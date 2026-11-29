@@ -101,7 +101,7 @@ window.PD_OBCE.push({
       hra: {
         typ: "pexeso",
         nadpis: "Čí je to značka?",
-        zadani: "Než si pro kluka někdo přišel, seděl v šatně pod věšáky. Každé dítě tu mělo svou značku, aby si nepopletlo kabátek. Najdi všech šest dvojic. Poslední, která zbude, patří zapomenutému klukovi. Čas běží od první otočené kartičky. Chceš se poměřit s kamarády? Zapamatuj si ho!",
+        zadani: "Než si pro kluka někdo přišel, seděl v šatně pod věšáky. Každé dítě tu mělo svou značku, aby si nepopletlo kabátek. Najdi všech šest dvojic. Poslední, která zbude, patří zapomenutému klukovi. Čas běží od první otočené kartičky.",
         hotovo: "Hotovo! Poslední dvojice: {znacka}. Tuhle značku měl na věšáku náčelníkův syn."
       }
     },
