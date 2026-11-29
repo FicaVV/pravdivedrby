@@ -20,7 +20,8 @@ console.log("img/racice/3-skolka.svg", zluta.length, "B");
 // ---------- bílá s kaší ----------
 // zdi bez žlutého šrafování (zem pod školkou zůstává)
 const ZDI = ["M6 140 V62 H64 V140Z", "M136 140 V62 H194 V140Z", "M62 140 V34 H138 V140Z"];
-let bila = src.replace(NAPIS, "$1NA KAŠI ZÁLEŽÍ$3");
+// protestní nápis je červený (rodiče ho v noci namalovali červenou barvou)
+let bila = src.replace(NAPIS, (m, a, t, z) => a.replace(/fill="[^"]*"/, 'fill="#c2341e"') + "NA KAŠI ZÁLEŽÍ" + z);
 for (const d of ZDI) {
   const a = `<path d="${d}" fill="url(#${P}yel)"/>`;
   if (!bila.includes(a)) throw new Error("Nenašla se žlutá zeď " + d);

@@ -861,6 +861,8 @@
     var svg = '<svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Kluk u školky a kýbl s kaší">' +
       defs(P) + backdrop(b.hra.obrazek || "img/racice/3-skolka-cista.svg") +
       '<g class="kp-kase">' + backdrop(b.hra.potom || "img/racice/3-skolka-kase.svg") + '</g>' +
+      // v noci přibude protestní nápis (bílá školka s kaší a NA KAŠI ZÁLEŽÍ)
+      '<g class="kp-napis">' + backdrop(b.hra.noc || "img/racice/3-skolka-bila.svg") + '</g>' +
       '<g class="kp-kid" transform="translate(120 130) scale(1.5)">' +
         '<g class="kp-noha">' + ln(P, "M2 -1 L3 6", 2) + '</g>' + ln(P, "M-2 -1 L-3 6", 2) +
         shape(P, "M-7 0 C-7 -10 -5 -16 0 -16 C5 -16 7 -10 7 0 Z", "#9fc3ee", 1.3) +
@@ -876,7 +878,7 @@
     var g = shell(b, hotovo, { svg: svg, label: "Kluk u školky a kýbl s kaší" });
     g.onDone(onDone);
     var kid = g.svg.querySelector(".kp-kid"), kybl = g.svg.querySelector(".kp-kybl");
-    if (hotovo) { g.svg.classList.add("kp-po"); kybl.style.display = "none"; return g.box; }
+    if (hotovo) { g.svg.classList.add("kp-po", "kp-noc"); kybl.style.display = "none"; return g.box; }
     var btn = E("button", { class: "btn btn-primary btn-block", type: "button", text: "A co bylo dál?" });
     g.box.insertBefore(btn, g.box.querySelector(".dj-count"));
     btn.addEventListener("click", function () {
@@ -892,7 +894,8 @@
         var c = ac(); [0, 0.12, 0.26].forEach(function (d) { SFX.pop(c && d ? c.currentTime + d : undefined); });
         vibrate([20, 40, 20, 40, 40]);
         kybl.style.display = "none"; kid.classList.remove("kopa");
-        setTimeout(function () { g.finish(false, true); }, 900);
+        setTimeout(function () { g.svg.classList.add("kp-noc"); SFX.pen(); }, 1400);
+        setTimeout(function () { g.finish(false, true); }, 2600);
       })();
     });
     return g.box;

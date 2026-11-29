@@ -240,8 +240,10 @@
 @keyframes rz-x { to { opacity: 0; } }
 .kp-kase { opacity: 0; transition: opacity .3s ease-out; }
 .kp-po .kp-kase { opacity: 1; }
+.kp-napis { opacity: 0; transition: opacity .9s ease-in; }
+.kp-noc .kp-napis { opacity: 1; }
 .kp-smich, .kp-po .kp-zly { display: none; }
 .kp-po .kp-smich { display: inline; }
 .kp-noha { transform-box: fill-box; transform-origin: 0 0; transition: transform .15s ease-out; }
 .kp-kid.kopa .kp-noha { transform: rotate(-70deg); }
-@media (prefers-reduced-motion: reduce) { .rz-kr, .rz-x { animation: none; } .kp-kase { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .rz-kr, .rz-x { animation: none; } .kp-kase, .kp-napis { transition: none; } }
