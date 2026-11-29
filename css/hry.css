@@ -238,6 +238,8 @@
 @keyframes rz-kr { from { stroke-width: 5; opacity: 0; } }
 .rz-x { stroke: #c2341e; stroke-width: 1.6; stroke-linecap: round; fill: none; animation: rz-x .7s ease-out forwards; }
 @keyframes rz-x { to { opacity: 0; } }
+.hr-prolni { animation: hr-prolni .6s ease-out; }
+@keyframes hr-prolni { from { opacity: 0; transform: scale(.97); } }
 .kp-kase { opacity: 0; transition: opacity .3s ease-out; }
 .kp-po .kp-kase { opacity: 1; }
 .kp-napis { opacity: 0; transition: opacity .9s ease-in; }
