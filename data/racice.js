@@ -97,13 +97,12 @@ window.PD_OBCE.push({
         "Starostliví rodiče se postavili za stravování svých dětí. Na protest přestali chodit na sběr hluchavek. Ti odvážnější v noci namalovali na štít školky velký červený nápis: Na kaši záleží!",
         "Ráno poslal národní výbor malíře, ať ostudu co nejrychleji napraví. Měl setřít kaši ze zdí a celou školku přetřít na žluto, aby se fleky ztratily. Upravil i nápis: z „Na kaši záleží“ bylo rázem „Naší mládeži“."
       ],
-      // minihra (js/hry.js → kase): stírání kaše a přemalování na žluto, zvuk audio/racice/umyvani.mp3
+      // minihra (js/hry.js → pexeso): 6 dvojic školkových značek, pokaždé jinak zamíchané; časy se neukládají
       hra: {
-        typ: "kase",
-        nadpis: "Umyj a přemaluj školku",
-        zadani: "Teď jsi malíř na lešení ty. Přejížděj prstem po školce: setřeš kaši a rovnou natřeš zdi na žluto. Jenže ten kluk v období vzdoru má vzteku pořád dost: když vykoukne s kýblem, klepni na něj, ať dá chvíli pokoj. Nové fleky kaše musíš setřít znovu.",
-        hotovo: "Hotovo! Školka je žlutá jako kaše a na štítu svítí „NAŠÍ MLÁDEŽI“. Zní to skoro stejně, ne? Rodiče mávli rukou a nápis tam vydržel dodnes.",
-        zvuk: "audio/racice/umyvani.mp3"
+        typ: "pexeso",
+        nadpis: "Čí je to značka?",
+        zadani: "Než si pro kluka někdo přišel, seděl v šatně pod věšáky. Každé dítě tu mělo svou značku, aby si nepopletlo kabátek. Najdi všech šest dvojic. Poslední, která zbude, patří zapomenutému klukovi. Čas běží od první otočené kartičky.",
+        hotovo: "Hotovo! Poslední dvojice: {znacka}. Tuhle značku měl na věšáku náčelníkův syn."
       }
     },
     {

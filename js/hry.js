@@ -669,6 +669,124 @@
   };
 
   // =====================================================================
+  // 3) Mateřská škola: pexeso se školkovými značkami (6 dvojic, pokaždé jinak zamíchané)
+  // Stopky a počet otočení, nic se neukládá.
+  // =====================================================================
+  var ZNACKY = {
+    hruska: { jm: "hruška", d: [
+      ["M20 10 C16 10 15.5 14 15.5 17 C15.5 20.5 10 22 10 28.5 C10 34 15 36 20 36 C25 36 30 34 30 28.5 C30 22 24.5 20.5 24.5 17 C24.5 14 24 10 20 10 Z", "#d6dc7a"],
+      ["M20 10 C20 7.5 21 5.5 22.5 4", 0],
+      ["M21.5 7.5 C24 4.5 28 4.5 30 6 C27.5 9 24 9.5 21.5 7.5 Z", "#8fb85a"]] },
+    hribek: { jm: "hříbek", d: [
+      ["M15 23 C15 28 14.5 32 13 35.5 C17 36.5 23 36.5 27 35.5 C25.5 32 25 28 25 23", "#f3ead6"],
+      ["M5.5 23 C5.5 12.5 12.5 7 20 7 C27.5 7 34.5 12.5 34.5 23 C26 25 14 25 5.5 23 Z", "#b5652b"],
+      ["M13 13 A2 2 0 1 0 17 13 A2 2 0 1 0 13 13 M23 11.5 A1.6 1.6 0 1 0 26.2 11.5 A1.6 1.6 0 1 0 23 11.5 M26 18 A2 2 0 1 0 30 18 A2 2 0 1 0 26 18 M9.5 19 A1.4 1.4 0 1 0 12.3 19 A1.4 1.4 0 1 0 9.5 19", "#fffdf7", 0.9]] },
+    tresne: { jm: "třešně", d: [
+      ["M13 24 C15 17 19 10 25 6 M27 25 C26 18 26 11 25 6", 0],
+      ["M25 6 C29 2.5 34 3.5 36 5.5 C33 9.5 28 9.5 25 6 Z", "#8fb85a"],
+      ["M7 29 A6 6 0 1 0 19 29 A6 6 0 1 0 7 29 Z", "#c2341e"],
+      ["M21 30 A6 6 0 1 0 33 30 A6 6 0 1 0 21 30 Z", "#c2341e"],
+      ["M10 27 C10.5 25.5 11.5 25 12.5 24.8 M24 28 C24.5 26.5 25.5 26 26.5 25.8", 0, 1]] },
+    slunicko: { jm: "sluníčko", d: [
+      ["M20 3.5 V8 M20 32 V36.5 M3.5 20 H8 M32 20 H36.5 M8.3 8.3 L11.5 11.5 M28.5 28.5 L31.7 31.7 M31.7 8.3 L28.5 11.5 M11.5 28.5 L8.3 31.7", 0],
+      ["M11 20 A9 9 0 1 0 29 20 A9 9 0 1 0 11 20 Z", "#eeb33b"],
+      ["M16.5 18.5 V19.3 M23.5 18.5 V19.3 M16 22.5 C18 25 22 25 24 22.5", 0, 1.3]] },
+    kyticka: { jm: "kytička", d: [
+      ["M20 21 V37", 0],
+      ["M20 31 C23.5 27 28 27.5 30 29 C27.5 32.5 23 33 20 31 Z", "#8fb85a"],
+      ["M20 3.5 A4.6 4.6 0 0 1 24.4 10.4 A4.6 4.6 0 0 1 26.8 17.8 A4.6 4.6 0 0 1 20 22 A4.6 4.6 0 0 1 13.2 17.8 A4.6 4.6 0 0 1 15.6 10.4 A4.6 4.6 0 0 1 20 3.5 Z", "#f2a7b8"],
+      ["M16.6 13.6 A3.4 3.4 0 1 0 23.4 13.6 A3.4 3.4 0 1 0 16.6 13.6 Z", "#eeb33b"]] },
+    rybicka: { jm: "rybička", d: [
+      ["M28 20 L36 12.5 L35 27.5 Z", "#9fc3ee"],
+      ["M5 20 C10.5 11.5 23 10.5 29.5 20 C23 29.5 10.5 28.5 5 20 Z", "#9fc3ee"],
+      ["M12.5 17.5 V18.6 M8 22 C8.8 22.6 9.6 22.6 10.4 22 M19 14.5 C21 17.5 21 22.5 19 25.5", 0, 1.2]] },
+    destnik: { jm: "deštník", d: [
+      ["M20 21 V32.5 C20 35.5 15 35.5 15 32.5 M20 7 V3.8", 0],
+      ["M4.5 21.5 C4.5 12.5 11.5 7 20 7 C28.5 7 35.5 12.5 35.5 21.5 C33.5 19.5 30.5 19.5 28.5 21.5 C26.5 19.5 23 19.5 20 21.5 C17 19.5 13.5 19.5 11.5 21.5 C9.5 19.5 6.5 19.5 4.5 21.5 Z", "#c2341e"],
+      ["M20 7 C16 11 15 16 15.6 20.2 M20 7 C24 11 25 16 24.4 20.2", 0, 1]] },
+    lodicka: { jm: "lodička", d: [
+      ["M20 27 V5.5", 0],
+      ["M21.5 8 L32 24.5 H21.5 Z", "#fffdf7"],
+      ["M20 5.5 L25.5 7.5 L20 9.6 Z", "#c2341e", 1],
+      ["M5.5 27 H34.5 L30 34 H10 Z", "#b5652b"],
+      ["M3.5 37.5 C7.5 35.5 10.5 39.5 14.5 37.5 C18.5 35.5 21.5 39.5 25.5 37.5 C29.5 35.5 32.5 39.5 36.5 37.5", 0, 1.2, "#1f5fbf"]] }
+  };
+  function znackaSvg(P, k) {
+    return '<svg viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' + ZNACKY[k].d.map(function (c) {
+      return (c[1] ? '<path d="' + c[0] + '" fill="' + c[1] + '"/>' : "") + ln(P, c[0], c[2] || 1.6, "", c[3]);
+    }).join("") + '</svg>';
+  }
+  function pxCas(s) {
+    var m = Math.floor(s / 60), r = (s - m * 60).toFixed(1).replace(".", ",");
+    return m ? m + ":" + (s - m * 60 < 10 ? "0" : "") + r : r + " s";
+  }
+  HRY.pexeso = function (b, hotovo, onDone) {
+    var P = "px-", PARU = 6;
+    var klice = Object.keys(ZNACKY);
+    // pokaždé jiný výběr šesti značek i jiné rozložení (Fisher–Yates)
+    function zamichej(a) { for (var i = a.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+    var vyber = zamichej(klice.slice()).slice(0, PARU);
+    var karty = zamichej(vyber.concat(vyber));
+    var html = '<svg class="px-defs" width="0" height="0" aria-hidden="true">' + defs(P) + '</svg><div class="px-grid">' +
+      karty.map(function (k, i) {
+        return '<button type="button" class="px-k" data-i="' + i + '" aria-label="Kartička ' + (i + 1) + ', otočená rubem">' +
+          '<span class="px-in"><span class="px-rub"></span><span class="px-lic">' + znackaSvg(P, k) + '</span></span></button>';
+      }).join("") + '</div>';
+    var g = shell(b, hotovo, { svg: html, dots: PARU, tip: "Otoč dvě kartičky", label: "Pexeso se školkovými značkami, 12 kartiček" });
+    g.onDone(onDone);
+    var fb = g.box.querySelector(".feedback");
+    var bar = E("div", { class: "px-bar", "aria-live": "off" });
+    var casEl = E("span", { class: "px-cas", text: "0,0 s" }), tahEl = E("span", { class: "px-tahy", text: "0 otočení" });
+    bar.appendChild(casEl); bar.appendChild(tahEl);
+    g.box.insertBefore(bar, g.stage);
+    var els = Array.prototype.slice.call(g.stage.querySelectorAll(".px-k"));
+    var otoc = [], hotovych = 0, tahy = 0, t0 = 0, stopky = null, zamek = false;
+
+    if (hotovo) {
+      els.forEach(function (el) { el.classList.add("lic", "par"); el.disabled = true; });
+      bar.hidden = true;
+      fb.textContent = "Všechny značky mají svou dvojici. Zahraj si znovu a zkus být rychlejší!";
+      return g.box;
+    }
+    function tik() { casEl.textContent = pxCas((performance.now() - t0) / 1000); }
+    function konec() {
+      clearInterval(stopky);
+      var t = Math.round((performance.now() - t0) / 100) / 10;
+      casEl.textContent = pxCas(t);
+      var posledni = ZNACKY[karty[otoc[0]]];
+      fb.textContent = (b.hra.hotovo || "").replace("{znacka}", posledni ? posledni.jm : "") +
+        " Tvůj čas: " + pxCas(t) + " a " + tahy + " otočení.";
+      g.finish();
+    }
+    els.forEach(function (el) {
+      el.addEventListener("click", function () {
+        if (g.finished || zamek || el.classList.contains("lic")) return;
+        if (!t0) { t0 = performance.now(); stopky = setInterval(tik, 100); g.hideTip(); }
+        el.classList.add("lic"); el.setAttribute("aria-label", "Kartička: " + ZNACKY[karty[+el.dataset.i]].jm);
+        SFX.tick(); vibrate(8);
+        otoc.push(+el.dataset.i);
+        if (otoc.length < 2) return;
+        tahy++; tahEl.textContent = tahy + " otočení";
+        var a = els[otoc[0]], c = els[otoc[1]];
+        if (karty[otoc[0]] === karty[otoc[1]]) {
+          hotovych++; g.set(hotovych);
+          setTimeout(function () { a.classList.add("par"); c.classList.add("par"); a.disabled = c.disabled = true; SFX.pop(); vibrate(20); }, 250);
+          var posl = otoc[0]; otoc = [];
+          if (hotovych === PARU) { otoc = [posl]; setTimeout(konec, 700); }
+          else g.say("Dvojice! Zbývá " + (PARU - hotovych) + ".");
+        } else {
+          zamek = true;
+          setTimeout(function () {
+            [a, c].forEach(function (e) { e.classList.remove("lic"); e.setAttribute("aria-label", "Kartička " + (+e.dataset.i + 1) + ", otočená rubem"); });
+            otoc = []; zamek = false; SFX.whoosh();
+          }, 850);
+        }
+      });
+    });
+    return g.box;
+  };
+
+  // =====================================================================
   // 4) Kříž: zapal svíčku
   // =====================================================================
   HRY.svicka = function (b, hotovo, onDone) {
