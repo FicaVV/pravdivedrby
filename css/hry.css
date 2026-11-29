@@ -230,3 +230,18 @@
 .px-bar { display: flex; justify-content: space-between; font-weight: 700; font-size: 17px; font-variant-numeric: tabular-nums; }
 .px-cas::before { content: "⏱ "; }
 @media (prefers-reduced-motion: reduce) { .px-in { transition: none; } .px-k.par .px-lic { animation: none; } }
+
+/* ---------- 3) školka: zabav kluka (pexeso → rozdíly → kopnutí) ---------- */
+.hr-zabav { display: flex; flex-direction: column; gap: 18px; }
+.hr-rozdily .dj-stage { aspect-ratio: 200 / 306; cursor: pointer; }
+.rz-kr { animation: rz-kr .35s ease-out; }
+@keyframes rz-kr { from { stroke-width: 5; opacity: 0; } }
+.rz-x { stroke: #c2341e; stroke-width: 1.6; stroke-linecap: round; fill: none; animation: rz-x .7s ease-out forwards; }
+@keyframes rz-x { to { opacity: 0; } }
+.kp-kase { opacity: 0; transition: opacity .3s ease-out; }
+.kp-po .kp-kase { opacity: 1; }
+.kp-smich, .kp-po .kp-zly { display: none; }
+.kp-po .kp-smich { display: inline; }
+.kp-noha { transform-box: fill-box; transform-origin: 0 0; transition: transform .15s ease-out; }
+.kp-kid.kopa .kp-noha { transform: rotate(-70deg); }
+@media (prefers-reduced-motion: reduce) { .rz-kr, .rz-x { animation: none; } .kp-kase { transition: none; } }

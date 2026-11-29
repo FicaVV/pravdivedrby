@@ -1,7 +1,9 @@
 // Dvě podoby školky pro stanoviště 3 a minihru „Umyj a přemaluj školku“.
 // Spuštění: node tools/skolka-kresby.mjs
 //  - img/racice/3-skolka.svg       dnešní podoba: žlutá školka s nápisem NAŠÍ MLÁDEŽI (odměna, kronika, mapa)
-//  - img/racice/3-skolka-bila.svg  na začátku: bílá školka, fleky kaše a protestní nápis NA KAŠI ZÁLEŽÍ
+//  - img/racice/3-skolka-bila.svg  po noci: bílá školka, fleky kaše a protestní nápis NA KAŠI ZÁLEŽÍ
+//  - img/racice/3-skolka-cista.svg na začátku: bílá školka bez nápisu (minihra rozdíly, kopnutí do kýble)
+//  - img/racice/3-skolka-kase.svg  hned po kopnutí: bílá školka s kaší, ještě bez nápisu
 // Skript jde pouštět opakovaně, vychází z 3-skolka.svg a mění jen nápis, barvu zdí a kaši.
 import { readFileSync, writeFileSync } from "node:fs";
 const R = (p) => new URL("../" + p, import.meta.url);
@@ -64,3 +66,12 @@ const kase = '<g class="kase">' + B.map((q) => splat(...q)).join("") + "</g>";
 bila = bila.replace(/<\/svg>\s*$/, kase + "</svg>\n");
 writeFileSync(R("img/racice/3-skolka-bila.svg"), bila);
 console.log("img/racice/3-skolka-bila.svg", bila.length, "B");
+
+// ---------- bílá bez nápisu (čistá) a bílá s kaší bez nápisu ----------
+const bezNapisu = (svg) => svg.replace(NAPIS, "$1$3");
+const cista = bezNapisu(bila.replace(kase, ""));
+writeFileSync(R("img/racice/3-skolka-cista.svg"), cista);
+console.log("img/racice/3-skolka-cista.svg", cista.length, "B");
+const sKasi = bezNapisu(bila);
+writeFileSync(R("img/racice/3-skolka-kase.svg"), sKasi);
+console.log("img/racice/3-skolka-kase.svg", sKasi.length, "B");
