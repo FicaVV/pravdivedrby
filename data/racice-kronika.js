@@ -113,6 +113,41 @@
       koza: { x: 99.1, y: 50.6, s: 0.36, orez: [107.6, 54.6, 128.2, 83.6], hlaska: "Z okna školky je nejlepší výhled na tu flekatou spoušť. Já jsem jen dodala mléko, kaši jsem nekopla!" }
     },
     4: {
+      // Bible ponechaná u kříže, listuje se v ní (js/listiny.js → typ "kniha"); verše doslova z Bible kralické
+      listina: {
+        nazev: "Bible od kříže",
+        typ: "kniha",
+        desky: ["BIBLÍ", "SVATÁ"],
+        stranky: [
+          { titul: ["BIBLÍ SVATÁ", "aneb všecka svatá Písma", "Starého i Nového zákona", "podle vydání kralického", "z roku 1613"],
+            ruka: "Ke kříži, ať se tu má kdo pomodlit, i když zrovna neví, kudy dál. Od farníků, Račice 1936." },
+          { zahlavi: "PŘÍSLOVÍ", kapitola: "Kapitola XXIII.", strana: "617",
+            verse: [
+              { c: "29", text: "Komu běda? komu ouvech? komu svady? komu křik? komu rány darmo? komu červenost očí?" },
+              { c: "30", text: "Těm, kteříž se zdržují na víně; těm, kteříž chodí, aby vyhledali strojené víno." },
+              { c: "31", text: "Nehleď na víno rdící se, že vydává v koflíku záři svou, a přímo vyskakuje.", podtrh: "Nehleď na víno rdící se" },
+              { c: "32", text: "Naposledy jako had uštípne, a jako štír ušťkne." }
+            ],
+            poznamka: "O desítce tu nic není." },
+          { zahlavi: "KAZATEL", kapitola: "Kapitola III.", strana: "633",
+            verse: [
+              { c: "1", text: "Všeliká věc má jistý čas, a každé předsevzetí pod nebem svou chvíli.", podtrh: "Všeliká věc má jistý čas" },
+              { c: "2", text: "Jest čas rození i čas umírání, čas sázení a čas vykopání, což vsazeno bývá;" },
+              { c: "3", text: "Čas mordování a čas hojení, čas boření a čas stavení;" }
+            ],
+            poznamka: "i čas sbírání hluchavek", vlozka: "hluchavka" },
+          { zahlavi: "EVANGELIUM SV. MATOUŠE", kapitola: "Kapitola V.", strana: "6",
+            verse: [
+              { c: "14", text: "Vy jste světlo světa. Nemůžeť město na hoře ležící skryto býti." },
+              { c: "15", text: "Aniž rozsvěcují svíce a stavějí ji pod kbelec, ale na svícen; i svítí všechněm, kteříž v domu jsou.", podtrh: "stavějí ji pod kbelec" },
+              { c: "16", text: "Tak svěť světlo vaše před lidmi, ať vidí skutky vaše dobré, a slaví Otce vašeho, jenž jest v nebesích." }
+            ],
+            poznamka: "Ani do kýble!" },
+          { zahlavi: "LIST JAKUBŮV", kapitola: "Kapitola III.", strana: "243",
+            verse: [{ c: "5", text: "Tak i jazyk malý úd jest, avšak veliké věci provodí. Aj, maličký oheň, kterak veliký les zapálí!", podtrh: "Aj, maličký oheň, kterak veliký les zapálí!" }],
+            poznamka: "a zbrojnici taky", ohorely: true }
+        ]
+      },
       koza: { x: 40.7, y: 103.6, s: 0.16, hlaska: "Tady na kopečku je klid. U kříže se nemečí, tak jen šeptám: dobře ti to jde." }
     },
     5: {
