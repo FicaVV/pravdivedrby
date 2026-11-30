@@ -86,7 +86,7 @@ window.PD_OBCE.push({
       id: 3,
       nazev: "Mateřská škola",
       // predtim: bílá školka s kaší a nápisem NA KAŠI ZÁLEŽÍ, ukazuje se, dokud hráč úkol nesplní
-      ilustrace: { obrazek: "img/racice/3-skolka.svg", predtim: "img/racice/3-skolka-bila.svg", popis: "Žlutá školka s nápisem NAŠÍ MLÁDEŽI", mezi: [{ po: 0, src: "img/racice/3-predel-budik.svg", popis: "Budík, na syna se zapomnělo", maly: true }, { po: 4, src: "img/racice/3-predel-stetec.svg", popis: "Štětec s červenou barvou", maly: true }, { po: 5, src: "img/racice/3-predel-barva.svg", popis: "Plechovka žluté barvy", maly: true }] },
+      ilustrace: { obrazek: "img/racice/3-skolka.svg", predtim: "img/racice/3-skolka-bila.svg", popis: "Žlutá školka s nápisem NAŠÍ MLÁDEŽI", mezi: [{ po: 1, src: "img/racice/3-predel-budik.svg", popis: "Budík, na syna se zapomnělo", maly: true }, { po: 3, src: "img/racice/3-predel-stetec.svg", popis: "Štětec s červenou barvou", maly: true }, { po: 5, src: "img/racice/3-predel-barva.svg", popis: "Plechovka žluté barvy", maly: true }] },
       adresa: "Račice 170",
       pozice: [49.279924, 16.873720], // RÚIAN, čp. 170 (sídlo MŠ Račice-Pístovice)
       priblizne: false,
@@ -94,8 +94,8 @@ window.PD_OBCE.push({
         "Náčelník měl s pivovodem tolik práce, že úplně zapomněl vyzvednout syna ze školky.",
         "Chlapec zrovna prožíval období vzdoru. Čekal sám a nudil se. A tak ze vzdoru kopl do kýble s hořkou bramborovou kaší z hostince. Stála tam od oběda, protože ji žádné dítě nechtělo ani ochutnat.",
         "Kaše se rozprskla po zdech, oknech i dveřích. Bílá školka byla během chvíle celá flekatá.",
-        "Večer se zpráva o flekaté školce rozkřikla po celé obci. Rodiče teprve teď zjistili, co jejich děti dostávají k obědu: hořkou kaši z hostince, kterému ten den hygienik zavřel kuchyni.",
-        "Starostliví rodiče se postavili za stravování svých dětí. Na protest se nezúčastnili povinného sběru hluchavek. Ti odvážnější dokonce v noci namalovali na štít školky velký červený nápis: Na kaši záleží!",
+        "Večer se zpráva o flekaté školce rozkřikla po celé obci. Teprve teď vyšlo najevo, co děti ve školce dostávají k obědu: hořkou kaši z hostince, kterému ten den hygienik zavřel kuchyni.",
+        "Starostliví rodiče se postavili za stravování svých ratolestí. Na protest se nezúčastnili povinného sběru hluchavek. Ti odvážnější dokonce v noci namalovali na štít školky velký červený nápis: Na kaši záleží!",
         "Jak je dnes vidět, nápis bylo časem nutné upravit. Žlutá barva už ale na školce zůstala."
       ],
       // minihra (js/hry.js → zabav): návrat do toho odpoledne; hráč zabavuje kluka pexesem,
@@ -105,8 +105,8 @@ window.PD_OBCE.push({
         kroky: [{
           typ: "pexeso",
           nadpis: "Zabav kluka: pexeso",
-          zadani: "Vraťme se k tomu odpoledni. Kluk sedí v šatně pod věšáky a nudí se. Každé dítě tu má svou značku, aby si nepopletlo kabátek. Zahraj si s ním pexeso a najdi všech šest dvojic. Poslední, která zbude, je jeho značka. Čas běží od první otočené kartičky.",
-          hotovo: "Poslední dvojice: {znacka}. Tuhle značku měl na věšáku náčelníkův syn. Tvůj čas: {cas}. Jenže kluka už pexeso nebaví."
+          zadani: "Vraťme se k tomu odpoledni. Kluk sedí v šatně pod věšáky a nudí se. Každé dítě tu má svou značku, aby si nepopletlo kabátek. Zahraj si s ním pexeso a najdi všech šest dvojic. Čas běží od první otočené kartičky.",
+          hotovo: "Všech šest dvojic! Tvůj čas: {cas}. Jenže kluka už pexeso nebaví."
         }, {
           typ: "kopanec",
           kicker: "Konec odpoledne",
