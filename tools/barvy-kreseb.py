@@ -28,8 +28,7 @@ PLAN = {
     "3-skolka-bila.svg": [("text", "#b5402c")],
     "4-kriz.svg": [("srafa", "M134 136 h8 v-12 h-8Z", RED, .9), ("srafa", "M150 100 C150 92", BLUE, .5)],
     "5-amplion.svg": [("srafa", "M26 140 V60 H34 V140Z", RED, .8)],
-    "5-stadion.svg": [("srafa", "M152 140 V30 H160 V140Z", RED, .8), ("cara", "M10 140 V60 H84 V140", RED, 1.3),
-                      ("cara", "M58 72 C62 76 66 78 71 78", RED, 1.8)],
+    # 5-stadion.svg a 5-stadion-hraje.svg kreslí barevně rovnou tools/stadion-kresby.mjs
     "6-florian.svg": [("srafa", "M123 6 L138 10", RED, .9), ("srafa", "M72 40 H84 L82 50 H74Z", BLUE, .85),
                       ("vypln", "M93 15 C93 8 107 8 107 15Z", RED), ("cara", "M74 50 C72 54 74 58 76 60", BLUE, 1.6)],
     "6-moskvic.svg": [("srafa", "M40 118 C44 104", BLUE, .7)],

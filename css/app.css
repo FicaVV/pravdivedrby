@@ -333,6 +333,27 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 900; line-height: 1.
 .hymn h3 { font-size: 22px; line-height: 1.2; margin: 0; }
 .hymn p { margin: 0; }
 .hymn audio { width: 100%; }
+/* vlastní přehrávač nahrávky (js/app.js → prehravac) */
+.prehravac { width: 100%; display: flex; align-items: center; gap: 14px; }
+.pr-hraj { flex: none; width: 56px; height: 56px; border-radius: 50%; border: var(--stroke) solid var(--ink); background: var(--accent); color: var(--ink); display: grid; place-items: center; cursor: pointer; box-shadow: 0 3px 0 var(--ink); padding: 0; }
+.pr-hraj:active { transform: translateY(2px); box-shadow: 0 1px 0 var(--ink); }
+.pr-hraj svg { width: 26px; height: 26px; fill: currentColor; }
+.pr-hraj .pr-pauza, .prehravac.hraje .pr-play { display: none; }
+.prehravac.hraje .pr-pauza { display: inline; }
+.pr-stred { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.pr-lista { position: relative; height: 12px; border: 2px solid var(--ink); border-radius: 999px; background: var(--bg, #f7f4ec); cursor: pointer; touch-action: none; }
+.pr-hotovo { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: 999px; background: repeating-linear-gradient(-45deg, var(--accent) 0 5px, #f5cf4a 5px 10px); }
+.pr-jezdec { position: absolute; top: 50%; left: 0; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; background: var(--surface); border: 2px solid var(--ink); }
+.pr-lista:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.pr-radek { display: flex; justify-content: space-between; align-items: center; font-size: 14px; font-variant-numeric: tabular-nums; }
+.pr-vlny { display: inline-flex; align-items: flex-end; gap: 3px; height: 14px; }
+.pr-vlny i { width: 4px; height: 4px; background: var(--ink); border-radius: 2px; }
+.prehravac.hraje .pr-vlny i { animation: pr-vlna .9s ease-in-out infinite alternate; }
+.prehravac.hraje .pr-vlny i:nth-child(2) { animation-delay: -.3s; }
+.prehravac.hraje .pr-vlny i:nth-child(3) { animation-delay: -.6s; }
+.prehravac.hraje .pr-vlny i:nth-child(4) { animation-delay: -.15s; }
+@keyframes pr-vlna { from { height: 3px; } to { height: 14px; } }
+@media (prefers-reduced-motion: reduce) { .prehravac.hraje .pr-vlny i { animation: none; height: 10px; } }
 .lyrics { width: 100%; border-top: 2px dashed var(--line); padding-top: 10px; font-size: 17px; line-height: 1.55; }
 .lyrics p { margin: 0 0 12px; }
 
@@ -828,6 +849,37 @@ button.compass { font: inherit; color: var(--ink); cursor: pointer; padding: 0; 
 .listina .ls-tab th { font-weight: 400; letter-spacing: .04em; background: rgba(120,100,60,.06); }
 .listina .ls-tab td:first-child, .listina .ls-tab th:first-child { text-align: center; width: 1.6em; }
 .listina .ls-kopyto { position: absolute; left: 10px; top: 8px; width: 26px; height: 24px; fill: #6b5a3a; opacity: .55; }
+
+/* plakát turnaje (js/listiny.js → typ "plakat") */
+.listina.ls-plakat { background: #f2e8d0; color: #231f1b; padding: 26px 22px 20px; text-align: center; font-family: var(--font-body); overflow: hidden; }
+.ls-plakat::before { z-index: 1; background: linear-gradient(90deg, transparent 49.6%, rgba(90,70,40,.13) 50%, rgba(255,255,255,.3) 50.4%, transparent 51%),
+  linear-gradient(0deg, transparent 33%, rgba(90,70,40,.1) 33.3%, rgba(255,255,255,.25) 33.6%, transparent 34%, transparent 66%, rgba(90,70,40,.1) 66.3%, rgba(255,255,255,.25) 66.6%, transparent 67%),
+  radial-gradient(ellipse at 20% 10%, rgba(255,255,255,.35), transparent 50%), radial-gradient(ellipse at 90% 95%, rgba(120,80,30,.18), transparent 45%),
+  repeating-linear-gradient(0deg, transparent 0 3px, rgba(120,100,60,.035) 3px 4px); }
+.ls-plakat::after { content: ""; position: absolute; inset: 7px; border: 2px solid #231f1b; pointer-events: none; }
+.ls-plakat .pk-horni { font-size: 12px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; margin: 2px 0 6px; }
+.ls-plakat .pk-mic { display: block; width: 150px; height: 150px; margin: -4px auto -16px; border-radius: 50%; }
+.ls-plakat .pk-titul { margin: 0; font-family: var(--font-display); font-weight: 900; color: #c2341e; line-height: .86; letter-spacing: .01em; text-transform: uppercase; }
+.ls-plakat .pk-titul span { display: block; font-size: 44px; }
+.ls-plakat .pk-titul span + span { font-size: 64px; color: #231f1b; letter-spacing: .06em; }
+.ls-plakat .pk-pod { margin: 6px 0 10px; font-family: var(--font-display); font-weight: 800; font-size: 19px; font-style: italic; }
+.ls-plakat .pk-pas { background: #231f1b; color: #f2e8d0; margin: 0 -22px; padding: 8px 10px 9px; display: flex; flex-direction: column; gap: 1px; text-transform: uppercase; letter-spacing: .08em; font-size: 12px; font-weight: 700; }
+.ls-plakat .pk-pas b { font-family: var(--font-display); font-weight: 900; font-size: 25px; letter-spacing: .02em; color: #f0b800; text-transform: none; line-height: 1.05; }
+.ls-plakat .pk-kde { margin: 9px 0 6px; font-size: 13.5px; font-weight: 700; }
+.ls-plakat .pk-zapasy { margin: 0 auto 8px; border-collapse: collapse; font-size: 13px; }
+.ls-plakat .pk-zapasy td { padding: 2px 6px; border-bottom: 1px dotted #6b6252; text-align: left; }
+.ls-plakat .pk-zapasy td + td { text-align: right; font-weight: 700; color: #c2341e; }
+.ls-plakat .pk-drobne { list-style: none; margin: 0 0 8px; padding: 0; font-size: 12.4px; line-height: 1.4; }
+.ls-plakat .pk-tiskem { margin: 6px 0 0; font-family: "Special Elite", monospace; font-size: 8.6px; letter-spacing: .02em; opacity: .7; }
+.ls-plakat .pk-raz { right: 5%; bottom: 8px; width: 92px; height: 92px; font-size: 9px; transform: rotate(12deg); opacity: .7; }
+.ls-plakat .pk-zruseno { position: absolute; left: 50%; top: 41%; z-index: 2; transform: translate(-50%, -50%) rotate(-21deg); pointer-events: none;
+  border: 7px solid #d12a12; outline: 3px solid #d12a12; outline-offset: 5px; padding: 2px 16px 0; color: #d12a12; opacity: 1; background: rgba(242,232,208,.55); box-shadow: 0 0 0 1px rgba(242,232,208,.4);
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.6'/%3E%3C/filter%3E%3Crect width='120' height='60' filter='url(%23n)'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.6'/%3E%3C/filter%3E%3Crect width='120' height='60' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.ls-plakat .pk-zruseno span { font-family: "Special Elite", "Courier New", monospace; font-size: 64px; font-weight: 700; -webkit-text-stroke: 1.6px #d12a12; letter-spacing: .1em; line-height: 1.1; white-space: nowrap; }
+.ls-plakat .pk-paska { position: absolute; width: 64px; height: 20px; background: rgba(236,226,196,.75); box-shadow: 0 1px 2px rgba(0,0,0,.12); z-index: 1; }
+.ls-plakat .pk-p1 { left: -14px; top: 10px; transform: rotate(-38deg); }
+.ls-plakat .pk-p2 { right: -14px; top: 10px; transform: rotate(38deg); }
 
 /* kniha, ve které se listuje (js/listiny.js → typ "kniha"): Bible u kříže */
 .listina-kniha { width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 12px; }

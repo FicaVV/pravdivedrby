@@ -154,7 +154,7 @@ window.PD_OBCE.push({
     {
       id: 5,
       nazev: "Fotbalový stadion",
-      ilustrace: { obrazek: "img/racice/5-stadion.svg", popis: "Koza u branky a amplion s klubovou hymnou", mezi: [{ po: 0, src: "img/racice/5-predel-mic.svg", popis: "Kožený fotbalový míč", maly: true }, { po: 2, src: "img/racice/5-predel-civka.svg", popis: "Cívka magnetofonového pásku", maly: true }, { po: 1, src: "img/racice/5-amplion.svg", popis: "Amplion zasažený kamenem" }] },
+      ilustrace: { obrazek: "img/racice/5-stadion.svg", predtim: "img/racice/5-stadion-hraje.svg", popis: "Hřiště s brankou, rozhlasovnou a sloupem s ampliony", mezi: [{ po: 0, src: "img/racice/5-predel-mic.svg", popis: "Kožený fotbalový míč", maly: true }, { po: 1, src: "img/racice/5-amplion.svg", popis: "Amplion zasažený kamenem", maly: true }, { po: 2, src: "img/racice/5-predel-civka.svg", popis: "Cívka magnetofonového pásku", maly: true }] },
       adresa: "49°16'42.041\"N, 16°52'49.512\"E",
       pozice: [49.278345, 16.880420],
       priblizne: false,
