@@ -871,8 +871,8 @@ button.compass { font: inherit; color: var(--ink); cursor: pointer; padding: 0; 
 .ls-plakat .pk-zapasy td + td { text-align: right; font-weight: 700; color: #c2341e; }
 .ls-plakat .pk-drobne { list-style: none; margin: 0 0 8px; padding: 0; font-size: 12.4px; line-height: 1.4; }
 .ls-plakat .pk-tiskem { margin: 6px 0 0; font-family: "Special Elite", monospace; font-size: 8.6px; letter-spacing: .02em; opacity: .7; }
-.ls-plakat .pk-raz { right: 8%; bottom: 46px; width: 92px; height: 92px; font-size: 9px; transform: rotate(12deg); opacity: .7; }
-.ls-plakat .pk-zruseno { position: absolute; left: 50%; top: 55%; z-index: 2; transform: translate(-50%, -50%) rotate(-21deg); pointer-events: none;
+.ls-plakat .pk-raz { right: 5%; bottom: 8px; width: 92px; height: 92px; font-size: 9px; transform: rotate(12deg); opacity: .7; }
+.ls-plakat .pk-zruseno { position: absolute; left: 50%; top: 41%; z-index: 2; transform: translate(-50%, -50%) rotate(-21deg); pointer-events: none;
   border: 5px solid #c2341e; outline: 2px solid #c2341e; outline-offset: 4px; padding: 2px 16px 0; color: #c2341e; opacity: .92; background: rgba(242,232,208,.12);
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.6'/%3E%3C/filter%3E%3Crect width='120' height='60' filter='url(%23n)'/%3E%3C/svg%3E");
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.6'/%3E%3C/filter%3E%3Crect width='120' height='60' filter='url(%23n)'/%3E%3C/svg%3E"); }

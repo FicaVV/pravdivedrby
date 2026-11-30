@@ -2,7 +2,7 @@
 // Spuštění: node tools/stadion-kresby.mjs
 //  - img/racice/5-stadion-hraje.svg  před hrou: ampliony na sloupu hrají hymnu (noty)
 //  - img/racice/5-stadion.svg        po hře: ampliony pomačkané, ticho, kameny v trávě
-//  - img/racice/5-stadion-hra.svg    pozadí minihry s ampliony (střed hřiště bez amplionů)
+//  - img/racice/5-stadion-hra.svg    pozadí minihry: náves s domy, hřiště v dálce (ampliony kreslí hra)
 // Kreslí se ve stejném stylu jako ostatní kresby (roztřesená čára, šrafy, papír).
 import { writeFileSync } from "node:fs";
 const R = (p) => new URL("../" + p, import.meta.url);
@@ -166,28 +166,50 @@ function kresba(ticho) {
   return `<svg data-barvy="1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150"><defs>${defs}</defs>` +
     pozadi() + hriste() + branka() + rozhlasovna() + mic(100, 134) + sloup(ticho) + "</svg>\n";
 }
-// pozadí minihry „Umlč ampliony“: střed hřiště (půlicí čára, kruh), plot s tabulí, vesnice; ampliony kreslí hra sama
-function stred() {
-  let s = fill("M0 84 H200 V150 H0 Z", `url(#${P}gr)`, 0.28, "w2");
-  s += fill("M0 82 H200 V91 H0 Z", "#f6efe2") + fill("M0 82 H200 V91 H0 Z", `url(#${P}wood)`, 0.7);
-  s += ln("M0 82 H200 M0 91 H200", 0.8);
-  let sl = "";
-  for (let x = 6; x < 200; x += 12) sl += `M${x} 80.5 V92 `;
-  s += ln(sl, 0.7);
-  s += shape("M58 79.5 H96 V92.5 H58 Z", "#fffdf7", 0.9);
-  s += `<text x="77" y="89.2" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="6.6" textLength="31" lengthAdjust="spacingAndGlyphs" fill="#c2341e" filter="url(#${P}w1)">TJ RAČICE</text>`;
-  // lavička pro náhradníky
-  s += shape("M136 100 H164 V103 H136 Z", "#f0e2c8", 0.8, "wood") + ln("M139 103 V109 M161 103 V109 M136 96 H164", 0.8);
-  // postranní čára, půlicí čára a středový kruh
-  s += chalk("M0 112 C60 111 140 111 200 112");
-  s += chalk("M100 112 L100 150");
-  s += chalk("M58 146 C60 128 140 128 142 146");
-  s += chalk("M99 136 h2", 2.4);
-  s += ln("M8 150 l2 -7 l2 7 M14 150 l1 -4 l2 4 M182 150 l2 -6 l2 6 M190 150 l1 -4 l2 4 M60 120 l1 -4 l2 4 M150 124 l1 -5 l2 5", 0.6);
+// pozadí minihry „Umlč ampliony“: náves s domy (ampliony místního rozhlasu kreslí hra sama na sloupy),
+// hřiště je v dálce na kopci
+function vesHra() {
+  let s = `<rect width="200" height="150" fill="#f7f4ec"/><rect width="200" height="150" filter="url(#${P}paper)"/>`;
+  s += ln("M10 18 C12 12 19 12 21 17 C27 15 31 20 27 23 H10 C6 22 7 18 10 18 Z", 0.8);
+  s += ln("M140 12 C142 7 148 7 150 11 C155 9 158 13 155 16 H140 C137 15 137 12 140 12 Z", 0.7);
+  // kopec s hřištěm v dálce
+  s += fill("M0 82 C30 72 70 66 110 68 C150 70 175 76 200 72 V100 H0 Z", `url(#${P}gr)`, 0.3, "w2");
+  s += ln("M0 82 C30 72 70 66 110 68 C150 70 175 76 200 72", 0.8);
+  s += ln("M48 74 H118", 0.6) + ln("M48 71 H118 M54 69.5 V74.5 M62 69.5 V74.5 M70 69.5 V74.5 M78 69.5 V74.5 M86 69.5 V74.5 M94 69.5 V74.5 M102 69.5 V74.5 M110 69.5 V74.5", 0.45);
+  s += fill("M70 74 V64 H94 V74", "none") + `<path d="M70 74 V64.5 H94 V74" fill="none" stroke="${INK}" stroke-width="1.6" filter="url(#${P}w1)"/><path d="M70 74 V64.5 H94 V74" fill="none" stroke="#fffdf6" stroke-width=".8" filter="url(#${P}w1)"/>`;
+  s += fill("M72 66 H92 V73.5 H72 Z", `url(#${P}net)`, 0.7);
+  s += shape("M100 66.5 H114 V71 H100 Z", "#fffdf7", 0.5) + ln("M102 68.8 H112", 0.5, "#c2341e");
+  s += chalk("M40 76 C70 75 110 75 130 76", 0.8);
+  // kostel v dálce vpravo
+  s += shape("M160 76 V68 H172 V76 Z", "#fbfaf6", 0.7) + shape("M159 68 L166 63 L173 68 Z", "#f4e2d8", 0.7, "cr");
+  s += shape("M172 76 V58 H177 V76 Z", "#fbfaf6", 0.7) + shape("M171.5 58 L174.5 49 L177.5 58 Z", "#e9e5db", 0.7, "h1") + ln("M174.5 49 V45 M173 46.5 H176", 0.5);
+  // stromy za domy
+  for (const [x, y, r] of [[104, 108, 10], [192, 104, 9], [6, 106, 8]]) {
+    const d = `M${x - r} ${y} C${x - r} ${y - r * 1.7} ${x + r} ${y - r * 1.7} ${x + r} ${y} Z`;
+    s += shape(d, "#f9f7f1", 0.9, "scrib") + ln(`M${x} ${y} V${y + 16}`, 1);
+  }
+  // domy na návsi
+  const dum = (x, w, h, base) => {
+    let t = shape(`M${x} ${base} V${base - h} H${x + w} V${base} Z`, "#fbfaf6", 1.1);
+    t += shape(`M${x - 3} ${base - h} L${x + w / 2} ${base - h - w * 0.42} L${x + w + 3} ${base - h} Z`, "#f4e2d8", 1.1, "cr");
+    const ok = (ox) => shape(`M${ox} ${base - h + 7} H${ox + 8} V${base - h + 16} H${ox} Z`, "#e8eef4", 0.8) + ln(`M${ox + 4} ${base - h + 7} V${base - h + 16} M${ox} ${base - h + 11.5} H${ox + 8}`, 0.5);
+    t += ok(x + 6) + ok(x + w - 14);
+    t += shape(`M${x + w / 2 - 4} ${base} V${base - 13} H${x + w / 2 + 4} V${base} Z`, "#f0e2c8", 0.8, "wood");
+    return t;
+  };
+  s += dum(38, 56, 24, 128) + dum(134, 36, 20, 128);
+  // laťkový plot mezi domy
+  let pl = "M94 122 H134 M94 126 H134 ";
+  for (let x = 96; x < 134; x += 4) pl += `M${x} 119 V129 `;
+  s += ln(pl, 0.6);
+  // ulice a tráva v popředí
+  s += fill("M0 128 H200 V150 H0 Z", "#efe9dc", 0.8);
+  s += ln("M0 128 C60 127 140 127 200 128", 0.9) + ln("M0 146 C50 144 150 144 200 146", 0.6, INK, ' opacity=".5"');
+  s += ln("M8 140 l2 -6 l2 6 M14 140 l1 -4 l2 4 M150 141 l2 -6 l2 6 M188 140 l1 -4 l2 4 M60 141 l1 -4 l2 4", 0.6);
   return s;
 }
 {
-  const s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150"><defs>${defs}</defs>` + pozadi() + stred() + "</svg>\n";
+  const s = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150"><defs>${defs}</defs>` + vesHra() + "</svg>\n";
   writeFileSync(R("img/racice/5-stadion-hra.svg"), s);
   console.log("img/racice/5-stadion-hra.svg", s.length, "B");
 }
