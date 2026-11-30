@@ -85,7 +85,7 @@ window.PD_OBCE.push({
     {
       id: 3,
       nazev: "Mateřská škola",
-      // predtim: bílá školka s kaší a nápisem NA KAŠI ZÁLEŽÍ, ukazuje se, dokud hráč úkol nesplní
+      // predtim: bílá školka s kaší a červeným nápisem NA KAŠI ZÁLEŽÍ, na stanovišti vždy jako první obrázek
       ilustrace: { obrazek: "img/racice/3-skolka.svg", predtim: "img/racice/3-skolka-bila.svg", popis: "Žlutá školka s nápisem NAŠÍ MLÁDEŽI", mezi: [{ po: 1, src: "img/racice/3-predel-budik.svg", popis: "Budík, na syna se zapomnělo", maly: true }, { po: 3, src: "img/racice/3-predel-stetec.svg", popis: "Štětec s červenou barvou", maly: true }, { po: 5, src: "img/racice/3-predel-barva.svg", popis: "Plechovka žluté barvy", maly: true }] },
       adresa: "Račice 170",
       pozice: [49.279924, 16.873720], // RÚIAN, čp. 170 (sídlo MŠ Račice-Pístovice)
