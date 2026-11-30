@@ -120,42 +120,42 @@
         pozn: "Písmo je vymyšlené. Koza ne.",
         desky: ["PÍSMO", "RAČICKÉ"],
         stranky: [
-          { titul: ["PÍSMO RAČICKÉ", "aneb co se do Kralic nevešlo", "sepsáno k potřebě sousedů", "u kříže na kopečku"],
+          { titul: ["PÍSMO RAČICKÉ", "aneb co se do Kralic nevešlo", "lidová moudrost sebraná po chalupách", "Léta Páně 1936"],
             ruka: "Kdo si půjčí, ať vrátí. Kdo nevrátí, ať aspoň zapálí svíčku." },
           { zahlavi: "PŘÍSLOVÍ RAČICKÁ", kapitola: "Kapitola I.", strana: "3",
             verse: [
-              { c: "1", text: "Lepší jest suchý chléb s pokojem, nežli krkovice s hygienikem." },
-              { c: "2", text: "Kdo kopá do kýble, nediviž se, že bude flekatý." },
-              { c: "3", text: "Koza, kteráž se napase kopřiv, dává mléko hořké; a kdo je pije, ten se poučí." },
+              { c: "1", text: "Lepší jest suchý chléb s pokojem, nežli husa s tchyní." },
+              { c: "2", text: "Kdo jinému jámu kopá, ať si nejprve půjčí rýč; neboť holýma rukama se nekope." },
+              { c: "3", text: "Nechval dne před večerem, ani švagra před stěhováním." },
               { c: "4", text: "Synu můj, nehledej moudrost na dně půllitru. Byl jsem tam a není tam.", podtrh: "Byl jsem tam a není tam." }
             ],
             poznamka: "ověřeno opakovaně" },
           { zahlavi: "DESATERO PRO SOUSEDY", kapitola: "Kapitola II.", strana: "7",
             verse: [
-              { c: "1", text: "Nepožádáš kozy bližního svého, ani vemene jejího." },
-              { c: "2", text: "Nebudeš hasiti pivem, neboť dvojí jest to hřích: oheň i škoda piva.", podtrh: "škoda piva" },
-              { c: "3", text: "Pomni, abys den sváteční světil, a v pondělí vyzvedl dítě ze školky." },
-              { c: "4", text: "Nepustíš do rozhlasu tutéž píseň dvakrát, natož celé dopoledne." },
-              { c: "5", text: "Nebudeš sousedovi radit, jak péci, leč by tě o to prosil." }
+              { c: "1", text: "Nepožádáš sekačky bližního svého; a půjčíš-li si ji, vrátíš ji s benzínem." },
+              { c: "2", text: "Nebudeš přes plot raditi, jak se kopou brambory." },
+              { c: "3", text: "Pomni, abys den sváteční světil a v sobotu ráno nesekal trávu.", podtrh: "v sobotu ráno nesekal trávu" },
+              { c: "4", text: "Nevyneseš smetí za humna, neboť babička od vedle vidí všecko." },
+              { c: "5", text: "Cti otce svého i matku svou, a nepřestavuj jim kuchyni." }
             ],
-            poznamka: "6 až 10 vytrhl hostinský" },
+            poznamka: "6 až 10 si někdo půjčil" },
           { zahlavi: "KAZATEL RAČICKÝ", kapitola: "Kapitola III.", strana: "12",
             verse: [
               { c: "1", text: "Všeliká věc má svůj čas:" },
-              { c: "2", text: "čas sázení brambor a čas kaše z nich;" },
-              { c: "3", text: "čas zapalování a čas hašení, avšak ne pivem;" },
-              { c: "4", text: "čas mluvení a čas, kdy vypnou rozhlas;", podtrh: "kdy vypnou rozhlas" },
-              { c: "5", text: "čas sbírání hluchavek a čas, kdy se nikomu nechce." }
+              { c: "2", text: "čas sázení a čas pletí, a ten bývá delší;" },
+              { c: "3", text: "čas mlčení a čas mluvení, a ty si mnozí pletou;", podtrh: "a ty si mnozí pletou" },
+              { c: "4", text: "čas hledání i čas, kdy zjistíš, že brýle máš na čele;" },
+              { c: "5", text: "čas stavění a čas, kdy přijede stavební úřad." }
             ],
-            poznamka: "a čas jít domů", vlozka: "hluchavka" },
-          { zahlavi: "MODLITBA HOSTINSKÉHO", kapitola: "Žalm hospodský", strana: "15",
+            poznamka: "a čas jít domů" },
+          { zahlavi: "ŽALM HOSPODÁŘŮV", kapitola: "Žalm chalupnický", strana: "15",
             verse: [
               { c: "1", text: "Pane, nežádám mnoho:" },
-              { c: "2", text: "plný sud, studený sklep a hosty, kteříž platí hned." },
-              { c: "3", text: "A musí-li přijíti kontrola, ať přijde v pátek po obědě, kdy jest krkovice dojedena.", podtrh: "kdy jest krkovice dojedena" },
-              { c: "4", text: "A kozu mou ostříhej od kopřiv, neboť já to nestihnu. Amen." }
+              { c: "2", text: "déšť v noci a slunce ve dne; a sousedovi obého o kapku méně." },
+              { c: "3", text: "Ostříhej mé jabloně od krupobití a mé švestky od švagra.", podtrh: "mé švestky od švagra" },
+              { c: "4", text: "A dej mi trpělivost. Ale hned. Amen." }
             ],
-            poznamka: "vyslyšeno jen napůl", ohorely: true }
+            poznamka: "vyslyšeno jen napůl", vlozka: "hluchavka" }
         ]
       },
       koza: { x: 40.7, y: 103.6, s: 0.16, hlaska: "Tady na kopečku je klid. U kříže se nemečí, tak jen šeptám: dobře ti to jde." }

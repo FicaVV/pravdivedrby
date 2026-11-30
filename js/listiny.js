@@ -42,7 +42,7 @@
   var KOPYTO = '<svg class="ls-kopyto" viewBox="0 0 26 24" aria-hidden="true"><path d="M4 22 C2 12 6 3 11 3 C13 3 13 8 12 22Z M15 22 C14 8 14 3 16 3 C21 3 25 12 22 22Z"/></svg>';
 
   // usušená hluchavka vložená mezi stránky
-  var HLUCHAVKA = '<svg class="kn-vlozka" viewBox="0 0 60 120" aria-label="usušená hluchavka"><g fill="none" stroke="#6f6a3e" stroke-width="1.6" stroke-linecap="round">' +
+  var HLUCHAVKA = '<svg class="kn-vlozka" viewBox="0 0 60 120" aria-label="usušená kytka"><g fill="none" stroke="#6f6a3e" stroke-width="1.6" stroke-linecap="round">' +
     '<path d="M31 118 C30 90 29 60 30 22"/><path d="M30 92 C20 88 12 92 8 100 C18 102 26 98 30 92Z M30 92 C40 86 48 90 52 98 C42 101 34 98 30 92Z" fill="#a7a46a" fill-opacity=".55"/>' +
     '<path d="M30 62 C21 58 14 62 11 69 C20 71 27 68 30 62Z M30 62 C39 57 46 61 49 68 C40 70 33 67 30 62Z" fill="#a7a46a" fill-opacity=".55"/></g>' +
     '<g fill="#e9e2cf" stroke="#9c8f72" stroke-width="1"><path d="M30 24 C25 14 26 6 31 4 C35 6 36 14 30 24Z"/><path d="M30 40 C22 36 19 28 22 24 C27 25 30 32 30 40Z"/>' +
