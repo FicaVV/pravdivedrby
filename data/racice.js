@@ -161,7 +161,7 @@ window.PD_OBCE.push({
       text: [
         "Hořký oběd, ohořelá hasičárna a žlutá školka s podivným nápisem. Zprávy o chaosu v obci se rychle donesly až na okresní výbor Komunistické strany Československa. Ten chtěl zabránit dalším škodám, a tak hned druhý den zakázal všechny společenské i sportovní akce. Zákaz se bohužel týkal i plánovaného fotbalového turnaje.",
         "Správce stadionu už měl hřiště posekané a čáry namalované vápnem. Rozhodnutí výboru proto nesl těžce. Na protest pustil do místního rozhlasu klubovou hymnu a nechal ji hrát dokola celé dopoledne. Sousedé pro to pochopení neměli. Hymna jim brzy lezla na nervy. Na správce i na rozezvučené ampliony házeli kameny.",
-        "Na stížnost sousedů nakonec přijeli příslušníci Státní bezpečnosti a vyřešili to po svém. Vtrhli do rozhlasovny na stadionu a magnetofonový pásek s hymnou zničili."
+        "Nakonec přijeli příslušníci Státní bezpečnosti a vyřešili to po svém. Vtrhli do rozhlasovny na stadionu a magnetofonový pásek s hymnou zničili."
       ],
       hymna: {
         src: "audio/racice/hymna-kdo-je-tady-doma.mp3",
