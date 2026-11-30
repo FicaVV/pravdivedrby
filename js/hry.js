@@ -180,7 +180,11 @@
     kopnuti: { src: "audio/zvuky/kopnuti.mp3", gain: 0.9 },
     plesk: { src: "audio/zvuky/plesk.mp3", gain: 0.9, vary: 0.15 },
     plesk2: { src: "audio/zvuky/plesk-2.mp3", gain: 0.9, vary: 0.15 },
-    stetec: { src: "audio/zvuky/stetec.mp3", gain: 0.9 }
+    stetec: { src: "audio/zvuky/stetec.mp3", gain: 0.9 },
+    // kříž: svíčka
+    skrtani: { src: "audio/zvuky/skrtani.mp3", gain: 0.9, vary: 0.15 },
+    vitr: { src: "audio/zvuky/vitr.mp3", gain: 0.9, vary: 0.08 },
+    sfouknuti: { src: "audio/zvuky/sfouknuti.mp3", gain: 0.9 }
   };
   var ZALOHA = {
     zasah: function () { tone({ f: 880, to: 300, dur: 0.35, gain: 0.18, type: "square" }); },
@@ -191,7 +195,10 @@
     karta: function () { SFX.tick(); }, karta2: function () { SFX.tick(); },
     kopnuti: function () { SFX.thump(); },
     plesk: function () { SFX.pop(); }, plesk2: function () { SFX.pop(); },
-    stetec: function () { SFX.pen(); }
+    stetec: function () { SFX.pen(); },
+    skrtani: function () { SFX.wipe(); },
+    vitr: function () { noise({ f: 500, to: 300, q: 0.4, dur: 1.1, gain: 0.18, att: 0.2 }); },
+    sfouknuti: function () { noise({ f: 700, to: 250, q: 0.5, dur: 0.5, gain: 0.15, att: 0.05 }); }
   };
   Object.keys(NAHR).forEach(function (k) {
     var n = NAHR[k], syn = SFX[k] || ZALOHA[k];
@@ -1028,9 +1035,9 @@
       if (q >= 1) { out("Sirka dohořela a spálila prsty. Au! Příště rychleji."); return; }
       // poryvy větru: varování, foukání, klid
       if (gustPhase === 0 && now > nextGust) { gustPhase = 1; gustT = now; wind.classList.add("warn"); g.say("Zvedá se vítr!"); }
-      else if (gustPhase === 1 && now - gustT > 900) { gustPhase = 2; gustT = now; wind.classList.remove("warn"); wind.classList.add("on"); noise({ f: 500, to: 300, q: 0.4, dur: 1.1, gain: 0.18, att: 0.2 }); }
+      else if (gustPhase === 1 && now - gustT > 900) { gustPhase = 2; gustT = now; wind.classList.remove("warn"); wind.classList.add("on"); SFX.vitr(); }
       else if (gustPhase === 2) {
-        if (lastP && !inGlass(head(lastP))) { out("Fouklo a sirka zhasla. Při větru ji schovej do skleničky."); return; }
+        if (lastP && !inGlass(head(lastP))) { SFX.sfouknuti(); out("Fouklo a sirka zhasla. Při větru ji schovej do skleničky."); return; }
         if (now - gustT > 1100) { gustPhase = 0; wind.classList.remove("on"); nextGust = now + 2600 + Math.random() * 1600; g.say(""); }
       }
       raf = requestAnimationFrame(frame);
@@ -1063,7 +1070,7 @@
       var v = Math.hypot(p.x - lastP.x, p.y - lastP.y) / dt;
       place(p);
       if (!burning && hd.x > STRIP[0] && hd.x < STRIP[2] && hd.y > STRIP[1] && hd.y < STRIP[3]) {
-        if (v > 0.12) ignite(); else if (Math.random() < 0.08) SFX.wipe();
+        if (v > 0.12) ignite(); else if (Math.random() < 0.08) SFX.skrtani();
       }
       if (burning && Math.hypot(hd.x - WICK.x, hd.y - WICK.y) < 7) done();
       lastP = p; lastT = now;
