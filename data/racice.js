@@ -106,7 +106,7 @@ window.PD_OBCE.push({
           typ: "pexeso",
           nadpis: "Zabav kluka: pexeso",
           zadani: "Vraťme se k tomu odpoledni. Kluk sedí v šatně pod věšáky a nudí se. Každé dítě tu má svou značku, aby si nepopletlo kabátek. Zahraj si s ním pexeso a najdi všech šest dvojic. Čas běží od první otočené kartičky.",
-          hotovo: "Poslední dvojice: {znacka}. Tuhle značku měl na věšáku náčelníkův syn. Tvůj čas: {cas}. Jenže kluka už pexeso nebaví."
+          hotovo: "Všech šest dvojic! Tvůj čas: {cas}. Jenže kluka už pexeso nebaví."
         }, {
           typ: "kopanec",
           kicker: "Konec odpoledne",
