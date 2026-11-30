@@ -962,7 +962,7 @@
     var flame = "M0 0 C-4 -3 -4 -9 0 -18 C4 -9 4 -3 0 0 Z", core = "M0 -1 C-1.8 -3 -1.8 -6 0 -10 C1.8 -6 1.8 -3 0 -1 Z";
     // čtyři svíčky ve skleničkách na podstavci kříže, krabička sirek v trávě vpravo
     var JARS = [18, 36, 54, 72], JT = 91, JB = 110, WY = 96;
-    var PROSBY = b.hra.prosby || ["Za hostinského a jeho kozu.", "Za náčelníka a jeho zbrojnici.", "Za maminky ze školky.", "A za kluka, ať ho vzdor brzy přejde."];
+    var PROSBY = b.hra.prosby || ["První svíčka hoří.", "Dvě svíčky hoří.", "Tři svíčky hoří.", "Všechny svíčky hoří."];
     function jar(x, k) {
       var l = x - 7, r = x + 7;
       return '<g class="sv-c" data-k="' + k + '">' +

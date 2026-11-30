@@ -131,8 +131,8 @@ window.PD_OBCE.push({
       hra: {
         typ: "svicka",
         pred: true,
-        nadpis: "Zapal čtyři svíčky",
-        zadani: "Zapal svíčku za každého, komu ten den něco nevyšlo. Když fouká, schovej sirku do skleničky.",
+        nadpis: "Zapal svíčky",
+        zadani: "Zapal všechny čtyři svíčky. Když fouká, schovej sirku do skleničky.",
         hotovo: "Všechny čtyři svíčky hoří a spotřeboval jsi {sirky}. Teď si v klidu pusť modlitbu.",
         zvuk: "audio/racice/sirka.mp3"
       },
