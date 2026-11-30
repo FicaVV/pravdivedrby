@@ -1,9 +1,9 @@
 {
   "hledat": [
-    { "id": "kybl", "dotaz": "bucket kick", "zdroje": ["freesound"], "pocet": 6 },
-    { "id": "kybl2", "dotaz": "metal bucket", "zdroje": ["freesound"], "pocet": 6 },
-    { "id": "par", "dotaz": "ding", "zdroje": ["freesound"], "pocet": 6 },
-    { "id": "stetec", "dotaz": "paint brush", "zdroje": ["freesound"], "pocet": 6 },
-    { "id": "mumlani", "dotaz": "child grumble", "zdroje": ["freesound"], "pocet": 5 }
+    { "id": "vitr", "dotaz": "wind gust", "zdroje": ["freesound"], "pocet": 6 },
+    { "id": "skrtani", "dotaz": "match strike", "zdroje": ["freesound"], "pocet": 6 },
+    { "id": "skrtnuti", "dotaz": "matchbox scratch", "zdroje": ["freesound"], "pocet": 5 },
+    { "id": "knot", "dotaz": "candle crackle", "zdroje": ["freesound"], "pocet": 5 },
+    { "id": "sfouknuti", "dotaz": "blow out", "zdroje": ["freesound"], "pocet": 5 }
   ]
 }

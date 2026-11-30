@@ -21,6 +21,12 @@
  * a uredni: true = poznámka úředníka (fialová tužka). Odstavec { tabulka: [[záhlaví…], [buňky…], …] } vykreslí
  * strojopisnou tabulku položek; buňka může mít ~~škrt~~ i _kurzívu_.
  * }
+ *
+ * Kniha, ve které se listuje (typ: "kniha"):
+ * { typ: "kniha", nazev, pozn: věta pod knihou, desky: [řádky na deskách], stranky: [
+ *     { titul: [řádky titulního listu], ruka: věnování perem },
+ *     { zahlavi, strana, kapitola, verse: [{ c: číslo verše, text, podtrh: část textu podtržená tužkou }],
+ *       poznamka: tužkou na okraji, ohorely: true = ohořelý roh, vlozka: "hluchavka" (usušená kytka mezi stránkami) } ] }
  */
 (function () {
   "use strict";
@@ -35,7 +41,80 @@
   ];
   var KOPYTO = '<svg class="ls-kopyto" viewBox="0 0 26 24" aria-hidden="true"><path d="M4 22 C2 12 6 3 11 3 C13 3 13 8 12 22Z M15 22 C14 8 14 3 16 3 C21 3 25 12 22 22Z"/></svg>';
 
-  function vykresli(l) {
+  // usušená hluchavka vložená mezi stránky
+  var HLUCHAVKA = '<svg class="kn-vlozka" viewBox="0 0 60 120" aria-label="usušená kytka"><g fill="none" stroke="#6f6a3e" stroke-width="1.6" stroke-linecap="round">' +
+    '<path d="M31 118 C30 90 29 60 30 22"/><path d="M30 92 C20 88 12 92 8 100 C18 102 26 98 30 92Z M30 92 C40 86 48 90 52 98 C42 101 34 98 30 92Z" fill="#a7a46a" fill-opacity=".55"/>' +
+    '<path d="M30 62 C21 58 14 62 11 69 C20 71 27 68 30 62Z M30 62 C39 57 46 61 49 68 C40 70 33 67 30 62Z" fill="#a7a46a" fill-opacity=".55"/></g>' +
+    '<g fill="#e9e2cf" stroke="#9c8f72" stroke-width="1"><path d="M30 24 C25 14 26 6 31 4 C35 6 36 14 30 24Z"/><path d="M30 40 C22 36 19 28 22 24 C27 25 30 32 30 40Z"/>' +
+    '<path d="M30 40 C38 36 41 28 38 24 C33 25 30 32 30 40Z"/><path d="M30 54 C23 51 20 45 22 41 C27 42 30 47 30 54Z"/><path d="M30 54 C37 51 40 45 38 41 C33 42 30 47 30 54Z"/></g></svg>';
+
+  function stranka(st) {
+    var html = "";
+    if (st.titul) {
+      html += '<div class="kn-titul">' + st.titul.map(function (t, k) { return k ? "<span" + (k > 2 ? ' class="kn-tiraz"' : "") + ">" + esc(t) + "</span>" : "<b>" + esc(t) + "</b>"; }).join("") + "</div>";
+      if (st.ruka) html += '<p class="kn-venovani">' + md(st.ruka) + "</p>";
+      return html;
+    }
+    html += '<div class="kn-zahlavi"><span>' + esc(st.zahlavi || "") + "</span><span>" + esc(st.strana || "") + "</span></div>";
+    if (st.kapitola) html += '<h4 class="kn-kap">' + esc(st.kapitola) + "</h4>";
+    (st.verse || []).forEach(function (v) {
+      var t = esc(v.text);
+      if (v.podtrh) t = t.replace(esc(v.podtrh), '<u class="kn-podtrh">' + esc(v.podtrh) + "</u>");
+      html += '<p class="kn-vers"><sup>' + esc(v.c) + "</sup>" + t + "</p>";
+    });
+    if (st.poznamka) html += '<p class="kn-pozn">' + md(st.poznamka) + "</p>";
+    if (st.vlozka === "hluchavka") html += HLUCHAVKA;
+    if (st.ohorely) html += '<i class="kn-ohorely" aria-hidden="true"></i>';
+    return html;
+  }
+
+  // kniha: stránky na sobě, otočené se překlopí doleva (rotateY); listuje se šipkami, švihem i klávesami
+  function desky(l) {
+    return '<div class="kn-ram">' + (l.desky || []).map(function (t) { return "<b>" + esc(t) + "</b>"; }).join("") + '<i class="kn-kriz"></i></div>';
+  }
+  function kniha(l, jenDesky) {
+    var d = document.createElement("article");
+    if (jenDesky) { d.className = "listina-kniha kn-jen-desky"; d.innerHTML = '<div class="kn-blok"><section class="kn-list kn-desky">' + desky(l) + "</section></div>"; return d; }
+    d.className = "listina-kniha";
+    d.setAttribute("aria-label", l.nazev || "Kniha");
+    var listy = [{ desky: l.desky || [] }].concat(l.stranky || []);
+    var blok = document.createElement("div"); blok.className = "kn-blok";
+    var el = listy.map(function (st, k) {
+      var x = document.createElement("section");
+      x.className = "kn-list" + (st.desky ? " kn-desky" : "") + (st.verse && st.verse.length > 6 ? " kn-husto" : "");
+      x.style.zIndex = listy.length - k;
+      x.innerHTML = st.desky ? desky(l) : stranka(st);
+      blok.appendChild(x); return x;
+    });
+    d.appendChild(blok);
+    var nav = document.createElement("div"); nav.className = "kn-nav";
+    nav.innerHTML = '<button type="button" class="btn btn-small kn-zpet" aria-label="Předchozí stránka">‹</button><span class="kn-pocet" aria-live="polite"></span><button type="button" class="btn btn-small btn-primary kn-dal" aria-label="Další stránka">›</button>';
+    d.appendChild(nav);
+    var i = 0, zpet = nav.querySelector(".kn-zpet"), dal = nav.querySelector(".kn-dal"), pocet = nav.querySelector(".kn-pocet");
+    function ukaz() {
+      el.forEach(function (x, k) { x.classList.toggle("kn-otocen", k < i); x.setAttribute("aria-hidden", k === i ? "false" : "true"); });
+      zpet.disabled = i === 0; dal.disabled = i === el.length - 1;
+      pocet.textContent = i === 0 ? "Otevři knihu" : i + " / " + (el.length - 1);
+      d.classList.toggle("kn-otevrena", i > 0);
+    }
+    function jdi(n) { n = Math.max(0, Math.min(el.length - 1, n)); if (n !== i) { i = n; ukaz(); } }
+    zpet.addEventListener("click", function () { jdi(i - 1); });
+    dal.addEventListener("click", function () { jdi(i + 1); });
+    blok.addEventListener("click", function (e) { var r = blok.getBoundingClientRect(); jdi(e.clientX - r.left < r.width * 0.3 ? i - 1 : i + 1); });
+    var x0 = null;
+    blok.addEventListener("pointerdown", function (e) { x0 = e.clientX; });
+    blok.addEventListener("pointerup", function (e) {
+      if (x0 === null) return; var dx = e.clientX - x0; x0 = null;
+      if (Math.abs(dx) > 40) { e.preventDefault(); blok.dataset.svih = "1"; jdi(dx < 0 ? i + 1 : i - 1); setTimeout(function () { delete blok.dataset.svih; }, 0); }
+    });
+    blok.addEventListener("click", function (e) { if (blok.dataset.svih) e.stopImmediatePropagation(); }, true);
+    d.pdKlavesy = function (e) { if (e.key === "ArrowRight") jdi(i + 1); else if (e.key === "ArrowLeft") jdi(i - 1); };
+    ukaz();
+    return d;
+  }
+
+  function vykresli(l, nahled) {
+    if (l.typ === "kniha") return kniha(l, nahled);
     var h = l.hlavicka || [];
     var html = '<div class="ls-hl">' + esc(h[0] || "") + (h[1] ? "<b>" + esc(h[1]) + "</b>" : "") + esc(h[2] || "") + "</div>";
     if (l.cj || l.datum) html += '<div class="ls-cj"><span>' + esc(l.cj || "") + "</span><span>" + esc(l.datum || "") + "</span></div>";
@@ -86,12 +165,12 @@
     okno.setAttribute("aria-label", l.nazev || "Dobová listina");
     var list = vykresli(l);
     var zavrit = document.createElement("button");
-    zavrit.className = "btn btn-primary"; zavrit.type = "button"; zavrit.textContent = "Zavřít listinu";
+    zavrit.className = "btn btn-primary"; zavrit.type = "button"; zavrit.textContent = l.typ === "kniha" ? "Zavřít knihu" : "Zavřít listinu";
     var pozn = document.createElement("p");
-    pozn.className = "listina-pozn"; pozn.textContent = "Listina je vymyšlená. Koza ne.";
+    pozn.className = "listina-pozn"; pozn.textContent = l.pozn || "Listina je vymyšlená. Koza ne.";
     okno.appendChild(list); okno.appendChild(pozn); okno.appendChild(zavrit);
     function zavri() { okno.remove(); document.removeEventListener("keydown", esc2); }
-    function esc2(e) { if (e.key === "Escape") zavri(); }
+    function esc2(e) { if (e.key === "Escape") zavri(); else if (list.pdKlavesy) list.pdKlavesy(e); }
     zavrit.addEventListener("click", zavri);
     okno.addEventListener("click", function (e) { if (e.target === okno) zavri(); });
     document.addEventListener("keydown", esc2);
@@ -105,9 +184,9 @@
     b.type = "button"; b.className = "listina-nahled";
     b.setAttribute("aria-label", "Otevřít listinu: " + (l.nazev || "dobová listina"));
     var okno = document.createElement("span"); okno.className = "ln-okno";
-    okno.appendChild(vykresli(l));
+    okno.appendChild(vykresli(l, true));
     var pop = document.createElement("span"); pop.className = "ln-popis";
-    pop.innerHTML = "<b>" + esc(l.nazev || "Dobová listina") + "</b>Ze spisu, klepni a přečti";
+    pop.innerHTML = "<b>" + esc(l.nazev || "Dobová listina") + "</b>" + (l.typ === "kniha" ? "Klepni a listuj" : "Ze spisu, klepni a přečti");
     b.appendChild(okno); b.appendChild(pop);
     b.addEventListener("click", function () { otevrit(l); });
     return b;

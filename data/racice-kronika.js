@@ -113,6 +113,56 @@
       koza: { x: 99.1, y: 50.6, s: 0.36, orez: [107.6, 54.6, 128.2, 83.6], hlaska: "Z okna školky je nejlepší výhled na tu flekatou spoušť. Já jsem jen dodala mléko, kaši jsem nekopla!" }
     },
     4: {
+      // kniha ponechaná u kříže, listuje se v ní (js/listiny.js → typ "kniha"); vymyšlené místní písmo
+      listina: {
+        nazev: "Desatera račická",
+        typ: "kniha",
+        pozn: "Desatera jsou vymyšlená. Koza ne.",
+        desky: ["DESATERA", "RAČICKÁ"],
+        stranky: [
+          { titul: ["DESATERA RAČICKÁ", "aneb co se do Kralic nevešlo", "pro dům, plot i obec", "vydání kolikáté, nikdo neví"],
+            ruka: "Kdo si půjčí, ať vrátí. Kdo nevrátí, ať aspoň zapálí svíčku." },
+          { zahlavi: "DESATERO PRVNÍ", kapitola: "V rodině", strana: "3",
+            verse: [
+              { c: "1", text: "Nevezmeš poslední knedlík, dokud se třikrát nezeptáš." },
+              { c: "2", text: "Nebudeš před ženou chváliti kuchyni jiných." },
+              { c: "3", text: "V neděli přijdeš k obědu včas a neodejdeš před koláčem." },
+              { c: "4", text: "Nepůjdeš spát rozhněván, leda by vám to trvalo do rána." },
+              { c: "5", text: "Nebudeš lháti, kolik stály boty." },
+              { c: "6", text: "Nebudeš se ptáti tety, proč ještě nemá muže." },
+              { c: "7", text: "Kdo vaří, ten nemyje nádobí. Kdo nevaří, ten nekritizuje." },
+              { c: "8", text: "Půjčíš-li si od otce nářadí, vrátíš je tam, kde leželo, a ne tam, kde mělo ležet." },
+              { c: "9", text: "Neodmítneš druhý talíř, neboť babička by se urazila." },
+              { c: "10", text: "O dědictví se nebudeš příti, dokud strýc sedí u stolu." }
+            ] },
+          { zahlavi: "DESATERO DRUHÉ", kapitola: "Přes plot", strana: "9",
+            verse: [
+              { c: "1", text: "Nebudeš raditi přes plot, jak se kopou brambory." },
+              { c: "2", text: "Půjčíš-li si žebřík, vrátíš ho dřív, než si pro něj soused přijde." },
+              { c: "3", text: "Jablko, jež spadne přes plot, patří tomu, kdo je dřív zvedne." },
+              { c: "4", text: "Nebudeš páliti listí, když soused věší prádlo." },
+              { c: "5", text: "V sobotu ráno nebudeš řezati dříví." },
+              { c: "6", text: "Nebudeš koukati přes plot, leda bys pozdravil." },
+              { c: "7", text: "Nebudeš sázeti ořech tam, kde ti nebude stínit." },
+              { c: "8", text: "Upečeš-li, pošleš přes plot ochutnat. Talíř se vrátí plný." },
+              { c: "9", text: "Když sousedovi vyroste větší dýně, nebudeš ji měřiti." },
+              { c: "10", text: "Nehádej se se sousedem, se kterým budeš ještě třicet let sdílet plot." }
+            ] },
+          { zahlavi: "DESATERO TŘETÍ", kapitola: "V obci", strana: "15",
+            verse: [
+              { c: "1", text: "Pozdravíš každého na návsi, i toho, s nímž se nemluví." },
+              { c: "2", text: "Na schůzi nebudeš mluviti déle než starosta." },
+              { c: "3", text: "Nebudeš chtíti věděti všecko první. Stačí druhý." },
+              { c: "4", text: "Co uslyšíš v krámě, nezůstane v krámě." },
+              { c: "5", text: "Na brigádu přijdeš, byť bys jen radil." },
+              { c: "6", text: "Na pouti nebudeš počítati, kolik kdo snědl koláčů." },
+              { c: "7", text: "Kdo přijde do obce, bude dvacet let „ten nový“." },
+              { c: "8", text: "Nebudeš se smáti, kdo jak jezdí na kole, neboť i ty jsi spadl." },
+              { c: "9", text: "Kdo se ve volbách nezúčastní, nebude si u výčepu stěžovati." },
+              { c: "10", text: "Nikomu neřekneš, kde rostou houby. Ani ve zpovědi." }
+            ] }
+        ]
+      },
       koza: { x: 40.7, y: 103.6, s: 0.16, hlaska: "Tady na kopečku je klid. U kříže se nemečí, tak jen šeptám: dobře ti to jde." }
     },
     5: {

@@ -1,5 +1,5 @@
 /* Service worker: aplikace funguje offline, prohlédnuté mapové dlaždice se ukládají. */
-const VERSION = "pd-0.7.25";
+const VERSION = "pd-0.7.37";
 const SHELL = [
   "./", "index.html", "css/app.css", "js/config.js", "js/odesilani.js", "js/app.js", "data/racice.js", "audio/audio.js",
   "js/listiny.js", "js/kronika.js", "data/racice-kronika.js",
@@ -15,11 +15,11 @@ const SHELL = [
   "audio/zvuky/buben.mp3", "audio/zvuky/zasah.mp3", "audio/zvuky/hod.mp3", "audio/zvuky/zbuch.mp3", "audio/zvuky/klik.mp3",
   "audio/zvuky/tuzka.mp3", "audio/zvuky/razitko.mp3", "audio/zvuky/fanfara.mp3",
   "audio/zvuky/vzplanuti.mp3", "audio/zvuky/praskani.mp3", "audio/zvuky/sud.mp3",
-  "audio/zvuky/karta.mp3", "audio/zvuky/karta-2.mp3", "audio/zvuky/kopnuti.mp3", "audio/zvuky/plesk.mp3", "audio/zvuky/plesk-2.mp3", "audio/zvuky/stetec.mp3",
+  "audio/zvuky/karta.mp3", "audio/zvuky/karta-2.mp3", "audio/zvuky/kopnuti.mp3", "audio/zvuky/plesk.mp3", "audio/zvuky/plesk-2.mp3", "audio/zvuky/stetec.mp3", "audio/zvuky/vitr.mp3", "audio/zvuky/skrtani.mp3", "audio/zvuky/sfouknuti.mp3",
   "audio/racice/hadice.mp3", "audio/racice/umyvani.mp3", "audio/racice/sirka.mp3",
   // kresby tužkou
   "img/racice/1-cedule.svg", "img/racice/1-koza.svg", "img/racice/1-hospoda.svg", "img/racice/1-predel-kopriva.svg", "img/racice/1-predel-kase.svg", "img/racice/1-predel-esus.svg", "img/racice/2-predel-pullitr.svg", "img/racice/2-predel-prilba.svg", "img/racice/3-predel-barva.svg", "img/racice/3-predel-budik.svg", "img/racice/3-predel-stetec.svg", "img/racice/5-predel-civka.svg", "img/racice/5-predel-mic.svg", "img/racice/6-predel-holinka.svg", "img/racice/7-predel-kruhy.svg", "img/racice/8-predel-dudlik.svg", "img/racice/8-predel-razitko.svg", "img/racice/1-dojeni-koza.svg", "img/racice/2-pivovod.svg", "img/racice/2-zbrojnice.svg",
-  "img/racice/3-kybl.svg", "img/racice/3-skolka.svg", "img/racice/3-skolka-bila.svg", "img/racice/3-skolka-cista.svg", "img/racice/3-skolka-kase.svg", "img/racice/4-kriz.svg", "img/racice/5-amplion.svg",
+  "img/racice/3-kybl.svg", "img/racice/3-skolka.svg", "img/racice/3-skolka-bila.svg", "img/racice/3-skolka-cista.svg", "img/racice/3-skolka-kase.svg", "img/racice/4-kriz.svg", "img/racice/4-kriz-zhasnuta.svg", "img/racice/5-amplion.svg",
   "img/racice/5-stadion.svg", "img/racice/6-florian.svg", "img/racice/6-moskvic.svg", "img/racice/7-sokolovna.svg",
   "img/racice/7-stany.svg", "img/racice/8-kocarky.svg", "img/racice/8-urad.svg",
   // osobní kronika: razítka a schovaná koza

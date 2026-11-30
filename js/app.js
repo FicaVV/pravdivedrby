@@ -542,7 +542,7 @@
     o = o || {};
     var bg = o.bg, gap = (o.gap || 0) * 1000;
     if (playing) { var same = btn === ttsBtn; stopSpeak(); if (same) return; }
-    ttsBtn = btn; gen++; onEndCb = o.onEnd || null;
+    ttsBtn = btn; gen++; onEndCb = o.onEnd || null; segCb = o.onSeg || null;
     var rec = state.voice === REC || state.voice === "" ? recordingsFor(segs) : null;
     if (!rec && !hasTTS) return;
     var my = gen, delay = bg ? (bg.uvod || 0) * 1000 : 0;
@@ -585,7 +585,7 @@
     var next = function () {
       if (!player || my !== gen) return;
       if (i >= files.length) { done(my); return; }
-      player.muted = false; player.src = files[i++]; player.playbackRate = state.rate;
+      seg(i, my); player.muted = false; player.src = files[i++]; player.playbackRate = state.rate;
       var p = player.play(); if (p && p.catch) p.catch(function () { done(my); });
     };
     player.addEventListener("ended", function () { if (gap && i < files.length) setTimeout(next, gap); else next(); });
@@ -611,19 +611,23 @@
     var next = function () {
       if (my !== gen) return;
       if (i >= segs.length) { done(my); return; }
-      var last = i === segs.length - 1;
+      var last = i === segs.length - 1; seg(i, my);
       speakTTS(segs[i], last ? null : function () { setTimeout(next, gap); }, i++ > 0);
     };
     next();
   }
   // dočteno až do konce (ne zastaveno): zavolat o.onEnd (kříž: zapsat kapitolu po modlitbě)
   var onEndCb = null;
+  // o.onSeg(i): právě se čte úsek i (modlitba zvýrazní sloku); -1 = konec
+  var segCb = null;
+  function seg(i, my) { if (segCb && (my === undefined || my === gen)) segCb(i); }
+  function endSeg() { var c = segCb; segCb = null; if (c) c(-1); }
   function done(my) {
-    if (my !== gen) return; playing = false; if (player) { player.pause(); player = null; } stopBg(); setTtsBtn(false);
+    if (my !== gen) return; endSeg(); playing = false; if (player) { player.pause(); player = null; } stopBg(); setTtsBtn(false);
     var cb = onEndCb; onEndCb = null; if (cb) cb();
   }
   function stopSpeak() {
-    gen++;
+    gen++; endSeg();
     if (hasTTS) window.speechSynthesis.cancel();
     if (player) { player.pause(); player.removeAttribute("src"); player = null; }
     stopBg();
@@ -740,7 +744,13 @@
       var pr = el("div", { class: "prayer" });
       pr.innerHTML = b.modlitba.concat(b.modlitbaKonec || []).map(function (sl) { return "<p>" + [].concat(sl).map(esc).join("<br>") + "</p>"; }).join("");
       media.appendChild(el("div", { class: "tts-row" }, [ttsButton("▶ Přehrát nahrávku modlitby", function () { return prayerSegs(b); }, true,
-        { bg: b.podklad, gap: 1.4, onEnd: function () { if (cekaNaModlitbu && odemceno) zapis(); } })]));
+        { bg: b.podklad, gap: 1.4, onEnd: function () { if (cekaNaModlitbu && odemceno) zapis(); },
+          onSeg: function (i) {
+            pr.classList.toggle("cte", i >= 0);
+            [].forEach.call(pr.children, function (p, k) { p.classList.toggle("ted", k === i); });
+            var t = pr.children[i];
+            if (t && t.scrollIntoView) t.scrollIntoView({ behavior: "smooth", block: "center" });
+          } })]));
       media.appendChild(pr);
       if (cekaNaModlitbu) {
         amen = el("button", { class: "btn btn-primary btn-block", type: "button", text: "Amen. Zapsat do kroniky", onclick: function () { stopSpeak(); zapis(); } });

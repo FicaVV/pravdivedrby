@@ -26,3 +26,6 @@ Uvedení autora se nevyžaduje, ale patří se. Soubory jsou oříznuté, převe
 | `plesk.mp3` | „Cartoon Splat“, https://freesound.org/people/Breviceps/sounds/445117/ | Breviceps | |
 | `plesk-2.mp3` | „Mud Splat“, https://freesound.org/people/Breviceps/sounds/445109/ | Breviceps | |
 | `stetec.mp3` | „Paint Brush 1“, https://freesound.org/people/BenDrain/sounds/487810/ | BenDrain | úryvek 1,6 s, noční nápis |
+| `vitr.mp3` | „wind_gust_short_sqeeeek.wav“, https://freesound.org/people/sqeeeek/sounds/381853/ | sqeeeek | normalizováno, poryv u svíčky |
+| `skrtani.mp3` | „scratching match sticks on matchbox“, https://freesound.org/people/eskolini/sounds/709077/ | eskolini | jedno škrtnutí 0,14 s |
+| `sfouknuti.mp3` | „Man Blowing Candle Out.wav“, https://freesound.org/people/bbrocer/sounds/382667/ | bbrocer | úryvek 1,35 s, sirku sfoukne vítr |
