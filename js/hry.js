@@ -754,8 +754,8 @@
       var t = Math.round((performance.now() - t0) / 100) / 10;
       casEl.textContent = pxCas(t);
       var posledni = ZNACKY[karty[otoc[0]]];
-      fb.textContent = (b.hra.hotovo || "").replace("{znacka}", posledni ? posledni.jm : "") +
-        " Tvůj čas: " + pxCas(t) + " a " + tahy + " otočení.";
+      var cas = pxCas(t) + " a " + tahy + " otočení", h = (b.hra.hotovo || "").replace("{znacka}", posledni ? posledni.jm : "");
+      fb.textContent = h.indexOf("{cas}") >= 0 ? h.replace("{cas}", cas) : h + " Tvůj čas: " + cas + ".";
       g.finish();
     }
     els.forEach(function (el) {
@@ -907,13 +907,31 @@
     var kroky = b.hra.kroky || [];
     var hlas = window.PD_UKOL_HLAS || function (n) { return n; };
     function sub(k) { return { id: b.id, ilustrace: b.ilustrace, hra: k }; }
-    if (hotovo) { kroky.forEach(function (k) { wrap.appendChild(hlas(HRY[k.typ](sub(k), true, null), k)); }); return wrap; }
+    var karta = null; // jedna karta úkolu: další krok se do ní „přelije“ místo nové karty pod ní
+    function sloucit(n, k) {
+      if (!karta) { karta = n; wrap.appendChild(n); return; }
+      var kick = karta.querySelector(".kicker"), h3 = karta.querySelector("h3");
+      if (kick) kick.textContent = k.kicker || kick.textContent;
+      if (h3) h3.textContent = k.nadpis;
+      // zadání a ovládání předchozího kroku pryč, jeho výsledek (feedback) zůstane jako most
+      Array.prototype.slice.call(karta.children).forEach(function (c) {
+        if (!c.classList.contains("feedback") && !c.classList.contains("ukol-hlava") && !c.classList.contains("kicker") && c.tagName !== "H3") c.remove();
+      });
+      karta.classList.remove("done");
+      Array.prototype.slice.call(n.children).forEach(function (c) {
+        if (c.classList.contains("ukol-hlava") || c.classList.contains("kicker") || c.tagName === "H3") return;
+        if (c.classList.contains("dj-stage")) c.classList.add("hr-prolni");
+        karta.appendChild(c);
+      });
+      karta.className = n.className;
+    }
+    if (hotovo) { kroky.forEach(function (k) { sloucit(hlas(HRY[k.typ](sub(k), true, null), k), k); }); return wrap; }
     var i = 0;
     (function dalsi() {
       if (i >= kroky.length) { if (onDone) onDone(); return; }
-      var k = kroky[i++], n = hlas(HRY[k.typ](sub(k), false, dalsi), k);
-      wrap.appendChild(n);
-      if (i > 1) setTimeout(function () { n.scrollIntoView({ behavior: "smooth", block: "start" }); }, 150);
+      var k = kroky[i++];
+      sloucit(hlas(HRY[k.typ](sub(k), false, dalsi), k), k);
+      if (i > 1) setTimeout(function () { karta.scrollIntoView({ behavior: "smooth", block: "start" }); }, 150);
     })();
     return wrap;
   };
