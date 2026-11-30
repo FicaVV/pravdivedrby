@@ -119,7 +119,7 @@ window.PD_OBCE.push({
     {
       id: 4,
       nazev: "Památný kříž",
-      ilustrace: { obrazek: "img/racice/4-kriz.svg", popis: "Památný kříž se svíčkou", mezi: [] },
+      ilustrace: { obrazek: "img/racice/4-kriz.svg", predtim: "img/racice/4-kriz-zhasnuta.svg", popis: "Památný kříž se svíčkou", mezi: [] },
       adresa: "Račice 312",
       pozice: [49.282868, 16.877889], // z Vojtovy trasy na mapy.com
       priblizne: false,
@@ -132,7 +132,7 @@ window.PD_OBCE.push({
         typ: "svicka",
         pred: true,
         nadpis: "Zapal svíčku",
-        zadani: "U kříže se nejdřív zapaluje svíčka. Polož prst na obrázek, tím vezmeš sirku. Švihni s ní přes hnědé škrtátko na krabičce a hořící ji dones ke knotu. Když se zvedne vítr, schovej sirku do skleničky.",
+        zadani: "Vezmi sirku, škrtni o krabičku a zapal knot. Když fouká, schovej plamen do skleničky.",
         hotovo: "Svíčka hoří. Teď si v klidu pusť modlitbu.",
         zvuk: "audio/racice/sirka.mp3"
       },

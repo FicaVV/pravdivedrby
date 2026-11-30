@@ -323,6 +323,10 @@ h1, h2, h3 { font-family: var(--font-display); font-weight: 900; line-height: 1.
 .quote { margin: 0; border-left: 6px solid var(--accent); padding: 4px 0 4px 14px; font-size: 18px; font-weight: 700; }
 .prayer { background: var(--surface); border: var(--stroke) solid var(--ink); border-radius: var(--r); padding: 18px; font-size: 18px; line-height: 1.55; text-align: left; }
 .prayer p { margin: 0 0 14px; }
+/* při přehrávání: čtená sloka zvýrazněná, ostatní ztlumené */
+.prayer p { transition: opacity .5s, background-color .5s; border-radius: 8px; margin-left: -8px; margin-right: -8px; padding: 4px 8px; }
+.prayer.cte p { opacity: .4; }
+.prayer.cte p.ted { opacity: 1; background: rgba(240, 184, 0, .22); }
 .tts-row { display: flex; gap: 10px; flex-wrap: wrap; }
 .hymn { background: var(--surface); border: var(--stroke) solid var(--ink); border-radius: var(--r); padding: 16px 18px; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
 .hymn .kicker { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; font-weight: 700; }
