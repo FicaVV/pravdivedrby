@@ -873,10 +873,10 @@ button.compass { font: inherit; color: var(--ink); cursor: pointer; padding: 0; 
 .ls-plakat .pk-tiskem { margin: 6px 0 0; font-family: "Special Elite", monospace; font-size: 8.6px; letter-spacing: .02em; opacity: .7; }
 .ls-plakat .pk-raz { right: 5%; bottom: 8px; width: 92px; height: 92px; font-size: 9px; transform: rotate(12deg); opacity: .7; }
 .ls-plakat .pk-zruseno { position: absolute; left: 50%; top: 41%; z-index: 2; transform: translate(-50%, -50%) rotate(-21deg); pointer-events: none;
-  border: 5px solid #c2341e; outline: 2px solid #c2341e; outline-offset: 4px; padding: 2px 16px 0; color: #c2341e; opacity: .92; background: rgba(242,232,208,.12);
+  border: 7px solid #d12a12; outline: 3px solid #d12a12; outline-offset: 5px; padding: 2px 16px 0; color: #d12a12; opacity: 1; background: rgba(242,232,208,.55); box-shadow: 0 0 0 1px rgba(242,232,208,.4);
   -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.6'/%3E%3C/filter%3E%3Crect width='120' height='60' filter='url(%23n)'/%3E%3C/svg%3E");
   mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' seed='4'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.2 1.6'/%3E%3C/filter%3E%3Crect width='120' height='60' filter='url(%23n)'/%3E%3C/svg%3E"); }
-.ls-plakat .pk-zruseno span { font-family: "Special Elite", "Courier New", monospace; font-size: 58px; font-weight: 700; letter-spacing: .1em; line-height: 1.1; white-space: nowrap; }
+.ls-plakat .pk-zruseno span { font-family: "Special Elite", "Courier New", monospace; font-size: 64px; font-weight: 700; -webkit-text-stroke: 1.6px #d12a12; letter-spacing: .1em; line-height: 1.1; white-space: nowrap; }
 .ls-plakat .pk-paska { position: absolute; width: 64px; height: 20px; background: rgba(236,226,196,.75); box-shadow: 0 1px 2px rgba(0,0,0,.12); z-index: 1; }
 .ls-plakat .pk-p1 { left: -14px; top: 10px; transform: rotate(-38deg); }
 .ls-plakat .pk-p2 { right: -14px; top: 10px; transform: rotate(38deg); }
