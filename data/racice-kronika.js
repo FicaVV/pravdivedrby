@@ -140,16 +140,16 @@
             verse: [
               { c: "1", text: "Nebudeš raditi přes plot, jak se kopou brambory." },
               { c: "2", text: "Půjčíš-li si žebřík, vrátíš ho dřív, než si pro něj soused přijde." },
-              { c: "3", text: "Nespočítáš sousedovi slepice, ani on tobě." },
-              { c: "4", text: "Jablko, jež spadne přes plot, patří tomu, kdo je dřív zvedne." },
-              { c: "5", text: "Nebudeš páliti listí, když soused věší prádlo." },
-              { c: "6", text: "V sobotu ráno nebudeš řezati dříví." },
-              { c: "7", text: "Nepostavíš kůlnu ani o píď blíž, než bylo domluveno." },
-              { c: "8", text: "Nebudeš koukati přes plot, leda bys pozdravil." },
-              { c: "9", text: "Když soused staví, doneseš mu pivo, ne radu." },
-              { c: "10", text: "Plot opravíte spolu, jinak se spolu budete souditi." }
+              { c: "3", text: "Jablko, jež spadne přes plot, patří tomu, kdo je dřív zvedne." },
+              { c: "4", text: "Nebudeš páliti listí, když soused věší prádlo." },
+              { c: "5", text: "V sobotu ráno nebudeš řezati dříví." },
+              { c: "6", text: "Nebudeš koukati přes plot, leda bys pozdravil." },
+              { c: "7", text: "Nebudeš sázeti ořech tam, kde ti nebude stínit." },
+              { c: "8", text: "Upečeš-li, pošleš přes plot ochutnat. Talíř se vrátí plný." },
+              { c: "9", text: "Když sousedovi vyroste větší dýně, nebudeš ji měřiti." },
+              { c: "10", text: "Nehádej se se sousedem, se kterým budeš ještě třicet let sdílet plot." }
             ],
-            poznamka: "4 sporné" },
+            poznamka: "3 sporné" },
           { zahlavi: "DESATERO TŘETÍ", kapitola: "V obci", strana: "15",
             verse: [
               { c: "1", text: "Pozdravíš každého na návsi, i toho, s nímž se nemluví." },
