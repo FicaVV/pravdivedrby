@@ -57,10 +57,11 @@
 
     // Hlavní kresba stanoviště se schovanou kozou. hra = true: na kozu jde klepnout (stanoviště),
     // false: jen ukázat (kronika), nalezená koza je zakroužkovaná.
-    // ilustrace.predtim: podoba místa před splněním úkolu (školka: bílá s kaší), ukazuje se jen na nesplněném stanovišti.
+    // ilustrace.predtim: podoba místa v příběhu (školka: bílá s kaší a červeným NA KAŠI ZÁLEŽÍ). Na stanovišti je
+    // vždy první (i po splnění, ať je hned jasné, o čem zápis je); v kronice a jinde je dnešní podoba (ilustrace.obrazek).
     function kresba(b, hra, cls, onFound) {
       var ilu = b.ilustrace || {};
-      var src = hra && ilu.predtim && !state.done[b.id] ? ilu.predtim : ilu.obrazek;
+      var src = hra && ilu.predtim ? ilu.predtim : ilu.obrazek;
       var stage = el("div", { class: "ilu-stage" }, [el("img", { class: "ilu-img", src: url(src), alt: ilu.popis || "", decoding: "async" })]);
       var fig = el("figure", { class: cls }, [stage]);
       var k = HLEDAT_KOZU && b.koza;
