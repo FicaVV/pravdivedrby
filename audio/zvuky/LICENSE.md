@@ -20,3 +20,9 @@ Uvedení autora se nevyžaduje, ale patří se. Soubory jsou oříznuté, převe
 | `vzplanuti.mp3` | „Fire Burst Flash“, https://freesound.org/people/Za-Games/sounds/539972/ | Za-Games | |
 | `praskani.mp3` | „fire crackling loop.wav“, https://freesound.org/people/soundofsong/sounds/650574/ | soundofsong | smyčka, hraje se pod hašením |
 | `sud.mp3` | „Rolling Metal Barrel“, https://freesound.org/people/Mateusz_Chenc/sounds/512215/ | Mateusz_Chenc | úryvek 1,25 s |
+| `karta.mp3` | „flipCard.wav“, https://freesound.org/people/Splashdust/sounds/84322/ | Splashdust | jedno otočení, pexeso |
+| `karta-2.mp3` | „Card.wav“, https://freesound.org/people/CaptainYulef/sounds/638697/ | CaptainYulef | druhé otočení (střídá se) |
+| `kopnuti.mp3` | „Galvanised Bucket Kick 1“, https://freesound.org/people/trpete/sounds/762047/ | trpete | úryvek 1,05 s |
+| `plesk.mp3` | „Cartoon Splat“, https://freesound.org/people/Breviceps/sounds/445117/ | Breviceps | |
+| `plesk-2.mp3` | „Mud Splat“, https://freesound.org/people/Breviceps/sounds/445109/ | Breviceps | |
+| `stetec.mp3` | „Paint Brush 1“, https://freesound.org/people/BenDrain/sounds/487810/ | BenDrain | úryvek 1,6 s, noční nápis |

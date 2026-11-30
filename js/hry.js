@@ -173,14 +173,25 @@
     dopad: { src: "audio/zvuky/zbuch.mp3", gain: 0.35, rate: 1.3, vary: 0.1 },
     vzplanuti: { src: "audio/zvuky/vzplanuti.mp3", gain: 0.6, vary: 0.15 },
     sud: { src: "audio/zvuky/sud.mp3", gain: 0.8 },
-    praskani: { src: "audio/zvuky/praskani.mp3" } // smyčka, hraje ji hasičárna sama (ne přes SFX)
+    praskani: { src: "audio/zvuky/praskani.mp3" }, // smyčka, hraje ji hasičárna sama (ne přes SFX)
+    // školka: pexeso a kluk s kýblem
+    karta: { src: "audio/zvuky/karta.mp3", gain: 0.9, vary: 0.1 },
+    karta2: { src: "audio/zvuky/karta-2.mp3", gain: 0.9, vary: 0.1 },
+    kopnuti: { src: "audio/zvuky/kopnuti.mp3", gain: 0.9 },
+    plesk: { src: "audio/zvuky/plesk.mp3", gain: 0.9, vary: 0.15 },
+    plesk2: { src: "audio/zvuky/plesk-2.mp3", gain: 0.9, vary: 0.15 },
+    stetec: { src: "audio/zvuky/stetec.mp3", gain: 0.9 }
   };
   var ZALOHA = {
     zasah: function () { tone({ f: 880, to: 300, dur: 0.35, gain: 0.18, type: "square" }); },
     dopad: function () { tone({ f: 180, to: 90, dur: 0.08, gain: 0.25, type: "triangle" }); },
     vzplanuti: function () { noise({ f: 300, to: 900, q: 0.7, dur: 0.4, gain: 0.12, att: 0.05 }); },
     sud: function () { noise({ type: "lowpass", f: 260, dur: 1.1, gain: 0.35, att: 0.15 }); },
-    praskani: function () {}
+    praskani: function () {},
+    karta: function () { SFX.tick(); }, karta2: function () { SFX.tick(); },
+    kopnuti: function () { SFX.thump(); },
+    plesk: function () { SFX.pop(); }, plesk2: function () { SFX.pop(); },
+    stetec: function () { SFX.pen(); }
   };
   Object.keys(NAHR).forEach(function (k) {
     var n = NAHR[k], syn = SFX[k] || ZALOHA[k];
@@ -763,7 +774,7 @@
         if (g.finished || zamek || el.classList.contains("lic")) return;
         if (!t0) { t0 = performance.now(); stopky = setInterval(tik, 100); g.hideTip(); }
         el.classList.add("lic"); el.setAttribute("aria-label", "Kartička: " + ZNACKY[karty[+el.dataset.i]].jm);
-        SFX.tick(); vibrate(8);
+        (Math.random() < 0.5 ? SFX.karta : SFX.karta2)(); vibrate(8);
         otoc.push(+el.dataset.i);
         if (otoc.length < 2) return;
         tahy++; tahEl.textContent = tahy + " otočení";
@@ -778,7 +789,7 @@
           zamek = true;
           setTimeout(function () {
             [a, c].forEach(function (e) { e.classList.remove("lic"); e.setAttribute("aria-label", "Kartička " + (+e.dataset.i + 1) + ", otočená rubem"); });
-            otoc = []; zamek = false; SFX.whoosh();
+            otoc = []; zamek = false; SFX.karta(undefined, false, { gain: 0.6, rate: 0.9 });
           }, 850);
         }
       });
@@ -883,7 +894,7 @@
     g.box.insertBefore(btn, g.box.querySelector(".dj-count"));
     btn.addEventListener("click", function () {
       btn.hidden = true;
-      kid.classList.add("kopa"); SFX.thump(); vibrate(30);
+      kid.classList.add("kopa"); SFX.kopnuti(); vibrate(30);
       var t0 = performance.now(), D = 700;
       (function let_() {
         var k = Math.min(1, (performance.now() - t0) / D);
@@ -891,10 +902,10 @@
         kybl.setAttribute("transform", "translate(" + f1(x) + " " + f1(y) + ") rotate(" + f1(-200 * k) + ")");
         if (k < 1) return requestAnimationFrame(let_);
         g.svg.classList.add("kp-po");
-        var c = ac(); [0, 0.12, 0.26].forEach(function (d) { SFX.pop(c && d ? c.currentTime + d : undefined); });
+        var c = ac(); [0, 0.14, 0.3].forEach(function (d, k) { (k % 2 ? SFX.plesk2 : SFX.plesk)(c && d ? c.currentTime + d : undefined); });
         vibrate([20, 40, 20, 40, 40]);
         kybl.style.display = "none"; kid.classList.remove("kopa");
-        setTimeout(function () { g.svg.classList.add("kp-noc"); SFX.pen(); }, 1400);
+        setTimeout(function () { g.svg.classList.add("kp-noc"); SFX.stetec(); }, 1400);
         setTimeout(function () { g.finish(false, true); }, 2600);
       })();
     });
