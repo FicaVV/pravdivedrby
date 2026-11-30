@@ -72,7 +72,7 @@
 /* kříž */
 .sv-flame, .sv-glow { opacity: 0; transition: opacity .8s; }
 .sv-fl { transform-box: fill-box; transform-origin: 50% 100%; animation: hs-flick .7s ease-in-out infinite alternate; }
-.lit .sv-flame, .lit .sv-glow { opacity: 1; }
+.lit .sv-flame, .lit .sv-glow, .sv-c.on .sv-flame, .sv-c.on .sv-glow { opacity: 1; }
 .sv-match { opacity: 0; pointer-events: none; }
 .sv-mf { opacity: 0; transform-box: fill-box; transform-origin: 50% 100%; }
 .burning .sv-mf { opacity: 1; }

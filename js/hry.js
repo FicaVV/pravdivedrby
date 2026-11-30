@@ -960,40 +960,42 @@
   HRY.svicka = function (b, hotovo, onDone) {
     var P = "sv-";
     var flame = "M0 0 C-4 -3 -4 -9 0 -18 C4 -9 4 -3 0 0 Z", core = "M0 -1 C-1.8 -3 -1.8 -6 0 -10 C1.8 -6 1.8 -3 0 -1 Z";
-    // přiblížení na svíčku a krabičku sirek (kříž je vlevo jen kousek vidět)
-    var svg = '<svg viewBox="84 60 116 87" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Svíčka ve skleničce u paty památného kříže">' +
+    // čtyři svíčky ve skleničkách na podstavci kříže, krabička sirek v trávě vpravo
+    var JARS = [18, 36, 54, 72], JT = 91, JB = 110, WY = 96;
+    var PROSBY = b.hra.prosby || ["Za hostinského a jeho kozu.", "Za náčelníka a jeho zbrojnici.", "Za maminky ze školky.", "A za kluka, ať ho vzdor brzy přejde."];
+    function jar(x, k) {
+      var l = x - 7, r = x + 7;
+      return '<g class="sv-c" data-k="' + k + '">' +
+        '<circle class="sv-glow" cx="' + x + '" cy="' + (WY - 4) + '" r="20" fill="url(#' + P + 'glow)"/>' +
+        '<path d="M' + (l + 1) + ' ' + JB + ' L' + l + ' ' + JT + ' H' + r + ' L' + (r - 1) + ' ' + JB + ' Z" fill="#fbf8f0" opacity=".85"/>' +
+        shape(P, "M" + (x - 4.5) + " " + JB + " V" + (WY + 2) + " C" + (x - 4.5) + " " + WY + " " + (x + 4.5) + " " + WY + " " + (x + 4.5) + " " + (WY + 2) + " V" + JB + " Z", "#fffdf7", 1) +
+        '<path d="M' + (l + 1) + ' ' + JB + ' L' + l + ' ' + JT + ' H' + r + ' L' + (r - 1) + ' ' + JB + ' Z" fill="url(#' + P + 'red)" opacity=".28"/>' +
+        ln(P, "M" + (l + 1) + " " + JB + " L" + l + " " + JT + " M" + r + " " + JT + " L" + (r - 1) + " " + JB + " M" + l + " " + JT + " C" + l + " " + (JT - 2) + " " + r + " " + (JT - 2) + " " + r + " " + JT + " C" + r + " " + (JT + 2) + " " + l + " " + (JT + 2) + " " + l + " " + JT, 1.1) +
+        ln(P, "M" + (l + 2) + " " + (JT + 4) + " L" + (l + 2.6) + " " + (JB - 4), 0.6, ' opacity=".5"', "#fff") +
+        ln(P, "M" + x + " " + WY + " C" + x + " " + (WY - 1.5) + " " + (x + 0.6) + " " + (WY - 2.4) + " " + x + " " + (WY - 3), 0.9) +
+        '<g class="sv-flame" transform="translate(' + x + " " + (WY - 2.6) + ') scale(.55)"><g class="sv-fl"><path d="' + flame + '" fill="#ffe9a0"/>' + ln(P, flame, 1.6) +
+        '<path d="' + core + '" fill="#eeb33b"/></g></g></g>';
+    }
+    var svg = '<svg viewBox="0 30 168 126" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Čtyři svíčky ve skleničkách na podstavci památného kříže a krabička sirek">' +
       defs(P, '<radialGradient id="' + P + 'glow"><stop offset="0" stop-color="#ffd84a" stop-opacity=".75"/><stop offset=".5" stop-color="#ffd84a" stop-opacity=".25"/><stop offset="1" stop-color="#ffd84a" stop-opacity="0"/></radialGradient>') +
       paper(P) +
-      // kopec a obloha jako na kresbě kříže
-      ln(P, "M88 110 C120 102 160 100 196 106", 0.8) + ln(P, "M160 18 C163 12 170 12 172 17 C178 15 182 20 178 23 H160 C156 22 157 18 160 18 Z", 0.8) +
-      // kříž: dřík a podstavec
-      shape(P, "M34 0 H52 V96 H34 Z", "#f9f7f1", 1.8) + '<path d="M34 0 H52 V96 H34 Z" fill="url(#' + P + 'x)" opacity=".5"/>' +
-      ln(P, "M40 30 L44 44 L41 56", 0.7) +
-      shape(P, "M14 96 H74 V110 H14 Z", "#f9f7f1", 1.8) + shape(P, "M6 110 H86 V139 H6 Z", "#f9f7f1", 1.8) +
-      '<path d="M6 110 H86 V139 H6 Z" fill="url(#' + P + 'xx)" opacity=".35"/>' +
-      ln(P, "M26 120 H66 M30 126 H62", 0.8) +
-      // záře
-      '<circle class="sv-glow" cx="130" cy="86" r="46" fill="url(#' + P + 'glow)"/>' +
-      // svíčka ve skleničce
-      '<path d="M114 138 L112 92 H148 L146 138 Z" fill="#fbf8f0" opacity=".85"/>' +
-      shape(P, "M119 137 V104 C119 101 141 101 141 104 V137 Z", "#fffdf7", 1.4) +
-      '<path d="M119 104 C119 101 141 101 141 104 C141 107 119 107 119 104 Z" fill="#f1ece0"/>' + ln(P, "M119 104 C119 107 141 107 141 104", 0.9) +
-      '<path d="M114 138 L112 92 H148 L146 138 Z" fill="url(#' + P + 'red)" opacity=".28"/>' +
-      ln(P, "M114 138 L112 92 M148 92 L146 138 M112 92 C112 89 148 89 148 92 C148 95 112 95 112 92", 1.4) +
-      ln(P, "M114 138 C114 141 146 141 146 138", 1.4) + ln(P, "M117 98 L118 128", 0.8, ' opacity=".5"', "#fff") +
-      ln(P, "M130 104 C130 101 131 99 130 97", 1.1) +
-      // plamen svíčky
-      '<g class="sv-flame" transform="translate(130 97)"><g class="sv-fl"><path d="' + flame + '" fill="#ffe9a0"/>' + ln(P, flame, 1.1) +
-        '<path d="' + core + '" fill="#eeb33b"/></g></g>' +
+      ln(P, "M0 112 C40 106 110 100 168 106", 0.8) + ln(P, "M120 52 C123 46 130 46 132 51 C138 49 142 54 138 57 H120 C116 56 117 52 120 52 Z", 0.8) +
+      ln(P, "M0 140 C60 139 120 141 168 140", 1) + ln(P, "M88 140 l2 -6 l2 6 M94 140 l1 -4 l2 4 M20 150 l2 -5 l2 5 M70 152 l1 -4 l2 4 M120 149 l2 -5 l2 5 M150 151 l1 -4 l2 4", 0.6) +
+      // kříž: dřík s příčným ramenem a podstavec
+      shape(P, "M37 0 H53 V96 H37 Z", "#f9f7f1", 1.6) + '<path d="M37 0 H53 V96 H37 Z" fill="url(#' + P + 'x)" opacity=".5"/>' +
+      shape(P, "M18 44 H72 V52 H18 Z", "#f9f7f1", 1.6) + ln(P, "M43 60 L47 72 L44 82", 0.7) +
+      shape(P, "M14 96 H76 V110 H14 Z", "#f9f7f1", 1.6) + shape(P, "M6 110 H84 V140 H6 Z", "#f9f7f1", 1.6) +
+      '<path d="M6 110 H84 V140 H6 Z" fill="url(#' + P + 'xx)" opacity=".35"/>' + ln(P, "M26 122 H64 M30 128 H60", 0.8) +
+      JARS.map(jar).join("") +
       // krabička sirek se škrtátkem
-      '<g class="sv-box">' + shape(P, "M150 120 H192 V140 H150 Z", "#e9e5db", 1.4) +
-        '<path d="M150 114 H192 V120 H150 Z" fill="#8a5a3a"/>' + ln(P, "M150 114 H192 V120 H150 Z", 1.1) +
-        ln(P, "M153 116 L157 118 M160 116 L164 118 M167 116 L171 118 M174 116 L178 118 M181 116 L185 118", 0.6, ' opacity=".6"', "#fff") +
+      '<g class="sv-box">' + shape(P, "M100 122 H164 V140 H100 Z", "#e9e5db", 1.4) +
+        '<path d="M100 116 H164 V122 H100 Z" fill="#8a5a3a"/>' + ln(P, "M100 116 H164 V122 H100 Z", 1.1) +
+        ln(P, "M104 118 L108 120 M112 118 L116 120 M120 118 L124 120 M128 118 L132 120 M136 118 L140 120 M144 118 L148 120 M152 118 L156 120", 0.6, ' opacity=".6"', "#fff") +
         '<g class="sv-left"></g></g>' +
       // vítr: čárky zleva
-      '<g transform="translate(30 32)"><g class="sv-wind" fill="none" stroke="' + INK + '" stroke-width="1.2" stroke-linecap="round">' +
-        '<path d="M60 40 C80 36 96 44 116 38"/><path d="M70 58 C92 54 104 62 126 56"/><path d="M56 76 C74 72 86 80 104 74"/>' +
-        '<path d="M110 30 C114 26 118 30 115 33" /></g></g>' +
+      '<g class="sv-wind" fill="none" stroke="' + INK + '" stroke-width="1.2" stroke-linecap="round">' +
+        '<path d="M60 62 C80 58 96 66 116 60"/><path d="M74 78 C96 74 108 82 130 76"/><path d="M58 96 C76 92 88 100 106 94"/>' +
+        '<path d="M120 66 C124 62 128 66 125 69" /></g>' +
       // sirka v ruce: hlavička je v počátku, dřívko vede dolů doprava k prstu
       '<g class="sv-match" transform="translate(-50 -50)"><g class="sv-stick">' +
         '<path d="M0 0 L22 18" stroke="#d8b98a" stroke-width="3.2" stroke-linecap="round"/>' + ln(P, "M0 0 L22 18", 0.6) +
@@ -1001,24 +1003,27 @@
         '<circle class="sv-head" cx="0" cy="0" r="2.6" fill="#c2341e"/></g>' +
         '<g class="sv-mf" transform="translate(-1 -2) rotate(-38)"><path d="' + flame + '" transform="scale(.55)" fill="#ffe9a0" stroke="' + INK + '" stroke-width="1.6"/></g></g>' +
       '</svg>';
-    var g = shell(b, hotovo, { svg: svg, tipTop: true, tip: "Vezmi sirku a škrtni o krabičku", label: "Svíčka u kříže a krabička sirek" });
+    var g = shell(b, hotovo, { svg: svg, dots: JARS.length, tipTop: true, tip: "Vezmi sirku a škrtni o krabičku", label: "Čtyři svíčky u kříže a krabička sirek" });
     g.onDone(onDone);
     if (!hotovo) loadSample(b.hra.zvuk);
-    // Sirku vezmeš prstem, škrtneš švihem přes hnědé škrtátko a hořící doneseš ke knotu.
-    // Sirka dohoří za BURN ms. Když zafouká vítr (předem se objeví čárky), zhasne, pokud není ve skleničce.
-    var BURN = 7000, WICK = { x: 130, y: 97 }, GLASS = [111, 89, 149, 140], STRIP = [148, 110, 194, 122], OFF = { x: -20, y: -17 };
+    // Sirku vezmeš prstem, škrtneš švihem přes hnědé škrtátko a hořící doneseš ke knotům.
+    // Jedna sirka může zapálit víc svíček, když stihneš. S každou zapálenou svíčkou fouká častěji a déle
+    // a sirka hoří kratší dobu. Při větru zhasne, pokud není ve skleničce.
+    var STRIP = [98, 108, 166, 126], OFF = { x: -20, y: -17 };
     var s = g.svg, match = s.querySelector(".sv-match"), char = s.querySelector(".sv-char"), wind = s.querySelector(".sv-wind"), left = s.querySelector(".sv-left");
-    var MATCHES = 4, have = MATCHES, holding = false, burning = false, burnT0 = 0, lastP = null, lastT = 0, raf = 0, nextGust = 0, gustPhase = 0, gustT = 0;
+    var cs = [].slice.call(s.querySelectorAll(".sv-c"));
+    var MATCHES = 8, have = MATCHES, used = 0, n = 0, on = {}, holding = false, burning = false, burnT0 = 0, burnLen = 0, lastP = null, lastT = 0, raf = 0, nextGust = 0, gustPhase = 0, gustT = 0;
+    function lvl() { return { burn: 7000 - n * 700, gap: 2600 - n * 500, warn: 900 - n * 130, len: 1100 + n * 350 }; }
     function drawLeft() {
       var h = "";
-      for (var i = 0; i < have; i++) h += '<path d="M' + (156 + i * 8) + ' 125 V137" stroke="#d8b98a" stroke-width="2.6" stroke-linecap="round"/><circle cx="' + (156 + i * 8) + '" cy="124" r="1.8" fill="#c2341e"/>';
+      for (var i = 0; i < have; i++) h += '<path d="M' + (107 + i * 7) + ' 127 V138" stroke="#d8b98a" stroke-width="2.4" stroke-linecap="round"/><circle cx="' + (107 + i * 7) + '" cy="126" r="1.7" fill="#c2341e"/>';
       left.innerHTML = h;
     }
-    function lit() { s.classList.add("lit"); match.style.opacity = 0; }
+    function lit() { s.classList.add("lit"); match.style.opacity = 0; cs.forEach(function (c) { c.classList.add("on"); }); }
     if (hotovo) lit(); else drawLeft();
     function place(p) { match.setAttribute("transform", "translate(" + f1(p.x + OFF.x) + " " + f1(p.y + OFF.y) + ")"); }
     function head(p) { return { x: p.x + OFF.x, y: p.y + OFF.y }; }
-    function inGlass(q) { return q.x > GLASS[0] && q.x < GLASS[2] && q.y > GLASS[1] && q.y < GLASS[3]; }
+    function inGlass(q) { return JARS.some(function (x) { return q.x > x - 9 && q.x < x + 9 && q.y > JT - 3 && q.y < JB + 2; }); }
     function out(msg) {
       burning = false; holding = false; cancelAnimationFrame(raf);
       s.classList.remove("holding", "burning"); wind.classList.remove("warn", "on");
@@ -1029,28 +1034,38 @@
     }
     function frame() {
       if (!burning || g.finished) return;
-      var now = performance.now(), q = Math.min(1, (now - burnT0) / BURN);
+      var now = performance.now(), q = Math.min(1, (now - burnT0) / burnLen), L = lvl();
       char.setAttribute("stroke-dasharray", f1(q * 100) + " 100");
       s.querySelector(".sv-mf").style.transform = "scale(" + f1(1 - q * 0.45) + ")";
       if (q >= 1) { out("Sirka dohořela a spálila prsty. Au! Příště rychleji."); return; }
       // poryvy větru: varování, foukání, klid
       if (gustPhase === 0 && now > nextGust) { gustPhase = 1; gustT = now; wind.classList.add("warn"); g.say("Zvedá se vítr!"); }
-      else if (gustPhase === 1 && now - gustT > 900) { gustPhase = 2; gustT = now; wind.classList.remove("warn"); wind.classList.add("on"); SFX.vitr(); }
+      else if (gustPhase === 1 && now - gustT > L.warn) { gustPhase = 2; gustT = now; wind.classList.remove("warn"); wind.classList.add("on"); SFX.vitr(); }
       else if (gustPhase === 2) {
         if (lastP && !inGlass(head(lastP))) { SFX.sfouknuti(); out("Fouklo a sirka zhasla. Při větru ji schovej do skleničky."); return; }
-        if (now - gustT > 1100) { gustPhase = 0; wind.classList.remove("on"); nextGust = now + 2600 + Math.random() * 1600; g.say(""); }
+        if (now - gustT > L.len) { gustPhase = 0; wind.classList.remove("on"); nextGust = now + L.gap + Math.random() * 1400; g.say(""); }
       }
       raf = requestAnimationFrame(frame);
     }
     function ignite() {
-      burning = true; burnT0 = performance.now(); gustPhase = 0; nextGust = burnT0 + 1500 + Math.random() * 1000;
+      var L = lvl();
+      burning = true; burnT0 = performance.now(); burnLen = L.burn; gustPhase = 0; nextGust = burnT0 + 1500 - n * 250 + Math.random() * 1000;
       s.classList.add("burning"); s.querySelector(".sv-mf").style.transform = "";
       if (!sample(b.hra.zvuk, { gain: 1 })) SFX.match();
-      vibrate(25); g.say("Hoří! Teď ke knotu."); g.hideTip();
+      vibrate(25); g.say(n ? "Hoří! Další svíčka." : "Hoří! Teď ke knotu."); g.hideTip();
       raf = requestAnimationFrame(frame);
+    }
+    function zapal(k) {
+      on[k] = 1; cs[k].classList.add("on"); n++; g.set(n);
+      SFX.pop(); vibrate(30);
+      if (n === JARS.length) { done(); return; }
+      g.say(PROSBY[n - 1] + (n === JARS.length - 1 ? " Poslední svíčka, vítr sílí." : " Vítr sílí."));
     }
     function done() {
       burning = false; cancelAnimationFrame(raf); wind.classList.remove("warn", "on");
+      var fb = g.box.querySelector(".feedback");
+      if (fb && b.hra.hotovo) fb.textContent = b.hra.hotovo.replace("{sirky}", used + " " + (used === 1 ? "sirku" : used < 5 ? "sirky" : "sirek"));
+      setTimeout(function () { g.say(PROSBY[JARS.length - 1]); }, 50);
       lit(); SFX.bell(); vibrate(40); g.finish(false, true);
     }
     var st = g.stage;
@@ -1070,9 +1085,9 @@
       var v = Math.hypot(p.x - lastP.x, p.y - lastP.y) / dt;
       place(p);
       if (!burning && hd.x > STRIP[0] && hd.x < STRIP[2] && hd.y > STRIP[1] && hd.y < STRIP[3]) {
-        if (v > 0.12) ignite(); else if (Math.random() < 0.08) SFX.skrtani();
+        if (v > 0.12) { used++; ignite(); } else if (Math.random() < 0.08) SFX.skrtani();
       }
-      if (burning && Math.hypot(hd.x - WICK.x, hd.y - WICK.y) < 7) done();
+      if (burning) JARS.forEach(function (x, k) { if (!on[k] && !g.finished && Math.hypot(hd.x - x, hd.y - (WY - 3)) < 6) zapal(k); });
       lastP = p; lastT = now;
     });
     function up() {
@@ -1083,9 +1098,13 @@
     st.addEventListener("pointerup", up);
     st.addEventListener("pointercancel", up);
     if (!hotovo) st.classList.add("hr-draw");
-    // bez dotyku: tlačítko svíčku rovnou zapálí
-    var kb = E("button", { class: "hr-sr", text: "Škrtnout sirkou a zapálit svíčku" });
-    kb.addEventListener("click", function () { if (!g.finished) { if (!sample(b.hra.zvuk, { gain: 1 })) SFX.match(); done(); } });
+    // bez dotyku: tlačítko zapálí další svíčku
+    var kb = E("button", { class: "hr-sr", text: "Škrtnout sirkou a zapálit další svíčku" });
+    kb.addEventListener("click", function () {
+      if (g.finished) return;
+      if (!sample(b.hra.zvuk, { gain: 1 })) SFX.match();
+      used++; for (var k = 0; k < JARS.length; k++) if (!on[k]) { zapal(k); break; }
+    });
     if (!hotovo) g.box.appendChild(kb);
     return g.box;
   };

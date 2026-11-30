@@ -119,21 +119,21 @@ window.PD_OBCE.push({
     {
       id: 4,
       nazev: "Památný kříž",
-      ilustrace: { obrazek: "img/racice/4-kriz.svg", predtim: "img/racice/4-kriz-zhasnuta.svg", popis: "Památný kříž se svíčkou", mezi: [] },
+      ilustrace: { obrazek: "img/racice/4-kriz.svg", predtim: "img/racice/4-kriz-zhasnuta.svg", popis: "Památný kříž se čtyřmi svíčkami", mezi: [] },
       adresa: "Račice 312",
       pozice: [49.282868, 16.877889], // z Vojtovy trasy na mapy.com
       priblizne: false,
       typ: "modlitba",
       text: [
-        "Po tolika patáliích za jediný den je čas se na chvíli zastavit. Zapal u kříže svíčku a pak si v klidu poslechni modlitbu."
+        "Po tolika patáliích za jediný den je čas se na chvíli zastavit. Zapal u kříže svíčky a pak si v klidu poslechni modlitbu."
       ],
       // nejdřív svíčka (škrtnutí sirky: audio/racice/sirka.mp3), pak se odemkne modlitba
       hra: {
         typ: "svicka",
         pred: true,
-        nadpis: "Zapal svíčku",
-        zadani: "Vezmi sirku, škrtni o krabičku a zapal knot. Když fouká, schovej plamen do skleničky.",
-        hotovo: "Svíčka hoří. Teď si v klidu pusť modlitbu.",
+        nadpis: "Zapal čtyři svíčky",
+        zadani: "Zapal svíčku za každého, komu ten den něco nevyšlo. Když fouká, schovej sirku do skleničky.",
+        hotovo: "Všechny čtyři svíčky hoří a spotřeboval jsi {sirky}. Teď si v klidu pusť modlitbu.",
         zvuk: "audio/racice/sirka.mp3"
       },
       // sloky modlitby (každá sloka = pole řádků); mezi slokami je při předčítání pauza
