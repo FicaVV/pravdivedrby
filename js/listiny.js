@@ -81,7 +81,7 @@
     var blok = document.createElement("div"); blok.className = "kn-blok";
     var el = listy.map(function (st, k) {
       var x = document.createElement("section");
-      x.className = "kn-list" + (st.desky ? " kn-desky" : "");
+      x.className = "kn-list" + (st.desky ? " kn-desky" : "") + (st.verse && st.verse.length > 6 ? " kn-husto" : "");
       x.style.zIndex = listy.length - k;
       x.innerHTML = st.desky ? desky(l) : stranka(st);
       blok.appendChild(x); return x;

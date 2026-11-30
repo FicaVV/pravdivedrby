@@ -858,6 +858,13 @@ button.compass { font: inherit; color: var(--ink); cursor: pointer; padding: 0; 
 .kn-vers { font-size: 16.5px; line-height: 1.45; margin: 0 0 8px; hyphens: auto; }
 .kn-vers sup { color: #8c2a16; font-size: 11px; margin-right: 3px; }
 .kn-podtrh { text-decoration: none; background: linear-gradient(transparent 82%, rgba(70,66,60,.55) 82% 90%, transparent 90%); }
+.kn-husto { padding-top: 22px; }
+.kn-husto .kn-zahlavi { margin-bottom: 8px; }
+.kn-husto .kn-kap { margin: 0 0 8px; font-size: 19px; }
+.kn-husto .kn-kap::after { display: none; }
+.kn-husto .kn-vers { font-size: 14.2px; line-height: 1.3; margin: 0 0 4px; padding-left: 1.3em; text-indent: -1.3em; }
+.kn-husto .kn-vers sup { display: inline-block; width: 1.3em; text-indent: 0; font-size: 11px; vertical-align: 2px; }
+.kn-husto .kn-pozn { position: absolute; right: 22px; bottom: 18px; margin: 0; font-size: 19px; }
 .kn-pozn { margin: 16px 0 0 18%; font-family: Caveat, cursive; font-weight: 700; font-size: 22px; line-height: 1.1; color: #5b5750; transform: rotate(-4deg); }
 .kn-pozn::before { content: "← "; }
 .kn-vlozka { position: absolute; right: 14px; bottom: 6px; width: 92px; transform: rotate(18deg); filter: drop-shadow(1px 2px 1px rgba(60,40,10,.25)) sepia(.35); }
