@@ -166,7 +166,23 @@
       koza: { x: 40.7, y: 103.6, s: 0.16, hlaska: "Tady na kopečku je klid. U kříže se nemečí, tak jen šeptám: dobře ti to jde." }
     },
     5: {
-      koza: { jenKlik: [92, 70, 170, 142], hlaska: "Tady se neschovávám, tady chytám! Turnaj sice zakázali, ale trénovat se snad smí." }
+      // plakát turnaje stržený z plotu u hřiště, přes něj razítko ZRUŠENO (js/listiny.js → typ "plakat")
+      listina: {
+        nazev: "Plakát fotbalového turnaje",
+        typ: "plakat",
+        pozn: "Plakát je vymyšlený. Koza ne.",
+        horni: "Tělovýchovná jednota Račice pořádá",
+        titul: ["Fotbalový", "turnaj"],
+        podtitul: "o putovní pohár MNV",
+        kdy: ["v neděli", "13. července 1958", "od 9 hodin ráno"],
+        kde: "na hřišti TJ Račice za humny",
+        zapasy: [["Račice – Pístovice", "9.00"], ["Drysice – Hoštice", "10.30"], ["O 3. místo", "13.00"], ["Finále", "14.30"]],
+        drobne: ["Před zápasy zahraje z rozhlasu klubová hymna.", "Občerstvení zajištěno.", "Vstupné 1 Kčs, děti a kozy zdarma."],
+        tiskem: "Tiskem Grafia, n. p., Vyškov · povoleno ONV Vyškov č. j. 112/58",
+        razitko: ["OKRESNÍ", "NÁRODNÍ VÝBOR", "VYŠKOV"],
+        zruseno: "ZRUŠENO"
+      },
+      koza: { x: 118, y: 98.1, s: 0.14, hlaska: "Tady se neschovávám, tady chytám! Turnaj sice zakázali, ale trénovat se snad smí." }
     },
     6: {
       koza: { x: 60, y: 111.2, s: 0.3, orez: [52, 112, 81, 141], hlaska: "Za podstavcem jsem v bezpečí. Na téhle silnici jezdí Moskviči jako splašení." }

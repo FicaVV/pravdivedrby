@@ -656,11 +656,12 @@
       el("h2", { text: title }), extra || null
     ]);
   }
-  function closeSheet(id) { stopSpeak(); $("#" + id).hidden = true; update(); }
+  function stopPrehravace() { [].forEach.call(document.querySelectorAll(".prehravac"), function (p) { if (p.pdStop) p.pdStop(); }); }
+  function closeSheet(id) { stopSpeak(); stopPrehravace(); $("#" + id).hidden = true; update(); }
 
   function openStop(i) {
     var b = OBEC.body[i], rec = state.done[b.id];
-    var sheet = $("#stop"); sheet.innerHTML = ""; sheet.hidden = false; sheet.scrollTop = 0;
+    stopPrehravace(); var sheet = $("#stop"); sheet.innerHTML = ""; sheet.hidden = false; sheet.scrollTop = 0;
     sheet.appendChild(stopHero(b));
     var body = el("div", { class: "sheet-body" });
     var num = el("div", { class: "stop-num" }, [el("b", { text: "Zápis " + b.id }), b.adresa || null]);
@@ -823,15 +824,54 @@
     ]));
     return hero;
   }
+  // vlastní přehrávač nahrávky: kulaté tlačítko, posuvník s průběhem a čas (místo šedého přehrávače prohlížeče)
+  function prehravac(src, nazev) {
+    var a = new Audio(); a.preload = "metadata"; a.src = src;
+    var hraj = el("button", { class: "pr-hraj", type: "button", "aria-label": "Přehrát " + nazev,
+      html: '<svg viewBox="0 0 24 24" aria-hidden="true"><path class="pr-play" d="M8 5.5 L19 12 L8 18.5 Z"/><path class="pr-pauza" d="M7 5 H10.5 V19 H7 Z M13.5 5 H17 V19 H13.5 Z"/></svg>' });
+    var lista = el("div", { class: "pr-lista", role: "slider", tabindex: "0", "aria-label": "Průběh nahrávky", "aria-valuemin": "0", "aria-valuemax": "100", "aria-valuenow": "0" });
+    var hotovo = el("i", { class: "pr-hotovo" }), jezdec = el("i", { class: "pr-jezdec" });
+    lista.appendChild(hotovo); lista.appendChild(jezdec);
+    var cas = el("span", { class: "pr-cas", text: "0:00" });
+    var vlny = el("span", { class: "pr-vlny", "aria-hidden": "true", html: "<i></i><i></i><i></i><i></i>" });
+    var root = el("div", { class: "prehravac" }, [hraj, el("div", { class: "pr-stred" }, [lista, el("div", { class: "pr-radek" }, [vlny, cas])])]);
+    function mm(t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ":" + ("0" + t % 60).slice(-2); }
+    function kresli() {
+      var d = a.duration, q = d ? a.currentTime / d : 0;
+      hotovo.style.width = (q * 100).toFixed(2) + "%"; jezdec.style.left = (q * 100).toFixed(2) + "%";
+      lista.setAttribute("aria-valuenow", Math.round(q * 100));
+      cas.textContent = mm(a.currentTime) + (d && isFinite(d) ? " / " + mm(d) : "");
+    }
+    function stav() { root.classList.toggle("hraje", !a.paused); hraj.setAttribute("aria-label", (a.paused ? "Přehrát " : "Pozastavit ") + nazev); }
+    hraj.addEventListener("click", function () { if (a.paused) { stopSpeak(); var p = a.play(); if (p && p.catch) p.catch(function () {}); } else a.pause(); });
+    ["play", "pause", "ended"].forEach(function (e) { a.addEventListener(e, stav); });
+    ["timeupdate", "loadedmetadata", "durationchange", "ended"].forEach(function (e) { a.addEventListener(e, kresli); });
+    function skoc(e) {
+      var r = lista.getBoundingClientRect(), q = Math.min(1, Math.max(0, (e.clientX - r.left) / r.width));
+      if (a.duration) { a.currentTime = q * a.duration; kresli(); }
+    }
+    var tahne = false;
+    lista.addEventListener("pointerdown", function (e) { tahne = true; try { lista.setPointerCapture(e.pointerId); } catch (x) {} skoc(e); });
+    lista.addEventListener("pointermove", function (e) { if (tahne) skoc(e); });
+    lista.addEventListener("pointerup", function () { tahne = false; });
+    lista.addEventListener("keydown", function (e) {
+      if (!a.duration) return;
+      if (e.key === "ArrowRight") a.currentTime = Math.min(a.duration, a.currentTime + 5);
+      else if (e.key === "ArrowLeft") a.currentTime = Math.max(0, a.currentTime - 5);
+      else return;
+      e.preventDefault(); kresli();
+    });
+    // při zavření stanoviště nahrávku zastavit
+    root.pdStop = function () { a.pause(); };
+    return root;
+  }
   // Nahrávka u stanoviště (b.hymna = { src, nazev, popis, text: [sloky] }). Hraje offline ze sw.js cache.
   function hymnBox(h, showText) {
     var box = el("div", { class: "hymn" });
     box.appendChild(el("span", { class: "kicker", text: "Klubová hymna" }));
     if (h.nazev) box.appendChild(el("h3", { text: "„" + h.nazev + "“" }));
     if (h.popis) box.appendChild(el("p", { text: h.popis }));
-    var a = el("audio", { controls: "", preload: "none", src: h.src });
-    a.addEventListener("play", stopSpeak);
-    box.appendChild(a);
+    box.appendChild(prehravac(h.src, h.nazev || "nahrávku"));
     if (h.text && h.text.length) {
       var lyr = el("div", { class: "lyrics", hidden: "" });
       h.text.forEach(function (sloka) { lyr.appendChild(el("p", { html: [].concat(sloka).map(esc).join("<br>") })); });

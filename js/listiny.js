@@ -113,8 +113,38 @@
     return d;
   }
 
+  // plakát (typ: "plakat"): tištěný plakát akce s paprsky za míčem, přes něj razítko ZRUŠENO
+  // { horni, titul: [řádky], podtitul, kdy, kde, zapasy: [[dvojice, čas]…], drobne: [..], tiskem, zruseno, razitko }
+  var MIC = '<svg class="pk-mic" viewBox="-60 -60 120 120" aria-hidden="true">' +
+    (function () { var r = ""; for (var i = 0; i < 18; i++) { var a = i * 20 * Math.PI / 180, b2 = (i * 20 + 10) * Math.PI / 180;
+      r += '<path d="M0 0 L' + (Math.cos(a) * 90).toFixed(1) + " " + (Math.sin(a) * 90).toFixed(1) + " L" + (Math.cos(b2) * 90).toFixed(1) + " " + (Math.sin(b2) * 90).toFixed(1) + 'Z" fill="#c2341e"/>'; } return r; })() +
+    '<circle r="27" fill="#f2e8d0"/><circle r="23" fill="#9a5a2c" stroke="#231f1b" stroke-width="2.4"/>' +
+    '<path d="M-23 -2 C-12 4 12 4 23 -4 M-4 -23 C-10 -8 -9 10 -2 23 M8 -21 C3 -8 5 8 12 20 M-18 -14 C-8 -10 4 -12 16 -16 M-19 12 C-8 16 6 15 18 11" fill="none" stroke="#231f1b" stroke-width="1.6"/>' +
+    '<path d="M-3 -14 V-2 M-6 -12 H0 M-6 -8 H0 M-6 -4 H0" stroke="#f2e8d0" stroke-width="1.3"/>' +
+    '<ellipse cx="-9" cy="-10" rx="6" ry="3.4" fill="#fff" opacity=".22" transform="rotate(-30 -9 -10)"/></svg>';
+  function plakat(l) {
+    var d = document.createElement("article");
+    d.className = "listina ls-plakat";
+    d.setAttribute("aria-label", l.nazev || "Plakát");
+    var h = '<i class="pk-paska pk-p1"></i><i class="pk-paska pk-p2"></i>';
+    if (l.horni) h += '<p class="pk-horni">' + esc(l.horni) + "</p>";
+    h += MIC;
+    h += '<h3 class="pk-titul">' + (l.titul || []).map(function (t) { return "<span>" + esc(t) + "</span>"; }).join("") + "</h3>";
+    if (l.podtitul) h += '<p class="pk-pod">' + esc(l.podtitul) + "</p>";
+    if (l.kdy) h += '<div class="pk-pas">' + [].concat(l.kdy).map(function (t, k) { return k === 1 ? "<b>" + esc(t) + "</b>" : "<span>" + esc(t) + "</span>"; }).join("") + "</div>";
+    if (l.kde) h += '<p class="pk-kde">' + esc(l.kde) + "</p>";
+    if (l.zapasy) h += '<table class="pk-zapasy">' + l.zapasy.map(function (z) { return "<tr><td>" + esc(z[0]) + "</td><td>" + esc(z[1]) + "</td></tr>"; }).join("") + "</table>";
+    if (l.drobne) h += '<ul class="pk-drobne">' + l.drobne.map(function (t) { return "<li>" + md(t) + "</li>"; }).join("") + "</ul>";
+    if (l.tiskem) h += '<p class="pk-tiskem">' + esc(l.tiskem) + "</p>";
+    if (l.razitko) h += '<div class="ls-razitko pk-raz" aria-hidden="true">' + l.razitko.map(esc).join("<br>") + "</div>";
+    if (l.zruseno) h += '<div class="pk-zruseno" role="img" aria-label="Razítko: ' + esc(l.zruseno) + '"><span>' + esc(l.zruseno) + "</span></div>";
+    d.innerHTML = h;
+    return d;
+  }
+
   function vykresli(l, nahled) {
     if (l.typ === "kniha") return kniha(l, nahled);
+    if (l.typ === "plakat") return plakat(l);
     var h = l.hlavicka || [];
     var html = '<div class="ls-hl">' + esc(h[0] || "") + (h[1] ? "<b>" + esc(h[1]) + "</b>" : "") + esc(h[2] || "") + "</div>";
     if (l.cj || l.datum) html += '<div class="ls-cj"><span>' + esc(l.cj || "") + "</span><span>" + esc(l.datum || "") + "</span></div>";
@@ -165,7 +195,7 @@
     okno.setAttribute("aria-label", l.nazev || "Dobová listina");
     var list = vykresli(l);
     var zavrit = document.createElement("button");
-    zavrit.className = "btn btn-primary"; zavrit.type = "button"; zavrit.textContent = l.typ === "kniha" ? "Zavřít knihu" : "Zavřít listinu";
+    zavrit.className = "btn btn-primary"; zavrit.type = "button"; zavrit.textContent = l.typ === "kniha" ? "Zavřít knihu" : l.typ === "plakat" ? "Zavřít plakát" : "Zavřít listinu";
     var pozn = document.createElement("p");
     pozn.className = "listina-pozn"; pozn.textContent = l.pozn || "Listina je vymyšlená. Koza ne.";
     okno.appendChild(list); okno.appendChild(pozn); okno.appendChild(zavrit);
@@ -186,7 +216,7 @@
     var okno = document.createElement("span"); okno.className = "ln-okno";
     okno.appendChild(vykresli(l, true));
     var pop = document.createElement("span"); pop.className = "ln-popis";
-    pop.innerHTML = "<b>" + esc(l.nazev || "Dobová listina") + "</b>" + (l.typ === "kniha" ? "Klepni a listuj" : "Ze spisu, klepni a přečti");
+    pop.innerHTML = "<b>" + esc(l.nazev || "Dobová listina") + "</b>" + (l.typ === "kniha" ? "Klepni a listuj" : l.typ === "plakat" ? "Strženo z plotu, klepni a prohlédni" : "Ze spisu, klepni a přečti");
     b.appendChild(okno); b.appendChild(pop);
     b.addEventListener("click", function () { otevrit(l); });
     return b;
