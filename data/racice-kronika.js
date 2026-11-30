@@ -113,39 +113,49 @@
       koza: { x: 99.1, y: 50.6, s: 0.36, orez: [107.6, 54.6, 128.2, 83.6], hlaska: "Z okna školky je nejlepší výhled na tu flekatou spoušť. Já jsem jen dodala mléko, kaši jsem nekopla!" }
     },
     4: {
-      // Bible ponechaná u kříže, listuje se v ní (js/listiny.js → typ "kniha"); verše doslova z Bible kralické
+      // kniha ponechaná u kříže, listuje se v ní (js/listiny.js → typ "kniha"); vymyšlené místní písmo
       listina: {
-        nazev: "Bible od kříže",
+        nazev: "Písmo račické",
         typ: "kniha",
-        desky: ["BIBLÍ", "SVATÁ"],
+        pozn: "Písmo je vymyšlené. Koza ne.",
+        desky: ["PÍSMO", "RAČICKÉ"],
         stranky: [
-          { titul: ["BIBLÍ SVATÁ", "aneb všecka svatá Písma", "Starého i Nového zákona", "podle vydání kralického", "z roku 1613"],
-            ruka: "Ke kříži, ať se tu má kdo pomodlit, i když zrovna neví, kudy dál. Od farníků, Račice 1936." },
-          { zahlavi: "PŘÍSLOVÍ", kapitola: "Kapitola XXIII.", strana: "617",
+          { titul: ["PÍSMO RAČICKÉ", "aneb co se do Kralic nevešlo", "sepsáno k potřebě sousedů", "u kříže na kopečku"],
+            ruka: "Kdo si půjčí, ať vrátí. Kdo nevrátí, ať aspoň zapálí svíčku." },
+          { zahlavi: "PŘÍSLOVÍ RAČICKÁ", kapitola: "Kapitola I.", strana: "3",
             verse: [
-              { c: "29", text: "Komu běda? komu ouvech? komu svady? komu křik? komu rány darmo? komu červenost očí?" },
-              { c: "30", text: "Těm, kteříž se zdržují na víně; těm, kteříž chodí, aby vyhledali strojené víno." },
-              { c: "31", text: "Nehleď na víno rdící se, že vydává v koflíku záři svou, a přímo vyskakuje.", podtrh: "Nehleď na víno rdící se" },
-              { c: "32", text: "Naposledy jako had uštípne, a jako štír ušťkne." }
+              { c: "1", text: "Lepší jest suchý chléb s pokojem, nežli krkovice s hygienikem." },
+              { c: "2", text: "Kdo kopá do kýble, nediviž se, že bude flekatý." },
+              { c: "3", text: "Koza, kteráž se napase kopřiv, dává mléko hořké; a kdo je pije, ten se poučí." },
+              { c: "4", text: "Synu můj, nehledej moudrost na dně půllitru. Byl jsem tam a není tam.", podtrh: "Byl jsem tam a není tam." }
             ],
-            poznamka: "O desítce tu nic není." },
-          { zahlavi: "KAZATEL", kapitola: "Kapitola III.", strana: "633",
+            poznamka: "ověřeno opakovaně" },
+          { zahlavi: "DESATERO PRO SOUSEDY", kapitola: "Kapitola II.", strana: "7",
             verse: [
-              { c: "1", text: "Všeliká věc má jistý čas, a každé předsevzetí pod nebem svou chvíli.", podtrh: "Všeliká věc má jistý čas" },
-              { c: "2", text: "Jest čas rození i čas umírání, čas sázení a čas vykopání, což vsazeno bývá;" },
-              { c: "3", text: "Čas mordování a čas hojení, čas boření a čas stavení;" }
+              { c: "1", text: "Nepožádáš kozy bližního svého, ani vemene jejího." },
+              { c: "2", text: "Nebudeš hasiti pivem, neboť dvojí jest to hřích: oheň i škoda piva.", podtrh: "škoda piva" },
+              { c: "3", text: "Pomni, abys den sváteční světil, a v pondělí vyzvedl dítě ze školky." },
+              { c: "4", text: "Nepustíš do rozhlasu tutéž píseň dvakrát, natož celé dopoledne." },
+              { c: "5", text: "Nebudeš sousedovi radit, jak péci, leč by tě o to prosil." }
             ],
-            poznamka: "i čas sbírání hluchavek", vlozka: "hluchavka" },
-          { zahlavi: "EVANGELIUM SV. MATOUŠE", kapitola: "Kapitola V.", strana: "6",
+            poznamka: "6 až 10 vytrhl hostinský" },
+          { zahlavi: "KAZATEL RAČICKÝ", kapitola: "Kapitola III.", strana: "12",
             verse: [
-              { c: "14", text: "Vy jste světlo světa. Nemůžeť město na hoře ležící skryto býti." },
-              { c: "15", text: "Aniž rozsvěcují svíce a stavějí ji pod kbelec, ale na svícen; i svítí všechněm, kteříž v domu jsou.", podtrh: "stavějí ji pod kbelec" },
-              { c: "16", text: "Tak svěť světlo vaše před lidmi, ať vidí skutky vaše dobré, a slaví Otce vašeho, jenž jest v nebesích." }
+              { c: "1", text: "Všeliká věc má svůj čas:" },
+              { c: "2", text: "čas sázení brambor a čas kaše z nich;" },
+              { c: "3", text: "čas zapalování a čas hašení, avšak ne pivem;" },
+              { c: "4", text: "čas mluvení a čas, kdy vypnou rozhlas;", podtrh: "kdy vypnou rozhlas" },
+              { c: "5", text: "čas sbírání hluchavek a čas, kdy se nikomu nechce." }
             ],
-            poznamka: "Ani do kýble!" },
-          { zahlavi: "LIST JAKUBŮV", kapitola: "Kapitola III.", strana: "243",
-            verse: [{ c: "5", text: "Tak i jazyk malý úd jest, avšak veliké věci provodí. Aj, maličký oheň, kterak veliký les zapálí!", podtrh: "Aj, maličký oheň, kterak veliký les zapálí!" }],
-            poznamka: "a zbrojnici taky", ohorely: true }
+            poznamka: "a čas jít domů", vlozka: "hluchavka" },
+          { zahlavi: "MODLITBA HOSTINSKÉHO", kapitola: "Žalm hospodský", strana: "15",
+            verse: [
+              { c: "1", text: "Pane, nežádám mnoho:" },
+              { c: "2", text: "plný sud, studený sklep a hosty, kteříž platí hned." },
+              { c: "3", text: "A musí-li přijíti kontrola, ať přijde v pátek po obědě, kdy jest krkovice dojedena.", podtrh: "kdy jest krkovice dojedena" },
+              { c: "4", text: "A kozu mou ostříhej od kopřiv, neboť já to nestihnu. Amen." }
+            ],
+            poznamka: "vyslyšeno jen napůl", ohorely: true }
         ]
       },
       koza: { x: 40.7, y: 103.6, s: 0.16, hlaska: "Tady na kopečku je klid. U kříže se nemečí, tak jen šeptám: dobře ti to jde." }

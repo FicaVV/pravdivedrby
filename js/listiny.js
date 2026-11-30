@@ -23,7 +23,7 @@
  * }
  *
  * Kniha, ve které se listuje (typ: "kniha"):
- * { typ: "kniha", nazev, desky: [řádky na deskách], stranky: [
+ * { typ: "kniha", nazev, pozn: věta pod knihou, desky: [řádky na deskách], stranky: [
  *     { titul: [řádky titulního listu], ruka: věnování perem },
  *     { zahlavi, strana, kapitola, verse: [{ c: číslo verše, text, podtrh: část textu podtržená tužkou }],
  *       poznamka: tužkou na okraji, ohorely: true = ohořelý roh, vlozka: "hluchavka" (usušená kytka mezi stránkami) } ] }
@@ -167,7 +167,7 @@
     var zavrit = document.createElement("button");
     zavrit.className = "btn btn-primary"; zavrit.type = "button"; zavrit.textContent = l.typ === "kniha" ? "Zavřít knihu" : "Zavřít listinu";
     var pozn = document.createElement("p");
-    pozn.className = "listina-pozn"; pozn.textContent = l.typ === "kniha" ? "Verše jsou z Bible kralické, poznámky tužkou jsou vymyšlené." : "Listina je vymyšlená. Koza ne.";
+    pozn.className = "listina-pozn"; pozn.textContent = l.pozn || "Listina je vymyšlená. Koza ne.";
     okno.appendChild(list); okno.appendChild(pozn); okno.appendChild(zavrit);
     function zavri() { okno.remove(); document.removeEventListener("keydown", esc2); }
     function esc2(e) { if (e.key === "Escape") zavri(); else if (list.pdKlavesy) list.pdKlavesy(e); }
