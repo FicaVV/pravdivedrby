@@ -96,7 +96,7 @@ window.PD_OBCE.push({
         "Kaše se rozprskla po zdech, oknech i dveřích. Bílá školka byla během chvíle celá flekatá.",
         "Večer se zpráva o flekaté školce rozkřikla po celé obci. Teprve teď vyšlo najevo, co děti ve školce dostávají k obědu: hořkou kaši z hostince, kterému ten den hygienik zavřel kuchyni.",
         "Starostliví rodiče se postavili za stravování svých ratolestí. Na protest se nezúčastnili povinného sběru hluchavek. Ti odvážnější dokonce v noci namalovali na štít školky velký červený nápis: Na kaši záleží!",
-        "Jak je dnes vidět, nápis bylo časem nutné upravit. Žlutá barva už ale na školce zůstala."
+        "Jak je dnes vidět, nápis bylo časem nutné upravit. Žlutá barva po bramborové kaši už ale na školce zůstala."
       ],
       // minihra (js/hry.js → zabav): návrat do toho odpoledne; hráč zabavuje kluka pexesem,
       // ale nakonec stejně kopne do kýble a v noci přibude nápis (krátká animace bez hraní)
