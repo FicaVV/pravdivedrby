@@ -17,7 +17,7 @@ globalThis.PD_AUDIO = {
     "4c88956d": "audio/b160c57e.mp3",
     "25c9fb73": "audio/01d73a68.mp3",
     "65351fe1": "audio/67cacb00.mp3",
-    "13e0ec51": "audio/a8bf84e8.mp3",
+    "46187bb7": "audio/18361e14.mp3",
     "5ffa9783": "audio/9b0ec588.mp3",
     "88874a1f": "audio/bc6e75b5.mp3",
     "0ac958d7": "audio/81b6c871.mp3",
