@@ -120,22 +120,22 @@
         pozn: "Písmo je vymyšlené. Koza ne.",
         desky: ["PÍSMO", "RAČICKÉ"],
         stranky: [
-          { titul: ["DESATERA RAČICKÁ", "aneb co se do Kralic nevešlo", "pro dům, plot, obec, hospodu i cestu", "vydání kolikáté, nikdo neví"],
+          { titul: ["DESATERA RAČICKÁ", "aneb co se do Kralic nevešlo", "pro dům, plot i obec", "vydání kolikáté, nikdo neví"],
             ruka: "Kdo si půjčí, ať vrátí. Kdo nevrátí, ať aspoň zapálí svíčku." },
           { zahlavi: "DESATERO PRVNÍ", kapitola: "V rodině", strana: "3",
             verse: [
-              { c: "1", text: "Cti otce svého i matku svou, i když ti radí, jak držet vidličku." },
-              { c: "2", text: "Nevezmeš poslední knedlík, dokud se třikrát nezeptáš." },
-              { c: "3", text: "Nebudeš před ženou chváliti kuchyni tchyně." },
-              { c: "4", text: "V neděli přijdeš k obědu včas a neodejdeš před koláčem." },
-              { c: "5", text: "Nezabiješ, ani když bratr dojedl tvůj řízek." },
-              { c: "6", text: "Nepůjdeš spát rozhněván, leda by vám to trvalo do rána." },
-              { c: "7", text: "Nebudeš lháti, kolik stály boty." },
-              { c: "8", text: "Nesáhneš na babiččino koření, neboť ona ví, kde co stálo." },
-              { c: "9", text: "Nepožádáš pokoje bratra svého, ani okna jeho do zahrady." },
-              { c: "10", text: "Co bylo na svatbě, zůstane na svatbě." }
+              { c: "1", text: "Nevezmeš poslední knedlík, dokud se třikrát nezeptáš." },
+              { c: "2", text: "Nebudeš před ženou chváliti kuchyni jiných." },
+              { c: "3", text: "V neděli přijdeš k obědu včas a neodejdeš před koláčem." },
+              { c: "4", text: "Nepůjdeš spát rozhněván, leda by vám to trvalo do rána." },
+              { c: "5", text: "Nebudeš lháti, kolik stály boty." },
+              { c: "6", text: "Nebudeš se ptáti tety, proč ještě nemá muže." },
+              { c: "7", text: "Kdo vaří, ten nemyje nádobí. Kdo nevaří, ten nekritizuje." },
+              { c: "8", text: "Půjčíš-li si od otce nářadí, vrátíš je tam, kde leželo, a ne tam, kde mělo ležet." },
+              { c: "9", text: "Neodmítneš druhý talíř, neboť babička by se urazila." },
+              { c: "10", text: "O dědictví se nebudeš příti, dokud strýc sedí u stolu." }
             ],
-            poznamka: "6 platí i obráceně" },
+            poznamka: "4 platí i obráceně" },
           { zahlavi: "DESATERO DRUHÉ", kapitola: "Přes plot", strana: "9",
             verse: [
               { c: "1", text: "Nebudeš raditi přes plot, jak se kopou brambory." },
@@ -163,35 +163,7 @@
               { c: "9", text: "Kdo vyhraje v tombole kohouta, ten ho nevrací." },
               { c: "10", text: "Na pohřbu nebudeš hodnotiti řečníka." }
             ],
-            poznamka: "5 nejtěžší" },
-          { zahlavi: "DESATERO ČTVRTÉ", kapitola: "V hospodě", strana: "21",
-            verse: [
-              { c: "1", text: "Nepřisedneš k mariáši, leda bys byl pozván." },
-              { c: "2", text: "Nebudeš raditi hráči do karet." },
-              { c: "3", text: "Na čárky na tácku nebudeš sahati." },
-              { c: "4", text: "Nebudeš zpívati dřív než po třetím." },
-              { c: "5", text: "Hostinskému neřekneš, že jinde točí lépe." },
-              { c: "6", text: "Pomni, že poslední pivo nikdy není poslední." },
-              { c: "7", text: "O politice se příti nebudeš; o fotbale vždycky." },
-              { c: "8", text: "Co se řekne u stolu, platí jen do rána." },
-              { c: "9", text: "Kdo v mariáši vyhrál, ten platí." },
-              { c: "10", text: "Domů trefíš sám, anebo tě dovedou." }
-            ],
-            poznamka: "8 platí i pro sliby" },
-          { zahlavi: "DESATERO PÁTÉ", kapitola: "Na cestě do města", strana: "27",
-            verse: [
-              { c: "1", text: "Do města pojedeš ve svátečním, byť by byla středa." },
-              { c: "2", text: "Nebudeš se ptáti na cestu. Zeptá se žena." },
-              { c: "3", text: "Nebudeš tvrditi, že u nás je to lepší. Je, ale neříká se to." },
-              { c: "4", text: "Pozdravíš i neznámého. On se bude diviti, ty ne." },
-              { c: "5", text: "Z města přivezeš perník, jinak tam nejezdi." },
-              { c: "6", text: "Nekoupíš nic, co doma uděláš sám." },
-              { c: "7", text: "Vrátíš se posledním vlakem, aby bylo o čem mluviti." },
-              { c: "8", text: "Nebudeš obdivovati domy vyšší nežli kostel." },
-              { c: "9", text: "Na mapu se nebudeš dívati veřejně." },
-              { c: "10", text: "Doma řekneš, že ve městě je hlučno a draho, i kdyby nebylo." }
-            ],
-            poznamka: "11. Vrátíš se." }
+            poznamka: "5 nejtěžší" }
         ]
       },
       koza: { x: 40.7, y: 103.6, s: 0.16, hlaska: "Tady na kopečku je klid. U kříže se nemečí, tak jen šeptám: dobře ti to jde." }
