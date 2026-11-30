@@ -1,9 +1,11 @@
 {
   "hledat": [
-    { "id": "vzplanuti", "dotaz": "fire ignite whoosh", "zdroje": ["freesound"], "pocet": 6 },
-    { "id": "vzplanuti2", "dotaz": "fireball burst", "zdroje": ["freesound"], "pocet": 4 },
-    { "id": "praskani", "dotaz": "fire crackling loop", "zdroje": ["freesound"], "pocet": 6 },
-    { "id": "sud", "dotaz": "barrel rolling", "zdroje": ["freesound"], "pocet": 5 },
-    { "id": "narazeni", "dotaz": "beer keg tap", "zdroje": ["freesound"], "pocet": 4 }
+    { "id": "karta", "dotaz": "card flip", "zdroje": ["freesound"], "pocet": 6 },
+    { "id": "karta2", "dotaz": "playing card turn over", "zdroje": ["freesound"], "pocet": 4 },
+    { "id": "par", "dotaz": "correct match ding", "zdroje": ["freesound"], "pocet": 5 },
+    { "id": "kopnuti", "dotaz": "kick metal bucket", "zdroje": ["freesound"], "pocet": 6 },
+    { "id": "plesk", "dotaz": "mud splat", "zdroje": ["freesound"], "pocet": 6 },
+    { "id": "plesk2", "dotaz": "food splat squish", "zdroje": ["freesound"], "pocet": 4 },
+    { "id": "stetec", "dotaz": "paint brush stroke wall", "zdroje": ["freesound"], "pocet": 5 }
   ]
 }
