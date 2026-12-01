@@ -224,6 +224,16 @@ for (const f of readdirSync(new URL("data/", root)).filter((f) => f.endsWith(".j
 }
 const lines = (x) => [].concat(x).join(" ");
 const segs = new Set(), modlitby = new Set();
+// Hlášky posádky v minihrách (b.hra.hlasky): „Velitel: …“ / „Řidič: …“ mluví jiné hlasy než vypravěč.
+// V audio.js jsou pod klíčem textKey(celý řádek i s „Velitel:“), hra si je tak najde.
+const POSADKA = {
+  velitel: AZ ? { voice: "cs-CZ-AntoninNeural", rate: 1.08, pitch: -6 } : { voice: env.GOOGLE_TTS_VOICE_VELITEL || "cs-CZ-Chirp3-HD-Fenrir", rate: 1.08 },
+  ridic: AZ ? { voice: "cs-CZ-AntoninNeural", rate: 1.12, pitch: 8 } : { voice: env.GOOGLE_TTS_VOICE_RIDIC || "cs-CZ-Chirp3-HD-Puck", rate: 1.12 }
+};
+const hlaskaMluvci = (t) => /^Řidič:/i.test(t) ? POSADKA.ridic : /^Velitel:/i.test(t) ? POSADKA.velitel : null;
+const hlaskaText = (t) => t.replace(/^(Řidič|Velitel):\s*/i, "");
+const hlasky = new Set();
+const sbirejHlasky = (x) => { if (typeof x === "string") hlasky.add(norm(x)); else if (x && typeof x === "object") Object.values(x).forEach(sbirejHlasky); };
 for (const obec of ctx.window.PD_OBCE || []) {
   for (const b of obec.body) {
     (b.text || []).forEach((t) => segs.add(norm(t)));
@@ -231,6 +241,7 @@ for (const obec of ctx.window.PD_OBCE || []) {
     if (b.modlitba) b.modlitba.concat(b.modlitbaKonec || []).forEach((sl) => { segs.add(norm(lines(sl))); modlitby.add(norm(lines(sl))); });
     // úkol minihry (nadpis + zadání): stejné úseky jako ukolHlas v js/app.js
     if (b.hra) ["nadpis", "zadani"].forEach((k) => { if (b.hra[k]) segs.add(norm(b.hra[k])); });
+    if (b.hra && b.hra.hlasky) sbirejHlasky(b.hra.hlasky);
     if (b.otazka) {
       if (b.predOtazkou) segs.add(norm(b.predOtazkou));
       segs.add(norm(b.otazka));
@@ -260,8 +271,13 @@ try {
       console.log("ukazky/" + v + ".mp3");
     }
   } else {
+    hlasky.forEach((t) => segs.add(t));
     const styl = (t) => modlitby.has(norm(t)) ? FARAR : null;
-    const fileKey = (t) => textKey(VOICE + "|" + (styl(t) ? "farar|" + FARAR.rate + "|" + FARAR.ozvena : RATE) + "|" + norm(t));
+    const fileKey = (t) => {
+      const m = hlasky.has(norm(t)) && (hlaskaMluvci(t) || POSADKA.velitel);
+      if (m) return textKey("posadka|" + m.voice + "|" + m.rate + "|" + (m.pitch || 0) + "|" + norm(t));
+      return textKey(VOICE + "|" + (styl(t) ? "farar|" + FARAR.rate + "|" + FARAR.ozvena : RATE) + "|" + norm(t));
+    };
     mkdirSync(new URL("audio/", root), { recursive: true });
     // nejdřív zjistit, co chybí (hotové nahrávky se znovu nenamlouvají)
     const files = {}, keep = new Set(), todo = [];
@@ -278,6 +294,19 @@ try {
       // celé namlouvání se musí vejít do limitu, jinak se nezačne (žádné useknuté audio)
       if (!AZ && todo.length) overitPredem(znaky);
       for (const [t, name] of todo) {
+        if (hlasky.has(norm(t))) {
+          const m = hlaskaMluvci(t) || POSADKA.velitel;
+          let mp3;
+          try { mp3 = await synth(hlaskaText(t), m.voice, { rate: m.rate, pitch: m.pitch || 0 }); }
+          catch (e) {
+            if (e instanceof LimitError) throw e;
+            console.warn(`\nHlas ${m.voice} selhal (${e.message.slice(0, 120)}), hláška se namluví hlasem vypravěče.`);
+            mp3 = await synth(hlaskaText(t), VOICE, { rate: m.rate, pitch: m.pitch || 0 });
+          }
+          writeFileSync(new URL("audio/" + name, root), mp3);
+          process.stdout.write(".");
+          continue;
+        }
         const st = styl(t);
         let mp3 = await synth(t, VOICE, st);
         if (st) mp3 = ozvena(mp3, st.ozvena);

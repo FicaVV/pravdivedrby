@@ -193,14 +193,31 @@ window.PD_OBCE.push({
       text: [
         "Právě tudy projížděla hlídka Státní bezpečnosti, když spěchala na stadion. Ve svém Moskviči 402 to pořádně hnali a slepice sotva stačily uskakovat. Na nezpevněné krajnici ale dostali smyk a narazili do zdejší sochy svatého Floriána.",
         "Hlídka vyvázla s drobnými oděrkami a bez zastavení pokračovala dál. Svatý Florián, patron všech hasičů, dopadl mnohem hůř. Přední blatník mu roztříštil pravou nohu na několik kusů. Svatý Vendelín přes cestu se na to jen mlčky díval.",
-        "Opravy se naštěstí ochotně ujala amatérská keramička z Pístovic. Byla přesvědčená, že co zvládne Myslbek, to ona se svou směsí sádry taky. Nezvládla. V rozčílení pak soše urazila i druhou nohu.",
-        "Doma pak zakopla o manželovy gumáky v předsíni a dostala nápad. Odlila je ze sádry a beznohého Floriána do nich obula. Je tak jediným svatým v gumácích široko daleko."
+        "Opravy se naštěstí ochotně ujala amatérská keramička z Pístovic. Byla přesvědčená, že co zvládne Myslbek, to ona se svou směsí sádry taky. Nezvládla. V rozčílení soše urazila i druhou nohu.",
+        "Večer doma zakopla o manželovy gumáky v předsíni a dostala nápad. Odlila je ze sádry a beznohého Floriána do nich obula. Je tak jediným svatým v gumácích široko daleko."
       ],
       hra: {
         typ: "moskvic",
         nadpis: "Ujeď s Moskvičem",
         zadani: "Hlídka spěchá na stadion a Moskvič pořád zrychluje. Ťukáním vlevo a vpravo měň pruh a vyhýbej se výmolům, slepicím a všemu, co se na silnici válí.",
-        hotovo: "Hlídka objela {minuto} a {naraz} to drclo. Zatáčku u soch ale nevybral nikdo."
+        hotovo: "Hlídka objela {minuto} a {naraz} to drclo. Zatáčku u soch ale nevybral nikdo.",
+        // posádka mluví nahlas (namluví tools/namluvit.mjs dvěma hlasy podle „Velitel:“ / „Řidič:“)
+        hlasky: {
+          start: ["Velitel: Jedeme! Na stadion, a fofrem."],
+          jizda: [
+            ["Velitel: Rychleji, stadion čeká!", "Řidič: Vždyť jedu, co to dá!"],
+            ["Řidič: Soudruhu, kudy na ten stadion?", "Velitel: Pořád rovně, a šlápni na to!"],
+            ["Velitel: Pořád tam hrají tu hymnu?", "Řidič: Slyším ji až sem."],
+            ["Řidič: Tady je to samá díra.", "Velitel: Tak je objížděj!"],
+            ["Velitel: Pusť pořádně tu houkačku!", "Řidič: Houká, co může."]
+          ],
+          vymol: ["Velitel: Kdo tu nechal ten výmol?!", "Řidič: Au, moje záda!", "Velitel: Tohle se do hlášení nepíše."],
+          kolac: ["Velitel: Fuj, to smrdí až sem!", "Velitel: To umyješ ty, soudruhu.", "Řidič: Typické družstvo."],
+          slepice: ["Řidič: Slepice bez propustky!", "Velitel: Peří mám i v nose.", "Řidič: Tak ta bude k obědu."],
+          povoz: ["Velitel: Seno mám i v čepici!", "Řidič: Kočí, uhni!", "Velitel: Koně patří do muzea!"],
+          kolo: ["Velitel: Ať jde pěšky!", "Řidič: To nemá zvonek?", "Velitel: Cyklista, nepřítel silnice!"],
+          konec: ["Velitel: Nic jsme neviděli. Jedeme dál!"]
+        }
       }
     },
     {
