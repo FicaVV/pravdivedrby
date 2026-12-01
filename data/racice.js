@@ -203,20 +203,20 @@ window.PD_OBCE.push({
         hotovo: "Hlídka objela {minuto} a {naraz} to drclo. Zatáčku u soch ale nevybral nikdo.",
         // posádka mluví nahlas (namluví tools/namluvit.mjs dvěma hlasy podle „Velitel:“ / „Řidič:“)
         hlasky: {
-          start: ["Velitel: Jedeme! Na stadion, a fofrem."],
+          start: ["Velitel: Jedeme, jedeme! Na stadion, a pěkně fofrem!"],
           jizda: [
-            ["Velitel: Rychleji, stadion čeká!", "Řidič: Vždyť jedu, co to dá!"],
-            ["Řidič: Soudruhu, kudy na ten stadion?", "Velitel: Pořád rovně, a šlápni na to!"],
-            ["Velitel: Pořád tam hrají tu hymnu?", "Řidič: Slyším ji až sem."],
-            ["Řidič: Tady je to samá díra.", "Velitel: Tak je objížděj!"],
-            ["Velitel: Pusť pořádně tu houkačku!", "Řidič: Houká, co může."]
+            ["Velitel: Dupni na to, sakra! Stadion čeká!", "Řidič: Vždyť už to víc nejede, soudruhu!"],
+            ["Řidič: Soudruhu, kudy na ten stadion?!", "Velitel: Pořád rovně, ty trubko! A šlápni na to!"],
+            ["Velitel: Slyšíš to? Oni tam tu hymnu pořád hrajou!", "Řidič: Ježišmarjá, to je ostuda!"],
+            ["Řidič: Tady je to samá díra!", "Velitel: Tak je objížděj, krucinál!"],
+            ["Velitel: Pusť pořádně tu houkačku!", "Řidič: Houká, co může, soudruhu!"]
           ],
-          vymol: ["Velitel: Kdo tu nechal ten výmol?!", "Řidič: Au, moje záda!", "Velitel: Tohle se do hlášení nepíše."],
-          kolac: ["Velitel: Fuj, to smrdí až sem!", "Velitel: To umyješ ty, soudruhu.", "Řidič: Typické družstvo."],
-          slepice: ["Řidič: Slepice bez propustky!", "Velitel: Peří mám i v nose.", "Řidič: Tak ta bude k obědu."],
-          povoz: ["Velitel: Seno mám i v čepici!", "Řidič: Kočí, uhni!", "Velitel: Koně patří do muzea!"],
-          kolo: ["Velitel: Ať jde pěšky!", "Řidič: To nemá zvonek?", "Velitel: Cyklista, nepřítel silnice!"],
-          konec: ["Velitel: Nic jsme neviděli. Jedeme dál!"]
+          vymol: ["Velitel: Au! Kdo tu nechal ten výmol?!", "Řidič: Jau, moje záda!", "Velitel: Tohle do hlášení nepiš!"],
+          kolac: ["Velitel: Fuj! To smrdí až sem!", "Velitel: To umyješ ty, soudruhu!", "Řidič: Krucinál, zase družstvo!"],
+          slepice: ["Řidič: Pozor, slepice! Ježiš, slepice!", "Velitel: Peří! Mám peří i v nose!", "Řidič: Tak ta bude k obědu!"],
+          povoz: ["Velitel: Seno! Mám seno i v čepici!", "Řidič: Kočí, uhni, sakra!", "Velitel: Koně patří do muzea!"],
+          kolo: ["Velitel: Ať jde pěšky, kluk jeden!", "Řidič: To nemá zvonek, nebo co?!", "Velitel: Cyklista! Nepřítel silnice!"],
+          konec: ["Velitel: Nic jsme neviděli! Jedeme dál!"]
         }
       }
     },

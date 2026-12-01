@@ -227,9 +227,22 @@ const segs = new Set(), modlitby = new Set();
 // Hlášky posádky v minihrách (b.hra.hlasky): „Velitel: …“ / „Řidič: …“ mluví jiné hlasy než vypravěč.
 // V audio.js jsou pod klíčem textKey(celý řádek i s „Velitel:“), hra si je tak najde.
 const POSADKA = {
-  velitel: AZ ? { voice: "cs-CZ-AntoninNeural", rate: 1.08, pitch: -6 } : { voice: env.GOOGLE_TTS_VOICE_VELITEL || "cs-CZ-Chirp3-HD-Fenrir", rate: 1.08 },
-  ridic: AZ ? { voice: "cs-CZ-AntoninNeural", rate: 1.12, pitch: 8 } : { voice: env.GOOGLE_TTS_VOICE_RIDIC || "cs-CZ-Chirp3-HD-Puck", rate: 1.12 }
+  velitel: AZ ? { voice: "cs-CZ-AntoninNeural", rate: 1.08, pitch: -6 } : { voice: env.GOOGLE_TTS_VOICE_VELITEL || "cs-CZ-Chirp3-HD-Fenrir", rate: 1.15 },
+  ridic: AZ ? { voice: "cs-CZ-AntoninNeural", rate: 1.12, pitch: 8 } : { voice: env.GOOGLE_TTS_VOICE_RIDIC || "cs-CZ-Chirp3-HD-Puck", rate: 1.2 }
 };
+// Přednostně Gemini-TTS (umí emoce podle pokynu), když selže, Chirp3-HD výše.
+const GEMINI = env.GEMINI_TTS_MODEL === "ne" ? null : (env.GEMINI_TTS_MODEL || "gemini-2.5-flash-tts");
+const POKYN = {
+  velitel: { hlas: env.GEMINI_VOICE_VELITEL || "Fenrir", prompt: "You are a hot-tempered 1950s Czech police commander in a speeding, bouncing car with a wailing siren. Shout this in Czech, loud, angry and excited, fast, like a comedy chase scene:" },
+  ridic: { hlas: env.GEMINI_VOICE_RIDIC || "Puck", prompt: "You are a panicky young Czech police driver gripping the wheel of a speeding, bouncing car with a wailing siren. Say this in Czech, breathless, scared and fast, half shouting, like a comedy chase scene:" }
+};
+async function synthGemini(text, kdo) {
+  const j = await call(GAPI + "/text:synthesize", { method: "POST", headers: { "x-goog-api-key": KEY, "Content-Type": "application/json; charset=utf-8" },
+    body: JSON.stringify({ input: { prompt: kdo.prompt, text }, voice: { languageCode: "cs-CZ", name: kdo.hlas, modelName: GEMINI }, audioConfig: { audioEncoding: "MP3" } })
+  }, true, () => pripsat(znaku(kdo.prompt + text)));
+  return Buffer.from(j.audioContent, "base64");
+}
+let geminiNejde = !GEMINI;
 const hlaskaMluvci = (t) => /^Řidič:/i.test(t) ? POSADKA.ridic : /^Velitel:/i.test(t) ? POSADKA.velitel : null;
 const hlaskaText = (t) => t.replace(/^(Řidič|Velitel):\s*/i, "");
 const hlasky = new Set();
@@ -275,7 +288,7 @@ try {
     const styl = (t) => modlitby.has(norm(t)) ? FARAR : null;
     const fileKey = (t) => {
       const m = hlasky.has(norm(t)) && (hlaskaMluvci(t) || POSADKA.velitel);
-      if (m) return textKey("posadka|" + m.voice + "|" + m.rate + "|" + (m.pitch || 0) + "|" + norm(t));
+      if (m) return textKey("posadka|" + (GEMINI && !AZ ? GEMINI + "|" : "") + m.voice + "|" + m.rate + "|" + (m.pitch || 0) + "|" + norm(t));
       return textKey(VOICE + "|" + (styl(t) ? "farar|" + FARAR.rate + "|" + FARAR.ozvena : RATE) + "|" + norm(t));
     };
     mkdirSync(new URL("audio/", root), { recursive: true });
@@ -297,7 +310,15 @@ try {
         if (hlasky.has(norm(t))) {
           const m = hlaskaMluvci(t) || POSADKA.velitel;
           let mp3;
-          try { mp3 = await synth(hlaskaText(t), m.voice, { rate: m.rate, pitch: m.pitch || 0 }); }
+          if (!AZ && !geminiNejde) {
+            try { mp3 = await synthGemini(hlaskaText(t), m === POSADKA.ridic ? POKYN.ridic : POKYN.velitel); }
+            catch (e) {
+              if (e instanceof LimitError) throw e;
+              geminiNejde = true;
+              console.warn(`\nGemini-TTS (${GEMINI}) nejde (${e.message.slice(0, 160)}), hlášky namluví Chirp3-HD.`);
+            }
+          }
+          if (!mp3) try { mp3 = await synth(hlaskaText(t), m.voice, { rate: m.rate, pitch: m.pitch || 0 }); }
           catch (e) {
             if (e instanceof LimitError) throw e;
             console.warn(`\nHlas ${m.voice} selhal (${e.message.slice(0, 120)}), hláška se namluví hlasem vypravěče.`);
