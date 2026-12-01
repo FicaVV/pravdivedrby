@@ -1,6 +1,7 @@
 {
   "popis": "Znaky odeslané do Google TTS za měsíc (RRRR-MM, čas America/Los_Angeles). Zapisuje tools/namluvit.mjs.",
   "mesice": {
-    "2026-11": 19952
+    "2026-11": 19952,
+    "2026-12": 839
   }
 }
