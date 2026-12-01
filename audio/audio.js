@@ -2,7 +2,6 @@
 globalThis.PD_AUDIO = {
   "voice": "cs-CZ-Chirp3-HD-Charon",
   "files": {
-    "58190754": "audio/3d8bc0c5.mp3",
     "2017261c": "audio/88584185.mp3",
     "c21830c6": "audio/aa494581.mp3",
     "83d74651": "audio/9ca014a6.mp3",
@@ -33,7 +32,10 @@ globalThis.PD_AUDIO = {
     "45a97cba": "audio/2076c1f1.mp3",
     "32ec4c6f": "audio/b8c714dc.mp3",
     "21afedb9": "audio/e1ef481a.mp3",
-    "6742ec1d": "audio/9d86673e.mp3",
+    "e3490969": "audio/95d1df9c.mp3",
+    "29d4059f": "audio/c3b29e9e.mp3",
+    "a45f0358": "audio/76238f4b.mp3",
+    "f0604080": "audio/a64bf2d9.mp3",
     "ce2b5387": "audio/2c058d16.mp3",
     "0abe14fa": "audio/51850dff.mp3",
     "a4f74d95": "audio/ebc6866e.mp3",
