@@ -39,3 +39,4 @@ a uvedení autora se nevyžaduje, ale patří se. Zvuky označené **CC BY 4.0**
 | `slepice.mp3` | „Chicken Single Alarm Call“, https://freesound.org/people/Rudmer_Rotteveel/sounds/316920/ | Rudmer_Rotteveel | úryvek 0,8 s |
 | `kun.mp3` | „Horse Whinny, Close, A.wav“, https://freesound.org/people/InspectorJ/sounds/419231/ | InspectorJ (www.jshaw.co.uk) | **CC BY 4.0** |
 | `zvonek-kolo.mp3` | „Bike, Bell Ding, Single, 01-01.wav“, https://freesound.org/people/InspectorJ/sounds/484344/ | InspectorJ (www.jshaw.co.uk) | **CC BY 4.0** |
+| `sirena.mp3` | „Police Siren, Old Fashioned, 1950s, Wailing“, https://freesound.org/people/NoahBangs/sounds/702854/ | NoahBangs | **CC BY 4.0**; jeden cyklus 16,7 s, smyčka |
