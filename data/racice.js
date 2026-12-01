@@ -186,13 +186,15 @@ window.PD_OBCE.push({
     {
       id: 6,
       nazev: "Sochy sv. Floriána a Vendelína",
-      ilustrace: { obrazek: "img/racice/6-florian.svg", predtim: "img/racice/6-florian-pred.svg", popis: "Socha sv. Floriána v gumácích na pilíři v zídce u silnice", mezi: [{ po: 1, src: "img/racice/6-predel-holinka.svg", popis: "Gumák", maly: true }, { po: 0, src: "img/racice/6-predel-moskvic.svg", popis: "Moskvič 402 hlídky s majákem", maly: true }] },
+      ilustrace: { obrazek: "img/racice/6-florian.svg", predtim: "img/racice/6-florian-pred.svg", popis: "Socha sv. Floriána v gumácích na pilíři v zídce u silnice", mezi: [{ po: 2, src: "img/racice/6-predel-holinka.svg", popis: "Gumák", maly: true }, { po: 0, src: "img/racice/6-predel-moskvic.svg", popis: "Moskvič 402 hlídky s majákem", maly: true }] },
       adresa: "49°16'32.743\"N, 16°52'35.467\"E",
       pozice: [49.275762, 16.876519],
       priblizne: false,
       text: [
-        "Právě tudy projížděla hlídka Státní bezpečnosti, když spěchala na stadion. Jeli v Moskviči 402 a pořádně to hnali. Na nezpevněné krajnici dostali smyk a narazili do zdejší sochy svatého Floriána. Svatý Vendelín přes cestu vyvázl bez škrábnutí. Pastýři mají holt štěstí.",
-        "Patron hasičů to ten týden opravdu neměl lehké. Opravy jeho pravé nohy se ochotně ujala amatérská keramička z Pístovic. Po několika pokusech ale poznala, že to vymodelovat nedokáže. Nová noha nikdy nevypadala jako ta původní. Aby si zachránila řemeslnou pověst, tajně mu urazila i druhou nohu. Beznohého Floriána pak obula do odlitků z gumáků svého muže. Florián je tak jediný svatý v gumácích široko daleko."
+        "Právě tudy projížděla hlídka Státní bezpečnosti, když spěchala na stadion. Ve svém Moskviči 402 to pořádně hnali a slepice sotva stačily uskakovat. Na nezpevněné krajnici ale dostali smyk a narazili do zdejší sochy svatého Floriána.",
+        "Hlídka vyvázla s drobnými oděrkami a bez zastavení pokračovala dál. Svatý Florián, patron všech hasičů, dopadl mnohem hůř. Přední blatník mu roztříštil pravou nohu na několik kusů. Svatý Vendelín přes cestu se na to jen mlčky díval.",
+        "Opravy se naštěstí ochotně ujala amatérská keramička z Pístovic. Byla přesvědčená, že co zvládne Myslbek, to ona se svou směsí sádry taky. Nezvládla. V rozčílení pak soše urazila i druhou nohu.",
+        "Doma pak zakopla o manželovy gumáky v předsíni a dostala nápad. Odlila je ze sádry a beznohého Floriána do nich obula. Je tak jediným svatým v gumácích široko daleko."
       ],
       hra: {
         typ: "moskvic",
