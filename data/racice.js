@@ -186,7 +186,7 @@ window.PD_OBCE.push({
     {
       id: 6,
       nazev: "Sochy sv. Floriána a Vendelína",
-      ilustrace: { obrazek: "img/racice/6-florian.svg", predtim: "img/racice/6-florian-pred.svg", popis: "Socha sv. Floriána v gumácích u silnice, přes cestu sv. Vendelín", mezi: [{ po: 1, src: "img/racice/6-predel-holinka.svg", popis: "Gumák", maly: true }, { po: 0, src: "img/racice/6-moskvic.svg", popis: "Moskvič 402 ve smyku míří k soše sv. Floriána" }] },
+      ilustrace: { obrazek: "img/racice/6-florian.svg", predtim: "img/racice/6-florian-pred.svg", popis: "Socha sv. Floriána v gumácích na pilíři v zídce u silnice", mezi: [{ po: 1, src: "img/racice/6-predel-holinka.svg", popis: "Gumák", maly: true }, { po: 0, src: "img/racice/6-moskvic.svg", popis: "Moskvič 402 ve smyku míří k soše sv. Floriána" }] },
       adresa: "49°16'32.743\"N, 16°52'35.467\"E",
       pozice: [49.275762, 16.876519],
       priblizne: false,

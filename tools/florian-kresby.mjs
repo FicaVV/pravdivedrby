@@ -3,7 +3,7 @@
 //  - img/racice/6-florian-pred.svg  před hrou: Florián bez nohou, úlomky v trávě, stopy smyku
 //  - img/racice/6-florian.svg       po hře: Florián v gumácích
 //  - img/racice/6-moskvic.svg       předěl: Moskvič 402 ve smyku
-// Vendelín stojí přes cestu, Florián v popředí u krajnice.
+// Florián stojí na pilíři v zídce před domem, Vendelín (přes cestu) v kresbě není.
 import { writeFileSync } from "node:fs";
 const R = (p) => new URL("../" + p, import.meta.url);
 const INK = "#2f2c28";
@@ -92,8 +92,7 @@ function florian(nohy, pilir) {
   s += shape("M-9 -67 L-10.5 -84 C-6 -86.5 6 -86.5 10.5 -84 L9 -67 Z", KAMEN, 1, "h1", 0.25);
   s += ln("M-9.4 -70 C-4 -71.2 4 -71.2 9.4 -70 M-5 -80 C-3 -77.5 3 -77.5 5 -80", 0.6);
   // levá ruka s vědrem, voda na domek
-  s += ln("M-10 -82 C-15 -78 -17 -73 -17.5 -68", 2.6);
-  s += ln("M-10 -82 C-15 -78 -17 -73 -17.5 -68", 1.4, KAMEN);
+  s += shape("M-9 -84.6 C-14.6 -80.6 -17.4 -74.6 -18.8 -68.6 L-15.4 -67.8 C-14.4 -72.6 -12 -77 -8.4 -79.6 Z", KAMEN, 0.9);
   s += `<g transform="rotate(-38 -19 -64)">` + shape("M-23 -67 H-15 L-16 -60 H-22 Z", "#e9e5db", 0.9, "h2", 0.4) + ln("M-23 -67 C-21 -71 -17 -71 -15 -67", 0.6) + "</g>";
   s += fill("M-23.6 -61 C-26 -55 -24 -47 -21 -43 C-22 -48 -22.6 -55 -20.5 -60 Z", "url(#kx6fl-cb)", 0.9);
   s += ln("M-23.6 -61 C-26 -55 -24 -47 -21 -43 M-21.6 -59 C-22.4 -54 -21.6 -49 -19.8 -45", 0.5, "#4f86c6");
@@ -101,10 +100,10 @@ function florian(nohy, pilir) {
   s += shape("M-19.5 -33 V-39 H-12.5 V-33 Z", "#fbfaf6", 0.8) + shape("M-20.6 -39 L-16 -43.4 L-11.4 -39 Z", "#f4e2d8", 0.8, "cr");
   s += fill("M-14.5 -42 C-15.5 -45 -13.5 -46 -12.6 -48.5 C-12 -46 -10.5 -45 -11.6 -42 Z", "url(#kx6fl-yel)", 0.95) + ln("M-14.5 -42 C-15.5 -45 -13.5 -46 -12.6 -48.5 C-12 -46 -10.5 -45 -11.6 -42", 0.5, "#c2341e");
   // pravá ruka s praporem
-  s += ln("M10 -82 C14 -84 15.5 -87 16 -90", 2.6);
-  s += ln("M10 -82 C14 -84 15.5 -87 16 -90", 1.4, KAMEN);
-  s += ln("M16.5 -40 V-114", 1.1);
+  s += ln("M16.5 -40 L16.9 -114", 1.2);
   s += shape("M16.5 -114 C22 -112 27 -114 33 -111 C28 -108 30 -104 33 -101 C27 -103 22 -101 16.5 -103 Z", "#f6e2da", 0.9, "cr", 0.8);
+  s += shape("M8.4 -85.4 C12 -86.4 14.6 -88 15.6 -91.4 L18.6 -90 C17.6 -85.4 13.6 -81.6 9 -80.2 Z", KAMEN, 0.9);
+  s += shape(kruh(16.8, -90.2, 2.4), KAMEN, 0.9) + ln("M14.6 -91.4 H19 M14.6 -89 H19", 0.4);
   // hlava a přilba s chocholem
   s += shape(kruh(0, -90.5, 5.4), KAMEN, 1);
   s += ln("M-2 -91 h.1 M2 -91 h.1", 1.3) + ln("M-1.4 -87.6 C-.5 -87 .5 -87 1.4 -87.6", 0.5);
@@ -182,9 +181,7 @@ function socha(pred) {
   s += fill("M0 112 H200 V118 H0 Z", "url(#kx6fl-st)", 1);
   s += ln("M0 118 C60 117.4 140 117.4 200 118", 0.6, INK, ' opacity=".5"');
   s += ln("M0 112 H40 M192 112 H200", 0.9);
-  // Vendelín přes cestu, na naší straně (vlevo vpředu)
-  s += fill("M0 138 C14 136 34 136 50 140 V150 H0 Z", "url(#kx6fl-gr)", 0.4, "w2");
-  s += `<g transform="translate(22 143) scale(.6)">${vendelin()}</g>`;
+  s += fill("M0 140 C40 137 90 138 130 141 V150 H0 Z", "url(#kx6fl-gr)", 0.35, "w2");
   if (pred) {
     // stopy smyku přes silnici až k pilíři
     s += ln("M200 140 C176 138 150 132 132 122 C126 119 122 117 118 115", 1.6, "#55514a", ' opacity=".85"');
