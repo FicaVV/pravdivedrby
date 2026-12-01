@@ -848,6 +848,17 @@ button.compass { font: inherit; color: var(--ink); cursor: pointer; padding: 0; 
 .listina .ls-tab th, .listina .ls-tab td { border: 1px solid #6b6252; padding: 3px 5px; text-align: left; vertical-align: top; }
 .listina .ls-tab th { font-weight: 400; letter-spacing: .04em; background: rgba(120,100,60,.06); }
 .listina .ls-tab td:first-child, .listina .ls-tab th:first-child { text-align: center; width: 1.6em; }
+.listina .ls-cerne { background: #1d1b19; color: transparent; border-radius: 1px; padding: 0 2px; box-shadow: 1px 0 0 #1d1b19, -1px 1px 0 #1d1b19; user-select: none; }
+.listina .ls-nakres p { margin-bottom: 2px; }
+.listina .ls-nakres svg { display: block; width: 100%; height: auto; margin: 0 0 8px; }
+.listina .ls-nakres svg * { fill: none; stroke: #1f4e8c; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.listina .ls-nakres svg text { fill: #1f4e8c; stroke: none; font-family: Caveat, "Segoe Print", cursive; font-weight: 700; font-size: 15px; }
+.listina.ls-pomackany::before { z-index: 1; background: linear-gradient(104deg, transparent 38%, rgba(90,70,40,.1) 38.4%, rgba(255,255,255,.35) 38.9%, transparent 40%),
+  linear-gradient(8deg, transparent 58%, rgba(90,70,40,.09) 58.3%, rgba(255,255,255,.3) 58.7%, transparent 60%),
+  linear-gradient(-28deg, transparent 22%, rgba(90,70,40,.08) 22.3%, rgba(255,255,255,.3) 22.7%, transparent 24%),
+  linear-gradient(70deg, transparent 74%, rgba(90,70,40,.08) 74.3%, rgba(255,255,255,.28) 74.7%, transparent 76%),
+  radial-gradient(ellipse at 30% 70%, rgba(120,90,40,.08), transparent 40%), radial-gradient(ellipse at 80% 20%, rgba(255,255,255,.3), transparent 40%),
+  repeating-linear-gradient(0deg, transparent 0 3px, rgba(120,100,60,.03) 3px 4px); }
 .listina .ls-kopyto { position: absolute; left: 10px; top: 8px; width: 26px; height: 24px; fill: #6b5a3a; opacity: .55; }
 
 /* plakát turnaje (js/listiny.js → typ "plakat") */

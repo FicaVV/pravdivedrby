@@ -184,7 +184,18 @@
     // kříž: svíčka
     skrtani: { src: "audio/zvuky/skrtani.mp3", gain: 0.9, vary: 0.15 },
     vitr: { src: "audio/zvuky/vitr.mp3", gain: 0.9, vary: 0.08 },
-    sfouknuti: { src: "audio/zvuky/sfouknuti.mp3", gain: 0.9 }
+    sfouknuti: { src: "audio/zvuky/sfouknuti.mp3", gain: 0.9 },
+    // sochy: jízda Moskvičem
+    motor: { src: "audio/zvuky/motor.mp3" }, // smyčka, hraje ji hra sama (výška podle rychlosti)
+    klakson: { src: "audio/zvuky/klakson.mp3", gain: 0.7 },
+    smyk: { src: "audio/zvuky/smyk.mp3", gain: 0.9 },
+    naraz: { src: "audio/zvuky/naraz.mp3", gain: 1 },
+    kameni: { src: "audio/zvuky/kameni.mp3", gain: 0.8 },
+    vymol: { src: "audio/zvuky/vymol.mp3", gain: 1, vary: 0.15 },
+    kolac: { src: "audio/zvuky/kolac.mp3", gain: 1, vary: 0.15 },
+    slepice: { src: "audio/zvuky/slepice.mp3", gain: 0.8, vary: 0.15 },
+    kun: { src: "audio/zvuky/kun.mp3", gain: 0.7 },
+    zvonekKolo: { src: "audio/zvuky/zvonek-kolo.mp3", gain: 0.6 }
   };
   var ZALOHA = {
     zasah: function () { tone({ f: 880, to: 300, dur: 0.35, gain: 0.18, type: "square" }); },
@@ -198,7 +209,17 @@
     stetec: function () { SFX.pen(); },
     skrtani: function () { SFX.wipe(); },
     vitr: function () { noise({ f: 500, to: 300, q: 0.4, dur: 1.1, gain: 0.18, att: 0.2 }); },
-    sfouknuti: function () { noise({ f: 700, to: 250, q: 0.5, dur: 0.5, gain: 0.15, att: 0.05 }); }
+    sfouknuti: function () { noise({ f: 700, to: 250, q: 0.5, dur: 0.5, gain: 0.15, att: 0.05 }); },
+    motor: function () {},
+    klakson: function () { tone({ f: 330, dur: 0.18, gain: 0.12, type: "square" }); tone({ f: 330, dur: 0.3, gain: 0.12, type: "square", at: (ac() || {}).currentTime + 0.25 }); },
+    smyk: function () { noise({ f: 2400, to: 1600, q: 6, dur: 1.2, gain: 0.25, att: 0.05 }); },
+    naraz: function () { SFX.thump(); noise({ f: 1800, to: 400, q: 0.6, dur: 0.5, gain: 0.35, att: 0.005 }); },
+    kameni: function () { noise({ f: 900, to: 300, q: 0.5, dur: 0.7, gain: 0.25, att: 0.01 }); },
+    vymol: function () { SFX.thump(); },
+    kolac: function () { noise({ type: "lowpass", f: 500, to: 200, dur: 0.25, gain: 0.4, att: 0.01 }); },
+    slepice: function () { [0, 0.12, 0.2].forEach(function (d, i) { tone({ f: 900 - i * 120, to: 600, dur: 0.09, gain: 0.08, type: "sawtooth", at: (ac() || {}).currentTime + d }); }); },
+    kun: function () { tone({ f: 700, to: 400, dur: 0.6, gain: 0.08, type: "sawtooth" }); },
+    zvonekKolo: function () { tone({ f: 2100, dur: 0.5, gain: 0.08 }); tone({ f: 2100, dur: 0.5, gain: 0.08, at: (ac() || {}).currentTime + 0.18 }); }
   };
   Object.keys(NAHR).forEach(function (k) {
     var n = NAHR[k], syn = SFX[k] || ZALOHA[k];
@@ -1448,6 +1469,208 @@
       q[i].x = PCS[i].cx; q[i].y = PCS[i].cy; q[i].sc = 1; drop(i);
     });
     g.box.appendChild(kb);
+    return g.box;
+  };
+
+  // =====================================================================
+  // 6) Sochy: ujeď s Moskvičem (pohled shora, tři pruhy)
+  // =====================================================================
+  // Hlídka StB spěchá na stadion. Ťuknutí na levou / pravou půlku scény = o pruh vlevo / vpravo.
+  // Proti autu jedou výmoly, slepice (přebíhají), kravské koláče, povoz se senem a cyklista; auto zrychluje.
+  // Po ~30 s přijde značka zatáčky a socha sv. Floriána u krajnice: tu nikdo nevybere, smyk a bum.
+  HRY.moskvic = function (b, hotovo, onDone) {
+    var P = "mq-", LANES = [72, 100, 128], CY = 120, T = 30;
+    var carD = "M-8 -13 C-8 -16.5 -5 -17.5 0 -17.5 C5 -17.5 8 -16.5 8 -13 V13 C8 16.5 5 17.5 0 17.5 C-5 17.5 -8 16.5 -8 13 Z";
+    var CAR = '<path d="' + carD + '" fill="#f9f7f1"/><path d="' + carD + '" fill="url(#' + P + 'blue)" opacity=".75"/>' + ln(P, carD, 1.4) +
+      '<path d="M-6 -6 C-4 -9.5 4 -9.5 6 -6 V8 C4 10 -4 10 -6 8 Z" fill="#e7eef7"/>' + ln(P, "M-6 -6 C-4 -9.5 4 -9.5 6 -6 V8 C4 10 -4 10 -6 8 Z", 1) +
+      ln(P, "M-6 -2.5 H6 M-6 5 H6", 0.7) +
+      '<circle cx="-5" cy="-16" r="1.5" fill="#fff6c9"/><circle cx="5" cy="-16" r="1.5" fill="#fff6c9"/>' +
+      '<path d="M-6 17 h3 M3 17 h3" stroke="#c2341e" stroke-width="1.4"/>';
+    // překážky: kreslí se kolem (0, 0); w, h = rozměr pro srážku; rel = rychlost vůči silnici (povoz a kolo jedou s námi)
+    var OB = {
+      vymol: { w: 16, h: 9, rel: 1, zvuk: function () { SFX.vymol(); }, hlaska: "Bum, výmol! Hlídka nadskočila až ke stropu.",
+        svg: '<ellipse rx="9" ry="5" fill="#8b857a"/><ellipse rx="9" ry="5" fill="url(#' + P + 'xx)" opacity=".7"/>' + ln(P, "M-9 0 C-9 -6 9 -6 9 0 C9 6 -9 6 -9 0 Z", 1.1) },
+      kolac: { w: 13, h: 10, rel: 1, zvuk: function () { SFX.kolac(); }, hlaska: "Plesk! Kravský koláč. Moskvič teď voní jako JZD.",
+        svg: '<path d="M-7 1 C-8 -4 -2 -6 1 -5 C6 -6 8 -1 6 3 C3 6 -5 6 -7 1 Z" fill="#8a6a44"/>' + ln(P, "M-7 1 C-8 -4 -2 -6 1 -5 C6 -6 8 -1 6 3 C3 6 -5 6 -7 1 Z", 1) + ln(P, "M-3 0 C-2 -2 2 -2 3 0 C2 1.6 -2 1.6 -3 0", 0.7) },
+      slepice: { w: 10, h: 11, rel: 1, chodi: true, zvuk: function () { SFX.slepice(); SFX.vymol(0, 0, { gain: 0.4 }); }, ozve: function () { if (Math.random() < 0.6) SFX.slepice(0, 0, { gain: 0.4 }); }, hlaska: "Kokodák! Slepice to přežila, jen peří lítá.",
+        svg: '<ellipse cy="1.5" rx="5" ry="6" fill="#fffdf7"/>' + ln(P, "M-5 1.5 C-5 -5 5 -5 5 1.5 C5 8 -5 8 -5 1.5 Z", 1) +
+          '<circle cy="-5.5" r="2.6" fill="#fffdf7"/>' + ln(P, "M-2.6 -5.5 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0", 0.9) +
+          '<path d="M-1.2 -8 C-1 -10 1 -10 1.2 -8 Z" fill="#c2341e"/><path d="M-.8 -3.2 L0 -1.4 L.8 -3.2 Z" fill="#f0b800"/>' },
+      povoz: { w: 20, h: 42, rel: 0.45, zvuk: function () { SFX.vymol(); SFX.kun(); }, ozve: function () { SFX.kun(0, 0, { gain: 0.5 }); }, hlaska: "Do povozu se senem! Seno je všude, i za límcem.",
+        svg: '<ellipse cy="-14" rx="4" ry="7" fill="#c99a63"/>' + ln(P, "M-4 -14 C-4 -23 4 -23 4 -14 C4 -5 -4 -5 -4 -14 Z", 1) +
+          '<ellipse cy="-22" rx="2.2" ry="3.4" fill="#c99a63"/>' + ln(P, "M-2.2 -22 C-2.2 -27 2.2 -27 2.2 -22 C2.2 -18 -2.2 -18 -2.2 -22", 0.8) +
+          ln(P, "M-3 -8 V-4 M3 -8 V-4", 0.8) +
+          '<path d="M-10 -4 H10 V20 H-10 Z" fill="#fff6c9"/><path d="M-10 -4 H10 V20 H-10 Z" fill="url(#' + P + 'yel)" opacity=".9"/>' + ln(P, "M-10 -4 H10 V20 H-10 Z", 1.2) +
+          ln(P, "M-12 0 V6 M12 0 V6 M-12 12 V18 M12 12 V18", 1.6) },
+      kolo: { w: 7, h: 18, rel: 0.6, zvuk: function () { SFX.vymol(0, 0, { gain: 0.6 }); SFX.zvonekKolo(); }, ozve: function () { SFX.zvonekKolo(); }, hlaska: "Cyklista skončil v příkopu a nadává. Hlídka nezastavila.",
+        svg: ln(P, "M0 -9 V9", 1.4) + ln(P, "M-4 -6 H4", 1) + '<circle r="3.2" fill="#f6e2da"/>' + ln(P, "M-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0", 0.9) +
+          ln(P, "M-3.2 -1 C-2 -3 2 -3 3.2 -1", 1.4) }
+    };
+    var TYPY = ["vymol", "kolac", "slepice", "vymol", "povoz", "kolo", "slepice", "kolac"];
+    // Florián u silnice (bokem, jako značka v mapě): pilíř, voják s praporem; nohy upadnou
+    var SOCHA = shape(P, "M-8 0 V-14 H8 V0 Z", "#efebe2", 1.2) + shape(P, "M-9.5 -14 H9.5 V-17 H-9.5 Z", "#efebe2", 1) +
+      '<g class="mq-nohy">' + ln(P, "M-2.4 -17 V-24 M2.4 -17 V-24", 2.2) + '</g>' +
+      shape(P, "M-4.6 -24 L-5 -34 H5 L4.6 -24 Z", "#efebe2", 1) + '<path d="M4 -34 C9 -32 10 -27 8 -22 L5 -25 Z" fill="#f6e2da"/>' +
+      shape(P, "M-3 -37 a3 3 0 1 0 6 0 a3 3 0 1 0 -6 0", "#efebe2", 0.9) + '<path d="M-2.6 -39.4 C-3 -43 2 -44 4 -41 Z" fill="#c2341e"/>' +
+      ln(P, "M7 -18 L7.4 -48", 1) + '<path d="M7.4 -48 L16 -46 L7.4 -42 Z" fill="#f6e2da"/>' + ln(P, "M7.4 -48 L16 -46 L7.4 -42", 0.8);
+    var ZNACKA = ln(P, "M0 0 V-14", 1.2) + '<path d="M0 -26 L8 -13 H-8 Z" fill="#fffdf7"/>' + ln(P, "M0 -26 L8 -13 H-8 Z", 1.4, "", "#c2341e") +
+      ln(P, "M-2 -15.5 V-19 C-2 -21 2 -21 2 -22.6 M0.4 -24 L2.2 -22.6 L0.4 -21", 0.9);
+    var strom = function (r) { return '<circle r="' + r + '" fill="#f9f7f1"/><circle r="' + r + '" fill="url(#' + P + 'scrib)" opacity=".6"/>' + ln(P, "M-" + r + " 0 a" + r + " " + r + " 0 1 0 " + 2 * r + " 0 a" + r + " " + r + " 0 1 0 -" + 2 * r + " 0", 1); };
+    var dum = '<path d="M-12 -9 H12 V9 H-12 Z" fill="#f4e2d8"/><path d="M-12 -9 H12 V9 H-12 Z" fill="url(#' + P + 'red)" opacity=".55"/>' + ln(P, "M-12 -9 H12 V9 H-12 Z M-12 -9 L-6 0 L-12 9 M12 -9 L6 0 L12 9 M-6 0 H6", 1.1);
+    // kulisy po stranách silnice (y se točí dokola)
+    var DEC = [[24, -10, strom(9)], [176, 20, dum], [30, 60, dum], [182, 95, strom(10)], [16, 128, strom(7)], [172, 160, strom(8)], [36, 180, strom(6)], [186, -40, strom(7)]];
+    var svg = '<svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Silnice shora, Moskvič hlídky a překážky">' +
+      defs(P, '<pattern id="' + P + 'blue" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><path d="M0 0 V3" stroke="#4f86c6" stroke-width="1.1"/></pattern>' +
+        '<pattern id="' + P + 'gr" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(70)"><path d="M0 0 V3.2" stroke="#8fae6a" stroke-width="1"/></pattern>' +
+        '<pattern id="' + P + 'st" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M2 2 h.1 M7 5 h.1 M4 8.5 h.1" stroke="#8b857a" stroke-width=".9" stroke-linecap="round"/></pattern>' +
+        '<pattern id="' + P + 'scrib" width="8" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><path d="M0 4 L2 0 L4 4 L6 0 L8 4" fill="none" stroke="#4a4640" stroke-width=".8"/></pattern>') +
+      '<rect width="200" height="150" fill="#f7f4ec"/><rect width="200" height="150" fill="url(#' + P + 'gr)" opacity=".35"/>' +
+      '<path d="M56 0 H144 V150 H56 Z" fill="#efe7d6"/>' +
+      '<g class="mq-sterk"><rect x="56" y="-20" width="88" height="190" fill="url(#' + P + 'st)"/></g>' +
+      ln(P, "M56 -2 V152 M144 -2 V152", 1.2) +
+      '<g class="mq-dec">' + DEC.map(function (d) { return '<g transform="translate(' + d[0] + ' ' + d[1] + ')">' + d[2] + '</g>'; }).join("") + '</g>' +
+      '<g class="mq-znacka" transform="translate(154 -40)">' + ZNACKA + '</g>' +
+      '<g class="mq-socha" transform="translate(170 -60)">' + SOCHA + '</g>' +
+      '<g class="mq-ob"></g>' +
+      '<g class="mq-auto" transform="translate(100 ' + CY + ')"><g class="mq-auto-in">' + CAR + '</g></g>' +
+      '<g class="mq-kusy"></g>' +
+      '<g class="mq-sipky" opacity=".45">' + ln(P, "M22 128 L12 136 L22 144", 2.2) + ln(P, "M178 128 L188 136 L178 144", 2.2) + '</g>' +
+      '</svg>';
+    var g = shell(b, hotovo, { svg: svg, tip: "Ťukni a jeď! Vlevo a vpravo měníš pruh.", tipTop: true, label: "Jízda Moskvičem" });
+    g.onDone(onDone);
+    var s = g.svg, st = g.stage;
+    var auto = s.querySelector(".mq-auto"), autoIn = s.querySelector(".mq-auto-in"), obG = s.querySelector(".mq-ob");
+    var sterk = s.querySelector(".mq-sterk"), decs = s.querySelectorAll(".mq-dec > g");
+    var znacka = s.querySelector(".mq-znacka"), socha = s.querySelector(".mq-socha"), kusy = s.querySelector(".mq-kusy");
+    var fb = g.box.querySelector(".feedback");
+    var lane = 1, carX = LANES[1], t = 0, last = 0, run = false, konec = false, spawnT = 0.6, off = 0, slow = 0;
+    var obs = [], minuto = 0, naraz = 0, rnd = Math.random, znackaY = -40, sochaY = -60, typI = 0;
+    function text() {
+      var m = minuto + " " + (minuto === 1 ? "překážku" : minuto > 1 && minuto < 5 ? "překážky" : "překážek");
+      var n = naraz ? naraz + "×" : "ani jednou";
+      if (fb && b.hra.hotovo) fb.textContent = b.hra.hotovo.replace("{minuto}", m).replace("{naraz}", n);
+    }
+    function crashScene() {
+      socha.setAttribute("transform", "translate(170 70) scale(1.4)");
+      socha.querySelector(".mq-nohy").style.display = "none";
+      auto.setAttribute("transform", "translate(150 84) rotate(58)");
+      var kus = function (x, y, r) { return '<g transform="translate(' + x + ' ' + y + ') rotate(' + r + ')">' + shape(P, "M-1.6 0 V-8 H1.6 V0 L.6 1 L-.4 -.6 Z", "#efebe2", 0.9) + '</g>'; };
+      kusy.innerHTML = kus(188, 84, 70) + kus(178, 104, -40) + kus(162, 106, 15) +
+        '<g transform="translate(160 62)">' + shape(P, "M0 -10 L3 -4 L10 -6 L5 0 L10 5 L3 3 L0 10 L-2 3 L-9 5 L-4 0 L-9 -6 L-2 -4 Z", "#fff6c9", 1.1) + '</g>';
+      Array.prototype.forEach.call(decs, function (d, k) { if (DEC[k][0] > 150 && DEC[k][1] > -10 && DEC[k][1] < 120) d.style.display = "none"; });
+      s.querySelector(".mq-sipky").style.display = "none";
+    }
+    if (hotovo) { crashScene(); return g.box; }
+    function spawn() {
+      var typ = TYPY[typI++ % TYPY.length];
+      if (typI > TYPY.length) typ = TYPY[Math.floor(rnd() * TYPY.length)];
+      var o = OB[typ], l = Math.floor(rnd() * 3);
+      // stejný pruh jako předchozí překážka hned za sebou ne (ať je vždycky kudy projet)
+      var pred = obs[obs.length - 1];
+      if (pred && pred.y < 40 && pred.l === l) l = (l + 1 + Math.floor(rnd() * 2)) % 3;
+      var el = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      el.innerHTML = o.svg; obG.appendChild(el);
+      var x = LANES[l], cil = x;
+      if (o.chodi) { cil = LANES[(l + (rnd() < 0.5 ? 1 : 2)) % 3]; }
+      obs.push({ typ: typ, o: o, l: l, x: x, cil: cil, y: -24, el: el, hit: false });
+      if (o.ozve) setTimeout(function () { if (!konec && g.box.isConnected) o.ozve(); }, 400);
+    }
+    function vel() { return (52 + 58 * Math.min(1, t / T)) * (slow > 0 ? 0.55 : 1); }
+    function frame(now) {
+      if (!g.box.isConnected) { motorStop(); return; }
+      var dt = Math.min(0.05, (now - last) / 1000 || 0); last = now;
+      if (!konec) t += dt;
+      slow = Math.max(0, slow - dt);
+      var v = konec ? Math.max(0, vel() * (1 - (t - T) / 1.2)) : vel();
+      if (motor) motor.rate(0.75 + v / 110 * 0.75);
+      if (konec) t += dt;
+      // silnice a kulisy
+      off = (off + v * dt) % 10;
+      sterk.setAttribute("transform", "translate(0 " + f1(off) + ")");
+      Array.prototype.forEach.call(decs, function (d, k) {
+        DEC[k][1] += v * dt; if (DEC[k][1] > 175) DEC[k][1] -= 230;
+        d.setAttribute("transform", "translate(" + DEC[k][0] + " " + f1(DEC[k][1]) + ")");
+      });
+      // auto: plynule do pruhu, při přejezdu natočené
+      if (!konec) {
+        var dx = LANES[lane] - carX; carX += dx * Math.min(1, dt * 12);
+        auto.setAttribute("transform", "translate(" + f1(carX) + " " + CY + ") rotate(" + f1(dx * 0.6) + ")");
+        autoIn.setAttribute("transform", slow > 0 ? "translate(" + f1(Math.sin(now / 25) * 1.2) + " 0)" : "");
+      }
+      // překážky
+      if (!konec && t < T - 2.5) {
+        spawnT -= dt;
+        if (spawnT <= 0) { spawn(); spawnT = 1.25 - 0.55 * Math.min(1, t / T) + rnd() * 0.25; }
+      }
+      obs = obs.filter(function (q) {
+        q.y += v * q.o.rel * dt;
+        if (q.o.chodi && q.y > 10) q.x += Math.sign(q.cil - q.x) * Math.min(Math.abs(q.cil - q.x), 18 * dt);
+        q.el.setAttribute("transform", "translate(" + f1(q.x) + " " + f1(q.y) + ")");
+        if (!q.hit && !konec && Math.abs(q.x - carX) < q.o.w / 2 + 7 && Math.abs(q.y - CY) < q.o.h / 2 + 15) {
+          q.hit = true; naraz++; slow = 0.9; q.el.style.opacity = ".45";
+          q.o.zvuk(); vibrate(60); g.bump(); g.say(q.o.hlaska);
+        }
+        if (q.y > 175) { if (!q.hit) minuto++; q.el.remove(); return false; }
+        return true;
+      });
+      // konec: značka zatáčky, pak socha u krajnice
+      if (t > T - 3.2 && znackaY === -40) SFX.klakson();
+      if (t > T - 3.2) { znackaY += v * dt; znacka.setAttribute("transform", "translate(154 " + f1(znackaY) + ")"); }
+      if (t > T - 1.8 && !konec) { sochaY += v * dt; socha.setAttribute("transform", "translate(170 " + f1(sochaY) + ") scale(1.4)"); }
+      if (!konec && sochaY >= 10) { konec = true; T = t; smyk(); }
+      requestAnimationFrame(frame);
+    }
+    function smyk() {
+      Array.prototype.forEach.call(decs, function (d, k) { if (DEC[k][0] > 150 && DEC[k][1] > -10 && DEC[k][1] < 120) d.style.display = "none"; });
+      g.hideTip(); g.say("Zatáčka u soch! Brzdy nepomohly…");
+      SFX.smyk();
+      var x0 = carX, t0 = performance.now(), D = 1300, y1 = sochaY;
+      (function krok(n) {
+        var k = Math.min(1, (n - t0) / D), e = 1 - Math.pow(1 - k, 2.2);
+        var yS = y1 + (70 - y1) * e;
+        socha.setAttribute("transform", "translate(170 " + f1(yS) + ") scale(1.4)");
+        auto.setAttribute("transform", "translate(" + f1(x0 + (150 - x0) * e) + " " + f1(CY + (84 - CY) * e) + ") rotate(" + f1(58 * Math.sin(k * Math.PI * 0.5) + 25 * Math.sin(k * Math.PI)) + ")");
+        if (k < 1) requestAnimationFrame(krok); else bum();
+      })(t0);
+    }
+    function bum() {
+      SFX.naraz(); setTimeout(function () { SFX.kameni(); }, 180); vibrate([80, 40, 120]); g.bump();
+      motorStop();
+      crashScene();
+      g.say("Bum! Svatý Florián přišel o nohu.");
+      text();
+      setTimeout(function () { g.finish(); }, 1400);
+    }
+    // motor: nahrávka ve smyčce, výška podle rychlosti; bez nahrávky bručí oscilátor
+    var motor = null;
+    function motorStart() {
+      var c = ac(); if (!c) return;
+      var h = sample(NAHR.motor.src, { loop: true, gain: 0.35, fadeIn: 0.3 });
+      if (h) { motor = { rate: function (r) { h.src.playbackRate.setTargetAtTime(r, c.currentTime, 0.15); }, stop: h.stop }; return; }
+      var o = c.createOscillator(), f = c.createBiquadFilter(), gn = c.createGain();
+      o.type = "sawtooth"; o.frequency.value = 48; f.type = "lowpass"; f.frequency.value = 320; gn.gain.value = 0.05;
+      o.connect(f); f.connect(gn); gn.connect(c.destination); o.start();
+      motor = { rate: function (r) { o.frequency.setTargetAtTime(40 * r, c.currentTime, 0.15); },
+        stop: function () { gn.gain.setTargetAtTime(0, c.currentTime, 0.1); o.stop(c.currentTime + 0.5); } };
+    }
+    function motorStop() { if (motor) { motor.stop(); motor = null; } }
+    function start() {
+      if (run) return; run = true; g.hideTip(); ac();
+      SFX.klakson(); motorStart();
+      last = performance.now(); requestAnimationFrame(frame);
+    }
+    function doleva() { if (!konec && lane > 0) { lane--; SFX.wipe(); } }
+    function doprava() { if (!konec && lane < 2) { lane++; SFX.wipe(); } }
+    st.addEventListener("pointerdown", function (e) {
+      if (g.finished) return;
+      if (!run) { start(); return; }
+      var r = st.getBoundingClientRect();
+      if (e.clientX - r.left < r.width / 2) doleva(); else doprava();
+    });
+    var kl = E("button", { class: "hr-sr", text: "O pruh vlevo" }), kp = E("button", { class: "hr-sr", text: "O pruh vpravo" });
+    kl.addEventListener("click", function () { start(); doleva(); });
+    kp.addEventListener("click", function () { start(); doprava(); });
+    g.box.appendChild(kl); g.box.appendChild(kp);
     return g.box;
   };
 

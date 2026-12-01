@@ -186,19 +186,19 @@ window.PD_OBCE.push({
     {
       id: 6,
       nazev: "Sochy sv. Floriána a Vendelína",
-      ilustrace: { obrazek: "img/racice/6-florian.svg", popis: "Socha sv. Floriána v gumácích", mezi: [{ po: 1, src: "img/racice/6-predel-holinka.svg", popis: "Gumák", maly: true }, { po: 0, src: "img/racice/6-moskvic.svg", popis: "Moskvič 402 ve smyku" }] },
+      ilustrace: { obrazek: "img/racice/6-florian.svg", predtim: "img/racice/6-florian-pred.svg", popis: "Socha sv. Floriána v gumácích na pilíři v zídce u silnice", mezi: [{ po: 1, src: "img/racice/6-predel-holinka.svg", popis: "Gumák", maly: true }, { po: 0, src: "img/racice/6-moskvic.svg", popis: "Moskvič 402 ve smyku míří k soše sv. Floriána" }] },
       adresa: "49°16'32.743\"N, 16°52'35.467\"E",
       pozice: [49.275762, 16.876519],
       priblizne: false,
       text: [
-        "Právě tudy projížděla hlídka Státní bezpečnosti, když spěchala na stadion. Jeli v Moskviči 402 a pořádně to hnali. Na nezpevněné krajnici dostali smyk a narazili do zdejší sochy svatého Floriána. Svatý Vendelín vedle něj vyvázl bez škrábnutí.",
-        "Patron hasičů to ten týden opravdu neměl lehké. Opravy jeho pravé nohy se ochotně ujala amatérská keramička z Pístovic. Po několika pokusech ale poznala, že to vymodelovat nedokáže. Nová noha nikdy nevypadala jako ta původní. Aby si zachránila řemeslnou pověst, tajně mu urazila i druhou nohu. Beznohého Floriána pak obula do odlitků z gumáků svého muže."
+        "Právě tudy projížděla hlídka Státní bezpečnosti, když spěchala na stadion. Jeli v Moskviči 402 a pořádně to hnali. Na nezpevněné krajnici dostali smyk a narazili do zdejší sochy svatého Floriána. Svatý Vendelín přes cestu vyvázl bez škrábnutí. Pastýři mají holt štěstí.",
+        "Patron hasičů to ten týden opravdu neměl lehké. Opravy jeho pravé nohy se ochotně ujala amatérská keramička z Pístovic. Po několika pokusech ale poznala, že to vymodelovat nedokáže. Nová noha nikdy nevypadala jako ta původní. Aby si zachránila řemeslnou pověst, tajně mu urazila i druhou nohu. Beznohého Floriána pak obula do odlitků z gumáků svého muže. Florián je tak jediný svatý v gumácích široko daleko."
       ],
       hra: {
-        typ: "gumaky",
-        nadpis: "Slep Floriánovi gumák",
-        zadani: "Keramička odlila Floriánovi novou nohu z manželovy vysoké holínky. Jenže forma praskla a odlitek se rozsypal na kusy. Slep ho: přetahuj kusy prstem na obrys boty. Každý kus zapadne jen na své místo.",
-        hotovo: "Sedí jako ulitý. Svatý Florián je od té doby jediný svatý v gumácích široko daleko."
+        typ: "moskvic",
+        nadpis: "Ujeď s Moskvičem",
+        zadani: "Hlídka spěchá na stadion a Moskvič pořád zrychluje. Ťukáním vlevo a vpravo měň pruh a vyhýbej se výmolům, slepicím a všemu, co se na silnici válí.",
+        hotovo: "Hlídka objela {minuto} a {naraz} to drclo. Zatáčku u soch ale nevybral nikdo."
       }
     },
     {
