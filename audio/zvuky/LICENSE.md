@@ -1,7 +1,7 @@
 # Licence nahrávek v audio/zvuky/
 
-Všechny zvuky jsou z Freesound pod licencí CC0 1.0 (volné dílo, https://creativecommons.org/publicdomain/zero/1.0/).
-Uvedení autora se nevyžaduje, ale patří se. Soubory jsou oříznuté, převedené na mono a mají sjednocenou hlasitost.
+Všechny zvuky jsou z Freesound. Pokud v tabulce není uvedeno jinak, jsou pod licencí CC0 1.0 (volné dílo, https://creativecommons.org/publicdomain/zero/1.0/)
+a uvedení autora se nevyžaduje, ale patří se. Zvuky označené **CC BY 4.0** (https://creativecommons.org/licenses/by/4.0/) vyžadují uvedení autora, to je tato tabulka. Soubory jsou oříznuté, převedené na mono a mají sjednocenou hlasitost.
 
 | Soubor | Původ | Autor | Úprava |
 |---|---|---|---|
@@ -29,3 +29,13 @@ Uvedení autora se nevyžaduje, ale patří se. Soubory jsou oříznuté, převe
 | `vitr.mp3` | „wind_gust_short_sqeeeek.wav“, https://freesound.org/people/sqeeeek/sounds/381853/ | sqeeeek | normalizováno, poryv u svíčky |
 | `skrtani.mp3` | „scratching match sticks on matchbox“, https://freesound.org/people/eskolini/sounds/709077/ | eskolini | jedno škrtnutí 0,14 s |
 | `sfouknuti.mp3` | „Man Blowing Candle Out.wav“, https://freesound.org/people/bbrocer/sounds/382667/ | bbrocer | úryvek 1,35 s, sirku sfoukne vítr |
+| `motor.mp3` | „Car Engine Loop“, https://freesound.org/people/qubodup/sounds/147242/ | qubodup | **CC BY 4.0**; smyčka 4 s, jízda Moskvičem |
+| `klakson.mp3` | „An old car, hoarse horn honking, Ford Tudor Sedan A, 1928“, https://freesound.org/people/YleArkisto/sounds/253293/ | YleArkisto | **CC BY 4.0**; jedno troubení 1,2 s |
+| `smyk.mp3` | „screeching tyres / tires“, https://freesound.org/people/johnnydekk/sounds/614627/ | johnnydekk | úryvek 2,6 s |
+| `naraz.mp3` | „Clank Car Crash Collision“, https://freesound.org/people/qubodup/sounds/151624/ | qubodup | |
+| `kameni.mp3` | „Bricks/Stones/Rocks/Gravel Falling“, https://freesound.org/people/iwanPlays/sounds/567249/ | iwanPlays | |
+| `vymol.mp3` | „Car hitting pot hole.wav“, https://freesound.org/people/bsumusictech/sounds/62532/ | bsumusictech | úryvek 1,2 s |
+| `kolac.mp3` | „Step on a slug (Splat!) 1“, https://freesound.org/people/Breviceps/sounds/447929/ | Breviceps | |
+| `slepice.mp3` | „Chicken Single Alarm Call“, https://freesound.org/people/Rudmer_Rotteveel/sounds/316920/ | Rudmer_Rotteveel | úryvek 0,8 s |
+| `kun.mp3` | „Horse Whinny, Close, A.wav“, https://freesound.org/people/InspectorJ/sounds/419231/ | InspectorJ (www.jshaw.co.uk) | **CC BY 4.0** |
+| `zvonek-kolo.mp3` | „Bike, Bell Ding, Single, 01-01.wav“, https://freesound.org/people/InspectorJ/sounds/484344/ | InspectorJ (www.jshaw.co.uk) | **CC BY 4.0** |
