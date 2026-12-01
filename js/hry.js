@@ -1479,7 +1479,7 @@
   // Proti autu jedou výmoly, slepice (přebíhají), kravské koláče, povoz se senem a cyklista; auto zrychluje.
   // Po ~30 s přijde značka zatáčky a socha sv. Floriána u krajnice: tu nikdo nevybere, smyk a bum.
   HRY.moskvic = function (b, hotovo, onDone) {
-    var P = "mq-", LANES = [72, 100, 128], CY = 120, T = 30;
+    var P = "mq-", LANES = [72, 100, 128], CY = 120, T = 30, OBS = 1.2; // OBS = zvětšení překážek
     var carD = "M-8 -13 C-8 -16.5 -5 -17.5 0 -17.5 C5 -17.5 8 -16.5 8 -13 V13 C8 16.5 5 17.5 0 17.5 C-5 17.5 -8 16.5 -8 13 Z";
     var CAR = '<path d="' + carD + '" fill="#f9f7f1"/><path d="' + carD + '" fill="url(#' + P + 'blue)" opacity=".75"/>' + ln(P, carD, 1.4) +
       '<path d="M-6 -6 C-4 -9.5 4 -9.5 6 -6 V8 C4 10 -4 10 -6 8 Z" fill="#e7eef7"/>' + ln(P, "M-6 -6 C-4 -9.5 4 -9.5 6 -6 V8 C4 10 -4 10 -6 8 Z", 1) +
@@ -1488,23 +1488,37 @@
       '<path d="M-6 17 h3 M3 17 h3" stroke="#c2341e" stroke-width="1.4"/>';
     // překážky: kreslí se kolem (0, 0); w, h = rozměr pro srážku; rel = rychlost vůči silnici (povoz a kolo jedou s námi)
     var OB = {
-      vymol: { w: 16, h: 9, rel: 1, zvuk: function () { SFX.vymol(); }, hlaska: "Bum, výmol! Hlídka nadskočila až ke stropu.",
-        svg: '<ellipse rx="9" ry="5" fill="#8b857a"/><ellipse rx="9" ry="5" fill="url(#' + P + 'xx)" opacity=".7"/>' + ln(P, "M-9 0 C-9 -6 9 -6 9 0 C9 6 -9 6 -9 0 Z", 1.1) },
-      kolac: { w: 13, h: 10, rel: 1, zvuk: function () { SFX.kolac(); }, hlaska: "Plesk! Kravský koláč. Moskvič teď voní jako JZD.",
-        svg: '<path d="M-7 1 C-8 -4 -2 -6 1 -5 C6 -6 8 -1 6 3 C3 6 -5 6 -7 1 Z" fill="#8a6a44"/>' + ln(P, "M-7 1 C-8 -4 -2 -6 1 -5 C6 -6 8 -1 6 3 C3 6 -5 6 -7 1 Z", 1) + ln(P, "M-3 0 C-2 -2 2 -2 3 0 C2 1.6 -2 1.6 -3 0", 0.7) },
-      slepice: { w: 10, h: 11, rel: 1, chodi: true, zvuk: function () { SFX.slepice(); SFX.vymol(0, 0, { gain: 0.4 }); }, ozve: function () { if (Math.random() < 0.6) SFX.slepice(0, 0, { gain: 0.4 }); }, hlaska: "Kokodák! Slepice to přežila, jen peří lítá.",
-        svg: '<ellipse cy="1.5" rx="5" ry="6" fill="#fffdf7"/>' + ln(P, "M-5 1.5 C-5 -5 5 -5 5 1.5 C5 8 -5 8 -5 1.5 Z", 1) +
-          '<circle cy="-5.5" r="2.6" fill="#fffdf7"/>' + ln(P, "M-2.6 -5.5 a2.6 2.6 0 1 0 5.2 0 a2.6 2.6 0 1 0 -5.2 0", 0.9) +
-          '<path d="M-1.2 -8 C-1 -10 1 -10 1.2 -8 Z" fill="#c2341e"/><path d="M-.8 -3.2 L0 -1.4 L.8 -3.2 Z" fill="#f0b800"/>' },
-      povoz: { w: 20, h: 42, rel: 0.45, zvuk: function () { SFX.vymol(); SFX.kun(); }, ozve: function () { SFX.kun(0, 0, { gain: 0.5 }); }, hlaska: "Do povozu se senem! Seno je všude, i za límcem.",
-        svg: '<ellipse cy="-14" rx="4" ry="7" fill="#c99a63"/>' + ln(P, "M-4 -14 C-4 -23 4 -23 4 -14 C4 -5 -4 -5 -4 -14 Z", 1) +
-          '<ellipse cy="-22" rx="2.2" ry="3.4" fill="#c99a63"/>' + ln(P, "M-2.2 -22 C-2.2 -27 2.2 -27 2.2 -22 C2.2 -18 -2.2 -18 -2.2 -22", 0.8) +
-          ln(P, "M-3 -8 V-4 M3 -8 V-4", 0.8) +
-          '<path d="M-10 -4 H10 V20 H-10 Z" fill="#fff6c9"/><path d="M-10 -4 H10 V20 H-10 Z" fill="url(#' + P + 'yel)" opacity=".9"/>' + ln(P, "M-10 -4 H10 V20 H-10 Z", 1.2) +
-          ln(P, "M-12 0 V6 M12 0 V6 M-12 12 V18 M12 12 V18", 1.6) },
-      kolo: { w: 7, h: 18, rel: 0.6, zvuk: function () { SFX.vymol(0, 0, { gain: 0.6 }); SFX.zvonekKolo(); }, ozve: function () { SFX.zvonekKolo(); }, hlaska: "Cyklista skončil v příkopu a nadává. Hlídka nezastavila.",
-        svg: ln(P, "M0 -9 V9", 1.4) + ln(P, "M-4 -6 H4", 1) + '<circle r="3.2" fill="#f6e2da"/>' + ln(P, "M-3.2 0 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0", 0.9) +
-          ln(P, "M-3.2 -1 C-2 -3 2 -3 3.2 -1", 1.4) }
+      // překážky z boku (auto je shora): ať se na první pohled pozná, co je co
+      vymol: { w: 18, h: 10, rel: 1, zvuk: function () { SFX.vymol(); }, hlaska: "Bum, výmol! Hlídka nadskočila až ke stropu.",
+        svg: '<ellipse rx="10" ry="5.4" fill="#8b857a"/><ellipse rx="10" ry="5.4" fill="url(#' + P + 'xx)" opacity=".7"/>' + ln(P, "M-10 0 C-10 -6.5 10 -6.5 10 0 C10 6.5 -10 6.5 -10 0 Z", 1.2) +
+          '<path d="M-5 -1 C-3 -2.6 2 -2.6 4 -1.4 C2 -.4 -3 -.2 -5 -1 Z" fill="#cfe0f2"/>' + ln(P, "M-10 0 L-14 -2 M10 1 L14 3 M3 5 L5 8 M-4 -5 L-6 -8", 0.7) },
+      kolac: { w: 16, h: 10, rel: 1, zvuk: function () { SFX.kolac(); }, hlaska: "Plesk! Kravský koláč. Moskvič teď voní jako JZD.",
+        svg: shape(P, "M-9 5 C-9 1 -6 -1 -3 -1 C-3 -4.5 3 -4.5 3 -1 C6 -1 9 1 9 5 Z", "#8a6a44", 1.1) + ln(P, "M-5 2 C-2 0.6 2 0.6 5 2 M-1.6 -2 C0 -3 1.4 -2.4 1.6 -1.2", 0.6, "", "#f7f4ec") +
+          ln(P, "M-4 -6 C-5 -8 -3 -9 -4 -11 M1 -6.5 C0 -8.5 2 -9.5 1 -11.5 M5.5 -6 C4.5 -8 6.5 -9 5.5 -11", 0.6, ' opacity=".7"') +
+          '<circle cx="-7" cy="-9" r=".9" fill="' + INK + '"/><circle cx="8" cy="-11" r=".9" fill="' + INK + '"/>' + ln(P, "M-8 -10 l-1 -1 M-6 -10 l1 -1 M7 -12 l-1 -1 M9 -12 l1 -1", 0.5) },
+      slepice: { w: 16, h: 16, rel: 1, chodi: true, zvuk: function () { SFX.slepice(); SFX.vymol(0, 0, { gain: 0.4 }); }, ozve: function () { if (Math.random() < 0.6) SFX.slepice(0, 0, { gain: 0.4 }); }, hlaska: "Kokodák! Slepice to přežila, jen peří lítá.",
+        svg: ln(P, "M-1 4.5 V9 L-3 10 M-1 9 L1 10 M3 4.5 V9 L1 10 M3 9 L5 10", 0.8, "", "#c99a63") +
+          shape(P, "M-5 -2 C-5 -7 3 -8 6 -4 L9.5 -10 L10.5 -1 C9 4 3 6 -1 5 C-4 4 -5 2 -5 -2 Z", "#fffdf7", 1.1) +
+          ln(P, "M0 -1 C2 1 5 1 6.5 -1.5", 0.7) +
+          shape(P, "M-9 -6 a3.2 3.2 0 1 0 6.4 0 a3.2 3.2 0 1 0 -6.4 0", "#fffdf7", 1) +
+          '<path d="M-8.4 -9 C-8.6 -11.4 -6.6 -12 -6 -9.8 C-5.6 -11.6 -3.4 -11.4 -4 -8.8 Z" fill="#c2341e"/>' +
+          '<path d="M-9 -6.6 L-11.8 -5.6 L-9 -4.6 Z" fill="#f0b800"/><path d="M-8.4 -4.2 C-9 -2.2 -7.2 -2 -7.2 -3.8 Z" fill="#c2341e"/>' +
+          '<circle cx="-6.6" cy="-6.6" r=".7" fill="' + INK + '"/>' },
+      povoz: { w: 26, h: 18, rel: 0.45, zvuk: function () { SFX.vymol(); SFX.kun(); }, ozve: function () { SFX.kun(0, 0, { gain: 0.5 }); }, hlaska: "Do povozu se senem! Seno je všude, i za límcem.",
+        svg: ln(P, "M-11 2 V8 M-8 2.6 V8 M-3 2.6 V8 M0 2 V8", 1) +
+          shape(P, "M-12 -1 C-12 -4.6 -3 -5.4 1 -3 C2 -2 1.6 2.6 0 3 C-4 4 -11 3.6 -12 -1 Z", "#c99a63", 1) +
+          shape(P, "M-11.6 -2.6 L-14.6 -8.6 C-15.6 -10.4 -18.4 -10 -18.6 -8 L-16 -5 L-14 -1 Z", "#c99a63", 1) +
+          ln(P, "M-15.4 -9.8 l-.6 -2 M-14 -9 C-12 -8 -11 -6 -10.6 -4", 0.8) + ln(P, "M1 -2 C3 0 3 3 2 5", 1) +
+          ln(P, "M1 -1 H4", 1) +
+          shape(P, "M4 -10 C4 -14 16 -14 16 -10 V2 H4 Z", "#fff6c9", 1.1) + '<path d="M4 -10 C4 -14 16 -14 16 -10 V2 H4 Z" fill="url(#' + P + 'yel)" opacity=".85"/>' +
+          shape(P, "M3 2 H17 V4 H3 Z", "#e3c79a", 1) + shape(P, "M6.5 6 a3.4 3.4 0 1 0 6.8 0 a3.4 3.4 0 1 0 -6.8 0", "#f9f7f1", 1) + ln(P, "M9.9 2.6 V9.4 M6.5 6 H13.3", 0.6) },
+      kolo: { w: 18, h: 20, rel: 0.6, zvuk: function () { SFX.vymol(0, 0, { gain: 0.6 }); SFX.zvonekKolo(); }, ozve: function () { SFX.zvonekKolo(); }, hlaska: "Cyklista skončil v příkopu a nadává. Hlídka nezastavila.",
+        svg: ln(P, "M-10 5 a4.2 4.2 0 1 0 8.4 0 a4.2 4.2 0 1 0 -8.4 0 M2 5 a4.2 4.2 0 1 0 8.4 0 a4.2 4.2 0 1 0 -8.4 0", 1) +
+          ln(P, "M-5.8 5 L-2 -1.6 H4.6 L6.2 5 M-2 -1.6 L-0.6 5 L4.6 -1.6 M4.6 -1.6 L3.6 -5 H6.4 M-3.4 -2.6 H-0.6", 0.9) +
+          shape(P, "M-2 -2.6 L0.4 -11 C1 -12 3 -12 3.4 -10.6 L1.4 -2.6 Z", "#9fc3ee", 0.9) +
+          ln(P, "M2.6 -9 L5 -5.4", 1.1) + ln(P, "M-0.6 -3 L1.8 1 L-0.6 5", 1.1) +
+          shape(P, "M0.2 -14.2 a2.8 2.8 0 1 0 5.6 0 a2.8 2.8 0 1 0 -5.6 0", "#f6e2da", 0.9) +
+          shape(P, "M0 -15.2 C0.6 -18 5.4 -18 6 -15.4 L7.8 -15 C6 -14.6 2 -14.4 0 -15.2 Z", "#55514a", 0.7) }
     };
     var TYPY = ["vymol", "kolac", "slepice", "vymol", "povoz", "kolo", "slepice", "kolac"];
     // Florián u silnice (bokem, jako značka v mapě): pilíř, voják s praporem; nohy upadnou
@@ -1605,8 +1619,8 @@
       obs = obs.filter(function (q) {
         q.y += v * q.o.rel * dt;
         if (q.o.chodi && q.y > 10) q.x += Math.sign(q.cil - q.x) * Math.min(Math.abs(q.cil - q.x), 18 * dt);
-        q.el.setAttribute("transform", "translate(" + f1(q.x) + " " + f1(q.y) + ")");
-        if (!q.hit && !konec && Math.abs(q.x - carX) < q.o.w / 2 + 7 && Math.abs(q.y - CY) < q.o.h / 2 + 15) {
+        q.el.setAttribute("transform", "translate(" + f1(q.x) + " " + f1(q.y) + ") scale(" + OBS + ")");
+        if (!q.hit && !konec && Math.abs(q.x - carX) < q.o.w * OBS / 2 + 7 && Math.abs(q.y - CY) < q.o.h * OBS / 2 + 15) {
           q.hit = true; naraz++; slow = 0.9; q.el.style.opacity = ".45";
           q.o.zvuk(); vibrate(60); g.bump(); g.say(q.o.hlaska);
         }
