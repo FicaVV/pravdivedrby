@@ -187,7 +187,7 @@
       koza: { x: 118, y: 98.1, s: 0.14, hlaska: "Tady se neschovávám, tady chytám! Turnaj sice zakázali, ale trénovat se snad smí." }
     },
     6: {
-      koza: { x: 60, y: 111.2, s: 0.3, orez: [52, 112, 81, 141], hlaska: "Za podstavcem jsem v bezpečí. Na téhle silnici jezdí Moskviči jako splašení." }
+      koza: { x: 25.5, y: 92.5, s: 0.3, orez: [30, 95, 48.4, 134], hlaska: "Za podstavcem jsem v bezpečí. Na téhle silnici jezdí Moskviči jako splašení." }
     },
     7: {
       koza: { x: 134.7, y: 96.2, s: 0.3, orez: [141.2, 99.4, 165.2, 127.4], hlaska: "Dveře sokolovny byly otevřené, tak se dívám, jestli tu olympionik zrovna necvičí. Zatím nikde, ale já počkám." }
