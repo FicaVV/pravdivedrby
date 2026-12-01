@@ -36,6 +36,14 @@ const KAMEN = "#efebe2";
 
 // podstavec: originál je kolem bodu (0,0) = spodní hrana, výška 33
 function podstavec(napis) {
+  if (napis === "pilir") {
+    // hranolový pilíř zapuštěný do zídky (jako u skutečné sochy)
+    let t = shape("M-19 0 H19 V-4 H-19 Z", KAMEN, 1, "h2", 0.3);
+    t += shape("M-16 -4 V-27 H16 V-4 Z", KAMEN, 1, "h2", 0.18);
+    t += shape("M-18.5 -27 H18.5 V-30 L16.5 -33 H-16.5 L-18.5 -30 Z", KAMEN, 1, "h2", 0.3);
+    t += ln("M-11 -23 H11 V-9 H-11 Z", 0.5, INK, ' opacity=".7"');
+    return t;
+  }
   let s = shape("M-24 0 H24 V-6 H-24 Z", KAMEN, 1, "h2", 0.3);
   s += shape("M-18 -6 V-28 H18 V-6 Z", KAMEN, 1);
   s += shape("M-21.5 -28 H21.5 V-33 H-21.5 Z", KAMEN, 1, "h2", 0.3);
@@ -45,8 +53,8 @@ function podstavec(napis) {
 }
 
 // sv. Florián: římský voják, přilba s chocholem, plášť, vědro a prapor, u nohou hořící domek
-function florian(nohy) {
-  let s = podstavec("S. FLORIAN");
+function florian(nohy, pilir) {
+  let s = podstavec(pilir ? "pilir" : "S. FLORIAN");
   // plášť za zády
   s += shape("M7 -84 C19 -80 22 -64 17 -50 L10 -56 Z", "#f6e2da", 1, "cr", 0.75);
   // nohy
@@ -135,54 +143,64 @@ function poklice(x, y) {
     ln(`M${x - 2} ${y - 0.4} C${x - 1} ${y - 1.4} ${x + 1} ${y - 1.4} ${x + 2} ${y - 0.4}`, 0.5);
 }
 
+// kamenná šiška na sloupku zídky
+function siska(x, y) {
+  let s = shape(`M${x - 7} ${y} H${x + 7} V${y - 16} H${x - 7} Z`, KAMEN, 1, "h2", 0.2);
+  s += shape(`M${x - 8.5} ${y - 16} H${x + 8.5} V${y - 19} H${x - 8.5} Z`, KAMEN, 0.9);
+  s += shape(`M${x - 5} ${y - 19} C${x - 7} ${y - 25} ${x - 3} ${y - 32} ${x} ${y - 34} C${x + 3} ${y - 32} ${x + 7} ${y - 25} ${x + 5} ${y - 19} Z`, KAMEN, 0.9);
+  s += ln(`M${x - 4.6} ${y - 23} L${x} ${y - 20} L${x + 4.6} ${y - 23} M${x - 4.4} ${y - 27.5} L${x} ${y - 24.5} L${x + 4.4} ${y - 27.5} M${x - 2.6} ${y - 31} L${x} ${y - 29} L${x + 2.6} ${y - 31}`, 0.5);
+  return s;
+}
+
 function socha(pred) {
   let s = K.papir;
-  // obloha a obláčky
-  s += ln("M22 24 C24 18 31 18 33 23 C39 21 43 26 39 29 H22 C18 28 19 24 22 24 Z", 0.8);
-  s += ln("M150 14 C152 9 158 9 160 13 C165 11 168 15 165 18 H150 C147 17 147 14 150 14 Z", 0.7);
-  // pole v dálce
-  s += fill("M0 74 C40 66 80 70 120 66 C150 64 180 68 200 66 V98 H0 Z", "url(#kx6fl-gr)", 0.3, "w2");
-  s += ln("M0 74 C40 66 80 70 120 66 C150 64 180 68 200 66", 0.8);
-  s += ln("M120 80 C150 77 180 78 200 76 M104 88 C140 85 170 86 200 85", 0.5, INK, ' opacity=".45"');
-  // stromy v dálce
-  for (const [x, y, r] of [[106, 70, 6], [116, 68, 7.5], [190, 68, 6]]) {
-    s += shape(`M${x - r} ${y} C${x - r} ${y - r * 1.7} ${x + r} ${y - r * 1.7} ${x + r} ${y} Z`, "#f9f7f1", 0.8, "scrib") + ln(`M${x} ${y} V${y + 5}`, 0.8);
-  }
-  // Vendelín přes cestu
-  s += `<g transform="translate(156 97) scale(.6)">${vendelin()}</g>`;
-  // cesta (prašná, s kolejemi) a nezpevněná krajnice
-  s += fill("M0 98 C60 96 140 96 200 98 V116 C140 114 60 114 0 116 Z", "#efe7d6");
-  s += fill("M0 98 C60 96 140 96 200 98 V116 C140 114 60 114 0 116 Z", "url(#kx6fl-st)", 0.7);
-  s += ln("M0 98 C60 96 140 96 200 98", 0.9) + ln("M0 116 C60 114 140 114 200 116", 0.9);
-  s += fill("M0 116 C60 114 140 114 200 116 V122 C140 120 60 121 0 122 Z", "url(#kx6fl-st)", 1);
-  s += ln("M0 122 C60 121 140 120 200 122", 0.5, INK, ' opacity=".5"');
-  // tráva v popředí
-  s += fill("M0 122 C60 121 140 120 200 122 V150 H0 Z", "url(#kx6fl-gr)", 0.3, "w2");
+  // obloha a kopce (Drahanská vrchovina za vsí)
+  s += ln("M18 20 C20 14 27 14 29 19 C35 17 39 22 35 25 H18 C14 24 15 20 18 20 Z", 0.8);
+  s += fill("M120 72 C140 58 170 50 200 52 V80 H120 Z", "url(#kx6fl-scrib)", 0.25, "w2");
+  s += ln("M118 72 C140 58 170 50 200 52", 0.8);
+  s += fill("M0 66 C20 60 40 60 60 64 V80 H0 Z", "url(#kx6fl-scrib)", 0.22, "w2");
+  s += ln("M0 66 C20 60 40 60 60 64", 0.7);
+  // dům za zídkou: valbová střecha, okno, dveře
+  s += shape("M58 96 V64 H176 V96 Z", "#f7ead8", 1.1);
+  s += shape("M52 64 L82 40 H150 L182 64 Z", "#f4e2d8", 1.1, "cr", 0.35);
+  s += ln("M82 40 L92 64 M150 40 L140 64", 0.5, INK, ' opacity=".5"');
+  s += shape("M86 36 h5 v6 h-5 Z M140 34 h5 v7 h-5 Z", "#f4e2d8", 0.8);
+  s += shape("M66 72 H86 V88 H66 Z", "#e8eef4", 0.9) + ln("M76 72 V88 M66 80 H86", 0.6);
+  s += shape("M146 70 H158 V96 H146 Z", "#e9dcc6", 0.9, "h1", 0.3) + ln("M155.6 83 h.1", 1.4);
+  s += shape("M163 72 H172 V86 H163 Z", "#e8eef4", 0.8) + ln("M167.5 72 V86", 0.5);
+  // keř vlevo a dům sousedů
+  s += shape("M0 100 C0 86 10 80 22 84 C32 80 46 86 46 100 Z", "#f9f7f1", 0.9, "scrib", 0.5);
+  s += shape("M176 96 V70 H200 V96 Z", "#fbfaf6", 0.9) + shape("M176 70 L188 58 L200 66 V70 Z", "#f4e2d8", 0.9, "cr", 0.7);
+  // nízká zídka se sloupky a šiškami
+  s += shape("M40 112 V99 H192 V112 Z", KAMEN, 1, "h2", 0.15);
+  s += ln("M40 99 H192", 1.4);
+  s += siska(60, 112) + siska(172, 112);
+  // Florián na pilíři uprostřed zídky
+  s += `<g transform="translate(116 114) scale(.92)">${florian(pred ? "pahyly" : "gumaky", true)}</g>`;
+  // silnice v popředí
+  s += fill("M0 112 H200 V150 H0 Z", "#ebe7df");
+  s += fill("M0 112 H200 V118 H0 Z", "url(#kx6fl-st)", 1);
+  s += ln("M0 118 C60 117.4 140 117.4 200 118", 0.6, INK, ' opacity=".5"');
+  s += ln("M0 112 H40 M192 112 H200", 0.9);
+  // Vendelín přes cestu, na naší straně (vlevo vpředu)
+  s += fill("M0 138 C14 136 34 136 50 140 V150 H0 Z", "url(#kx6fl-gr)", 0.4, "w2");
+  s += `<g transform="translate(22 143) scale(.6)">${vendelin()}</g>`;
   if (pred) {
-    // stopy smyku: z cesty obloukem na krajnici k podstavci
-    s += ln("M200 104 C170 104 140 106 120 112 C108 116 100 120 96 123", 1.6, "#55514a", ' opacity=".85"');
-    s += ln("M200 110 C172 110 146 112 128 117 C116 121 108 124 104 127", 1.6, "#55514a", ' opacity=".85"');
-    // rozrytá krajnice, hlína
-    s += ln("M92 124 l-3 -2 M95 121 l-2 -3 M110 131 l3 -1 M100 130 l1 3", 0.8);
+    // stopy smyku přes silnici až k pilíři
+    s += ln("M200 140 C176 138 150 132 132 122 C126 119 122 117 118 115", 1.6, "#55514a", ' opacity=".85"');
+    s += ln("M200 132 C182 130 162 126 146 120 C140 118 136 116 132 115", 1.6, "#55514a", ' opacity=".85"');
+    // úlomky nohou na krajnici a v silnici
+    s += `<g transform="translate(92 122) rotate(-80)">` + shape("M0 0 L1.5 1.6 L3.4 -.4 L5.2 1.4 L7 0 L7.4 -16 C10 -17 11.6 -18.4 11.6 -20 H-.4 L.6 -16 Z", KAMEN, 1, "h2", 0.3) + ln("M.6 -16 H7.4 M.4 -12 H7.2", 0.5) + "</g>";
+    s += `<g transform="translate(150 128) rotate(-104)">` + shape("M0 0 H7 V-10 L5 -11.6 L3.4 -9.6 L1.6 -11.2 L0 -10 Z", KAMEN, 0.9) + "</g>";
+    s += shape("M110 126 l3 -2.6 l3 .8 l-1 2.4 Z M126 131 l2 -2 l2.4 1 l-1 1.6 Z M101 118 l2 -1.4 l1.6 1.4 Z", KAMEN, 0.6);
   }
-  // Florián v popředí
-  s += `<g transform="translate(70 140)">${florian(pred ? "pahyly" : "gumaky")}</g>`;
-  if (pred) {
-    // úlomky nohou v trávě
-    s += `<g transform="translate(110 137) rotate(-74)">` + shape("M0 0 L1.5 1.6 L3.4 -.4 L5.2 1.4 L7 0 L7.4 -16 C10 -17 11.6 -18.4 11.6 -20 H-.4 L.6 -16 Z", KAMEN, 1, "h2", 0.3) + ln("M.6 -16 H7.4 M.4 -12 H7.2", 0.5) + "</g>";
-    s += `<g transform="translate(26 139) rotate(-102)">` + shape("M0 0 H7 V-10 L5 -11.6 L3.4 -9.6 L1.6 -11.2 L0 -10 Z", KAMEN, 0.9) + "</g>";
-    s += shape("M120 141 l3 -2.6 l3 .8 l-1 2.4 Z M36 142 l2 -2 l2.4 1 l-1 1.6 Z M131 138 l2 -1.4 l1.6 1.4 Z", KAMEN, 0.6);
-  } else {
-    // pár kvítek u podstavce
-    for (const [x, y] of [[36, 136], [104, 138], [112, 134]]) s += ln(`M${x} ${y + 5} V${y}`, 0.6) + shape(kruh(x, y - 1, 1.5), "#fff6c9", 0.5, "yel", 0.7);
-  }
-  s += poklice(150, 134);
-  s += ln("M8 150 l2 -7 l2 7 M14 150 l1 -4 l2 4 M176 150 l2 -6 l2 6 M188 150 l1 -4 l2 4 M140 150 l1 -5 l2 5", 0.6);
+  s += poklice(176, 142);
+  s += ln("M60 150 l1 -4 l2 4 M188 150 l1 -4 l2 4", 0.6);
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150"><defs>${K.defs}</defs>${s}</svg>\n`;
 }
 
 // ================= Moskvič ve smyku =================
-const florianMaly = (M) => florian("cele").split("kx6fl-").join(M.P);
+const florianMaly = (M) => florian("cele", true).split("kx6fl-").join(M.P);
 function moskvic() {
   const M = kit("kx6mo-");
   const { ln, fill, shape, kruh } = M;

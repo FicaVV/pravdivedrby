@@ -187,6 +187,30 @@
       koza: { x: 118, y: 98.1, s: 0.14, hlaska: "Tady se neschovávám, tady chytám! Turnaj sice zakázali, ale trénovat se snad smí." }
     },
     6: {
+      // pomačkaný záznam VB o nehodě Moskviče; jména začerněná (js/listiny.js → ##začerněno##, nakres)
+      listina: {
+        nazev: "Záznam o dopravní nehodě",
+        typ: "zaznam",
+        pomackany: true,
+        hlavicka: ["VEŘEJNÁ BEZPEČNOST", "ZÁZNAM O DOPRAVNÍ NEHODĚ", "obvodní oddělení Rousínov"],
+        cj: "Č. j. VB-317/58",
+        datum: "Račice 13. 7. 1958",
+        odstavce: [
+          { nadpis: "Doba a místo", ruka: "13. 7. 1958, 11.40 hod., Račice, silnice u soch, nezpevněná krajnice" },
+          { nadpis: "Vozidlo", ruka: "Moskvič 402, služební, SPZ ##VY 31-07##" },
+          { nadpis: "Řidič a spolujezdci", ruka: "##xxxxxxxx xxxxxx, xxxxxxx xxxx##" },
+          { nadpis: "Příčina", ruka: "spěch ve službě, nezpevněná krajnice" },
+          { nadpis: "Poškozený", ruka: "sv. Florián, socha (pískovec)" },
+          { nadpis: "Škoda na vozidle", ruka: "levý blatník, nárazník, poklice (nenalezena)" },
+          { nadpis: "Škoda na majetku", ruka: "pravá noha sochy (odpadla)" },
+          { nadpis: "Svědci", ruka: "sv. Vendelín (stojí naproti, nevypovídal)" },
+          { nadpis: "Nákres", nakres: "<svg viewBox=\"0 0 300 130\" aria-label=\"nákres nehody\"><path d=\"M4 52 C90 48 210 48 296 52 M4 88 C90 84 210 84 296 88\"/><path d=\"M4 70 h14 M40 70 h14 M76 70 h14 M112 70 h14 M148 70 h14 M184 70 h14 M220 70 h14 M256 70 h14\" stroke-dasharray=\"2 4\"/><path d=\"M150 92 h20 v18 h-20 Z M152 88 a8 3 0 1 1 16 0\"/><path d=\"M150 10 h20 v18 h-20 Z M152 6 a8 3 0 1 1 16 0\"/><path d=\"M290 62 C250 62 210 64 186 76 C176 82 168 88 162 92\"/><path d=\"M166 82 l-4 10 l10 -3\"/><path d=\"M196 64 l12 -6 l12 3 l-4 10 l-14 3 Z\"/><text x=\"176\" y=\"118\">sv. F.</text><text x=\"176\" y=\"24\">sv. V.</text><text x=\"226\" y=\"46\">Moskvič</text><text x=\"10\" y=\"124\">krajnice nezpevněná</text><text x=\"12\" y=\"40\">← Rousínov</text></svg>" },
+          { nadpis: "Závěr", text: "Socha stála příliš blízko silnice. Věc se odkládá." }
+        ],
+        podpisy: ["Zapsal", "Velitel oddělení"],
+        razitko: ["VEŘEJNÁ", "BEZPEČNOST", "ROUSÍNOV"],
+        skvrny: [[62, 36, 16, 7]]
+      },
       koza: { x: 25.5, y: 92.5, s: 0.3, orez: [30, 95, 48.4, 134], hlaska: "Za podstavcem jsem v bezpečí. Na téhle silnici jezdí Moskviči jako splašení." }
     },
     7: {

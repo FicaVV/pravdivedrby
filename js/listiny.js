@@ -16,7 +16,10 @@
  *   ohorely:   true = ohořelý pravý horní roh,
  *   barva:     [[x %, y %, průměr %], …] kapky žluté fasádní barvy (stékají dolů),
  *   adresat:   [řádky] adresát dopisu (vlevo pod hlavičkou),
- *   vec:       řádek „Věc:“ úředního dopisu
+ *   vec:       řádek „Věc:“ úředního dopisu,
+ *   pomackany: true = papír pomačkaný a zase narovnaný (přehyby)
+ * V textu ##takhle## = začerněno fixou (text je pod černým pruhem, nečitelný).
+ * Odstavec { nadpis, nakres: "<svg …>" } vloží nákres kreslený propiskou (SVG z dat obce, ne od uživatele).
  * Odstavec může mít místo text/body i ruka: text vyplněný rukou do tiskopisu (inkoust, ~~škrt~~ funguje taky),
  * a uredni: true = poznámka úředníka (fialová tužka). Odstavec { tabulka: [[záhlaví…], [buňky…], …] } vykreslí
  * strojopisnou tabulku položek; buňka může mít ~~škrt~~ i _kurzívu_.
@@ -32,7 +35,7 @@
   "use strict";
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function md(s) { return esc(s).replace(/~~(.+?)~~/g, "<s>$1</s>").replace(/_(.+?)_/g, "<i>$1</i>"); }
+  function md(s) { return esc(s).replace(/~~(.+?)~~/g, "<s>$1</s>").replace(/_(.+?)_/g, "<i>$1</i>").replace(/##(.+?)##/g, '<span class="ls-cerne" aria-label="začerněno">$1</span>'); }
 
   // nečitelné podpisy (klikyháky tužkou), střídají se
   var PODPIS = [
@@ -159,6 +162,7 @@
         return;
       }
       var nad = o.nadpis ? "<u>" + esc(o.nadpis) + ":</u> " : "";
+      if (o.nakres) { html += '<div class="ls-nakres"><p>' + nad + "</p>" + o.nakres + "</div>"; return; }
       if (o.ruka != null) html += '<p class="ls-pole' + (o.uredni ? " ls-uredni" : "") + '">' + nad + '<span class="ls-ruka">' + md(o.ruka) + "</span></p>";
       else if (o.body) html += "<p>" + nad + "</p><ol>" + o.body.map(function (t) { return "<li>" + md(t) + "</li>"; }).join("") + "</ol>";
       else html += "<p>" + nad + md(o.text || "") + "</p>";
@@ -182,7 +186,7 @@
     if (l.ohorely) html += '<i class="ls-ohorely" aria-hidden="true"></i>';
     if (l.kopyto) html += KOPYTO;
     var d = document.createElement("article");
-    d.className = "listina ls-" + (l.typ || "protokol");
+    d.className = "listina ls-" + (l.typ || "protokol") + (l.pomackany ? " ls-pomackany" : "");
     d.setAttribute("aria-label", l.nazev || "Dobová listina");
     d.innerHTML = html;
     return d;
