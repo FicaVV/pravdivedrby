@@ -1504,7 +1504,7 @@
           '<path d="M-8.4 -9 C-8.6 -11.4 -6.6 -12 -6 -9.8 C-5.6 -11.6 -3.4 -11.4 -4 -8.8 Z" fill="#c2341e"/>' +
           '<path d="M-9 -6.6 L-11.8 -5.6 L-9 -4.6 Z" fill="#f0b800"/><path d="M-8.4 -4.2 C-9 -2.2 -7.2 -2 -7.2 -3.8 Z" fill="#c2341e"/>' +
           '<circle cx="-6.6" cy="-6.6" r=".7" fill="' + INK + '"/>' },
-      povoz: { w: 26, h: 18, rel: 0.45, zvuk: function () { SFX.vymol(); SFX.kun(); }, ozve: function () { SFX.kun(0, 0, { gain: 0.5 }); }, hlaska: "Do povozu se senem! Seno je všude, i za límcem.",
+      povoz: { w: 26, h: 18, s: 0.78, rel: 0.45, zvuk: function () { SFX.vymol(); SFX.kun(); }, ozve: function () { SFX.kun(0, 0, { gain: 0.5 }); }, hlaska: "Do povozu se senem! Seno je všude, i za límcem.",
         svg: ln(P, "M-11 2 V8 M-8 2.6 V8 M-3 2.6 V8 M0 2 V8", 1) +
           shape(P, "M-12 -1 C-12 -4.6 -3 -5.4 1 -3 C2 -2 1.6 2.6 0 3 C-4 4 -11 3.6 -12 -1 Z", "#c99a63", 1) +
           shape(P, "M-11.6 -2.6 L-14.6 -8.6 C-15.6 -10.4 -18.4 -10 -18.6 -8 L-16 -5 L-14 -1 Z", "#c99a63", 1) +
@@ -1512,7 +1512,7 @@
           ln(P, "M1 -1 H4", 1) +
           shape(P, "M4 -10 C4 -14 16 -14 16 -10 V2 H4 Z", "#fff6c9", 1.1) + '<path d="M4 -10 C4 -14 16 -14 16 -10 V2 H4 Z" fill="url(#' + P + 'yel)" opacity=".85"/>' +
           shape(P, "M3 2 H17 V4 H3 Z", "#e3c79a", 1) + shape(P, "M6.5 6 a3.4 3.4 0 1 0 6.8 0 a3.4 3.4 0 1 0 -6.8 0", "#f9f7f1", 1) + ln(P, "M9.9 2.6 V9.4 M6.5 6 H13.3", 0.6) },
-      kolo: { w: 18, h: 20, rel: 0.6, zvuk: function () { SFX.vymol(0, 0, { gain: 0.6 }); SFX.zvonekKolo(); }, ozve: function () { SFX.zvonekKolo(); }, hlaska: "Cyklista skončil v příkopu a nadává. Hlídka nezastavila.",
+      kolo: { w: 18, h: 20, s: 0.9, rel: 0.6, zvuk: function () { SFX.vymol(0, 0, { gain: 0.6 }); SFX.zvonekKolo(); }, ozve: function () { SFX.zvonekKolo(); }, hlaska: "Cyklista skončil v příkopu a nadává. Hlídka nezastavila.",
         svg: ln(P, "M-10 5 a4.2 4.2 0 1 0 8.4 0 a4.2 4.2 0 1 0 -8.4 0 M2 5 a4.2 4.2 0 1 0 8.4 0 a4.2 4.2 0 1 0 -8.4 0", 1) +
           ln(P, "M-5.8 5 L-2 -1.6 H4.6 L6.2 5 M-2 -1.6 L-0.6 5 L4.6 -1.6 M4.6 -1.6 L3.6 -5 H6.4 M-3.4 -2.6 H-0.6", 0.9) +
           shape(P, "M-2 -2.6 L0.4 -11 C1 -12 3 -12 3.4 -10.6 L1.4 -2.6 Z", "#9fc3ee", 0.9) +
@@ -1529,10 +1529,16 @@
       ln(P, "M7 -18 L7.4 -48", 1) + '<path d="M7.4 -48 L16 -46 L7.4 -42 Z" fill="#f6e2da"/>' + ln(P, "M7.4 -48 L16 -46 L7.4 -42", 0.8);
     var ZNACKA = ln(P, "M0 0 V-14", 1.2) + '<path d="M0 -26 L8 -13 H-8 Z" fill="#fffdf7"/>' + ln(P, "M0 -26 L8 -13 H-8 Z", 1.4, "", "#c2341e") +
       ln(P, "M-2 -15.5 V-19 C-2 -21 2 -21 2 -22.6 M0.4 -24 L2.2 -22.6 L0.4 -21", 0.9);
-    var strom = function (r) { return '<circle r="' + r + '" fill="#f9f7f1"/><circle r="' + r + '" fill="url(#' + P + 'scrib)" opacity=".6"/>' + ln(P, "M-" + r + " 0 a" + r + " " + r + " 0 1 0 " + 2 * r + " 0 a" + r + " " + r + " 0 1 0 -" + 2 * r + " 0", 1); };
-    var dum = '<path d="M-12 -9 H12 V9 H-12 Z" fill="#f4e2d8"/><path d="M-12 -9 H12 V9 H-12 Z" fill="url(#' + P + 'red)" opacity=".55"/>' + ln(P, "M-12 -9 H12 V9 H-12 Z M-12 -9 L-6 0 L-12 9 M12 -9 L6 0 L12 9 M-6 0 H6", 1.1);
-    // kulisy po stranách silnice (y se točí dokola)
-    var DEC = [[24, -10, strom(9)], [176, 20, dum], [30, 60, dum], [182, 95, strom(10)], [16, 128, strom(7)], [172, 160, strom(8)], [36, 180, strom(6)], [186, -40, strom(7)]];
+    // kulisy z boku (pata kresby = y 0): strom, chalupa, plot, stoh sena
+    var strom = function (r) {
+      var c = "M-" + r + " " + (-r - 6) + " a" + r + " " + r + " 0 1 0 " + 2 * r + " 0 a" + r + " " + r + " 0 1 0 -" + 2 * r + " 0";
+      return shape(P, "M-1.4 0 V-8 H1.4 V0 Z", "#c99a63", 1) + '<path d="' + c + '" fill="#f9f7f1"/><path d="' + c + '" fill="url(#' + P + 'scrib)" opacity=".6"/>' + ln(P, c, 1) + ln(P, "M-4 0 H4", 0.7);
+    };
+    var dum = shape(P, "M-12 0 V-13 H12 V0 Z", "#fbfaf6", 1.1) + '<path d="M-14 -13 L0 -24 L14 -13 Z" fill="#f4e2d8"/><path d="M-14 -13 L0 -24 L14 -13 Z" fill="url(#' + P + 'red)" opacity=".6"/>' + ln(P, "M-14 -13 L0 -24 L14 -13 Z", 1.1) +
+      shape(P, "M-9 -10 H-3 V-4 H-9 Z", "#e7eef7", 0.8) + ln(P, "M-6 -10 V-4 M-9 -7 H-3", 0.5) + shape(P, "M3 0 V-9 H8 V0 Z", "#e9dcc6", 0.8) + ln(P, "M5 -24 V-28 H8 V-21", 0.9);
+    var plot = ln(P, "M-13 -5 H13 M-13 -2 H13 M-12 0 V-8 M-6 0 V-8 M0 0 V-8 M6 0 V-8 M12 0 V-8", 0.8);
+    var stoh = '<path d="M-9 0 C-9 -12 9 -12 9 0 Z" fill="#fff6c9"/><path d="M-9 0 C-9 -12 9 -12 9 0 Z" fill="url(#' + P + 'yel)" opacity=".85"/>' + ln(P, "M-9 0 C-9 -12 9 -12 9 0 Z M0 -9 V-13", 1);
+    var DEC = [[26, 0, strom(8)], [178, 24, dum], [28, 64, dum], [180, 100, strom(9)], [22, 130, stoh], [176, 160, plot], [30, 186, strom(6)], [180, -36, strom(7)]];
     var svg = '<svg viewBox="0 0 200 150" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Silnice shora, Moskvič hlídky a překážky">' +
       defs(P, '<pattern id="' + P + 'blue" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><path d="M0 0 V3" stroke="#4f86c6" stroke-width="1.1"/></pattern>' +
         '<pattern id="' + P + 'gr" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(70)"><path d="M0 0 V3.2" stroke="#8fae6a" stroke-width="1"/></pattern>' +
@@ -1619,8 +1625,8 @@
       obs = obs.filter(function (q) {
         q.y += v * q.o.rel * dt;
         if (q.o.chodi && q.y > 10) q.x += Math.sign(q.cil - q.x) * Math.min(Math.abs(q.cil - q.x), 18 * dt);
-        q.el.setAttribute("transform", "translate(" + f1(q.x) + " " + f1(q.y) + ") scale(" + OBS + ")");
-        if (!q.hit && !konec && Math.abs(q.x - carX) < q.o.w * OBS / 2 + 7 && Math.abs(q.y - CY) < q.o.h * OBS / 2 + 15) {
+        q.el.setAttribute("transform", "translate(" + f1(q.x) + " " + f1(q.y) + ") scale(" + OBS * (q.o.s || 1) + ")");
+        if (!q.hit && !konec && Math.abs(q.x - carX) < q.o.w * OBS * (q.o.s || 1) / 2 + 7 && Math.abs(q.y - CY) < q.o.h * OBS * (q.o.s || 1) / 2 + 15) {
           q.hit = true; naraz++; slow = 0.9; q.el.style.opacity = ".45";
           q.o.zvuk(); vibrate(60); g.bump(); g.say(q.o.hlaska);
         }
