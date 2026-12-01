@@ -1489,7 +1489,12 @@
       '<circle cx="-5" cy="-16" r="1.5" fill="#fff6c9"/><circle cx="5" cy="-16" r="1.5" fill="#fff6c9"/>' +
       '<path d="M-6 17 h3 M3 17 h3" stroke="#c2341e" stroke-width="1.4"/>' +
       '<circle class="mq-zare" cy="1.5" r="9" fill="#4f86c6" opacity="0"/>' +
-      '<circle class="mq-majak" cy="1.5" r="2.4" fill="#cfe0f2" stroke="' + INK + '" stroke-width=".8"/>';
+      '<circle class="mq-majak" cy="1.5" r="2.4" fill="#cfe0f2" stroke="' + INK + '" stroke-width=".8"/>' +
+      // poškození po nárazech (1. promáčklý blatník, 2. prasklé sklo, 3. utržený nárazník a rozbité světlo, 4. pomačkaný bok)
+      '<g class="mq-p" style="display:none">' + shape(P, "M-8.4 -12.6 L-5.6 -10.4 L-7 -8.6 L-8.4 -9 Z", "#cfd5dc", 0.7) + ln(P, "M-7.6 -11.6 L-6 -10.2", 0.5) + '</g>' +
+      '<g class="mq-p" style="display:none">' + ln(P, "M-4.6 -7.4 L-1 -4.4 L2.6 -7.6 M-1 -4.4 L0.4 0 M-1 -4.4 L-4.4 -2.6", 0.6) + '</g>' +
+      '<g class="mq-p" style="display:none"><circle cx="5" cy="-16" r="1.6" fill="' + INK + '"/>' + ln(P, "M3 17.4 L6.4 20 M6.4 20 L8.6 19", 1.1, "", "#c2341e") + '</g>' +
+      '<g class="mq-p" style="display:none">' + ln(P, "M8.4 -4 L6.6 -1 L8.6 2 L6.8 5 L8.4 8", 0.8) + ln(P, "M-8.4 4 L-6.8 6.6 L-8.4 9", 0.8) + '</g>';
     // překážky: kreslí se kolem (0, 0); w, h = rozměr pro srážku; rel = rychlost vůči silnici (povoz a kolo jedou s námi)
     var OB = {
       // překážky z boku (auto je shora): ať se na první pohled pozná, co je co
@@ -1535,7 +1540,7 @@
     // kulisy z boku (pata kresby = y 0): strom, chalupa, plot, stoh sena
     var strom = function (r) {
       var c = "M-" + r + " " + (-r - 6) + " a" + r + " " + r + " 0 1 0 " + 2 * r + " 0 a" + r + " " + r + " 0 1 0 -" + 2 * r + " 0";
-      return shape(P, "M-1.4 0 V-8 H1.4 V0 Z", "#c99a63", 1) + '<path d="' + c + '" fill="#f9f7f1"/><path d="' + c + '" fill="url(#' + P + 'scrib)" opacity=".6"/>' + ln(P, c, 1) + ln(P, "M-4 0 H4", 0.7);
+      return shape(P, "M-1.4 0 V-8 H1.4 V0 Z", "#c99a63", 1) + '<path d="' + c + '" fill="#e2eed3"/><path d="' + c + '" fill="url(#' + P + 'gscrib)" opacity=".8"/>' + ln(P, c, 1) + ln(P, "M-4 0 H4", 0.7);
     };
     var dum = shape(P, "M-12 0 V-13 H12 V0 Z", "#fbfaf6", 1.1) + '<path d="M-14 -13 L0 -24 L14 -13 Z" fill="#f4e2d8"/><path d="M-14 -13 L0 -24 L14 -13 Z" fill="url(#' + P + 'red)" opacity=".6"/>' + ln(P, "M-14 -13 L0 -24 L14 -13 Z", 1.1) +
       shape(P, "M-9 -10 H-3 V-4 H-9 Z", "#e7eef7", 0.8) + ln(P, "M-6 -10 V-4 M-9 -7 H-3", 0.5) + shape(P, "M3 0 V-9 H8 V0 Z", "#e9dcc6", 0.8) + ln(P, "M5 -24 V-28 H8 V-21", 0.9);
@@ -1546,6 +1551,7 @@
       defs(P, '<pattern id="' + P + 'blue" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(25)"><path d="M0 0 V3" stroke="#4f86c6" stroke-width="1.1"/></pattern>' +
         '<pattern id="' + P + 'gr" width="3.2" height="3.2" patternUnits="userSpaceOnUse" patternTransform="rotate(70)"><path d="M0 0 V3.2" stroke="#8fae6a" stroke-width="1"/></pattern>' +
         '<pattern id="' + P + 'st" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M2 2 h.1 M7 5 h.1 M4 8.5 h.1" stroke="#8b857a" stroke-width=".9" stroke-linecap="round"/></pattern>' +
+        '<pattern id="' + P + 'gscrib" width="8" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><path d="M0 4 L2 0 L4 4 L6 0 L8 4" fill="none" stroke="#5f8f3e" stroke-width=".8"/></pattern>' +
         '<pattern id="' + P + 'scrib" width="8" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(20)"><path d="M0 4 L2 0 L4 4 L6 0 L8 4" fill="none" stroke="#4a4640" stroke-width=".8"/></pattern>') +
       '<rect width="200" height="150" fill="#f7f4ec"/><rect width="200" height="150" fill="url(#' + P + 'gr)" opacity=".35"/>' +
       '<path d="M56 0 H144 V150 H56 Z" fill="#efe7d6"/>' +
@@ -1555,8 +1561,11 @@
       '<g class="mq-znacka" transform="translate(154 -40)">' + ZNACKA + '</g>' +
       '<g class="mq-socha" transform="translate(170 -60)">' + SOCHA + '</g>' +
       '<g class="mq-ob"></g>' +
+      '<g class="mq-prach"></g>' +
       '<g class="mq-auto" transform="translate(100 ' + CY + ')"><g class="mq-auto-in">' + CAR + '</g></g>' +
-      '<g class="mq-kusy"></g>' +
+      '<g class="mq-kusy"></g><g class="mq-cast"></g>' +
+      '<g class="mq-bublina" style="display:none"><path class="mq-bub-r" fill="#fffdf7" stroke="' + INK + '" stroke-width=".9"/>' +
+        '<text class="mq-bub-t" text-anchor="middle" font-size="6.4" font-weight="700" fill="' + INK + '"></text></g>' +
       '<g class="mq-sipky" opacity=".45">' + ln(P, "M22 128 L12 136 L22 144", 2.2) + ln(P, "M178 128 L188 136 L178 144", 2.2) + '</g>' +
       '</svg>';
     var g = shell(b, hotovo, { svg: svg, tip: "Ťukni a jeď! Vlevo a vpravo měníš pruh.", tipTop: true, label: "Jízda Moskvičem" });
@@ -1568,6 +1577,46 @@
     var fb = g.box.querySelector(".feedback");
     var lane = 1, carX = LANES[1], t = 0, last = 0, run = false, konec = false, spawnT = 0.6, off = 0, slow = 0;
     var obs = [], minuto = 0, naraz = 0, rnd = Math.random, znackaY = -40, sochaY = -60, typI = 0;
+    var prachG = s.querySelector(".mq-prach"), castG = s.querySelector(".mq-cast"), skody = s.querySelectorAll(".mq-p");
+    var bub = s.querySelector(".mq-bublina"), bubR = s.querySelector(".mq-bub-r"), bubT = s.querySelector(".mq-bub-t");
+    var parts = [], prachT = 0, kourT = 0, bubDo = 0, rečT = 6;
+    // částice: prach od kol, kouř z kapoty a to, co odletí při nárazu (peří, seno, bláto, kamínky)
+    var CAST = {
+      prach: function () { return '<circle r="' + f1(1.4 + rnd() * 1.8) + '" fill="#dccfb4"/>'; },
+      kour: function () { return '<circle r="' + f1(1.6 + rnd() * 1.6) + '" fill="#8b857a"/>'; },
+      vymol: function () { return '<path d="M-1.2 -1 L1.4 -1.2 L1 1.2 L-1.4 .8 Z" fill="#8b857a" stroke="' + INK + '" stroke-width=".4"/>'; },
+      kolac: function () { return '<path d="M-1.6 0 C-1.6 -1.8 1.8 -1.6 1.6 0 C1.4 1.6 -1.4 1.8 -1.6 0 Z" fill="#8a6a44"/>'; },
+      slepice: function () { return '<path d="M0 -2.8 C1.7 -1 1.7 1 0 2.8 C-1.7 1 -1.7 -1 0 -2.8 Z M0 -2.8 V3.6" fill="#fffdf7" stroke="' + INK + '" stroke-width=".4"/>'; },
+      povoz: function () { return '<path d="M-2.6 0 H2.6" stroke="#e0b23a" stroke-width="1.1" stroke-linecap="round"/>'; },
+      kolo: function () { return '<path d="M-2.2 0 H2.2" stroke="#55514a" stroke-width=".9" stroke-linecap="round"/>'; }
+    };
+    function cast(druh, x, y, vx, vy, zivot, kam) {
+      var el = document.createElementNS("http://www.w3.org/2000/svg", "g");
+      el.innerHTML = CAST[druh](); (kam || castG).appendChild(el);
+      parts.push({ el: el, x: x, y: y, vx: vx, vy: vy, t: zivot, max: zivot, r: rnd() * 360, vr: (rnd() - 0.5) * 400, sx: druh === "prach" || druh === "kour" });
+    }
+    function vybuch(druh, x, y) {
+      for (var k = 0; k < 10; k++) { var a = rnd() * Math.PI * 2, sp = 25 + rnd() * 45; cast(druh, x, y, Math.cos(a) * sp, Math.sin(a) * sp - 20, 0.7 + rnd() * 0.5); }
+    }
+    // hlášky posádky v bublině nad autem
+    var RECI = {
+      vymol: ["Kdo tu dal ten výmol?!", "Au, moje záda!", "To se do hlášení nepíše."],
+      kolac: ["Fuj, smrdí to až sem!", "To umyješ ty, soudruhu.", "Typické JZD."],
+      slepice: ["Kokodák! Tedy… pardon.", "Slepice bez propustky!", "Peří mám i v nose."],
+      povoz: ["Seno mám i v čepici!", "Kočí, uhni!", "Koně do muzea!"],
+      kolo: ["Ať jde pěšky!", "Nemá zvonek?", "Cyklista nepřítel!"],
+      jizda: ["Rychleji, stadion čeká!", "Šlápni na to!", "Soudruhu, pozor!", "Hymna hraje pořád!", "Tady je to samá díra."]
+    };
+    // bublina je POD autem (za ním už nic nejede), ať nezakrývá překážky před autem
+    var bubW = 0;
+    function rekni(t) {
+      bubT.textContent = t;
+      var w = bubW = t.length * 3.15 + 10;
+      bubR.setAttribute("d", "M" + f1(-w / 2) + " 1 H-3 L0 -3 L3 1 H" + f1(w / 2) + " V12 H" + f1(-w / 2) + " Z");
+      bubT.setAttribute("y", "9");
+      bub.style.display = ""; bubDo = 1.6;
+    }
+    function nahodne(a) { return a[Math.floor(rnd() * a.length)]; }
     function text() {
       var m = minuto + " " + (minuto === 1 ? "překážku" : minuto > 1 && minuto < 5 ? "překážky" : "překážek");
       var n = naraz ? naraz + "×" : "ani jednou";
@@ -1620,6 +1669,21 @@
         auto.setAttribute("transform", "translate(" + f1(carX) + " " + CY + ") rotate(" + f1(dx * 0.6) + ")");
         autoIn.setAttribute("transform", slow > 0 ? "translate(" + f1(Math.sin(now / 25) * 1.2) + " 0)" : "");
       }
+      // prach od zadních kol, kouř z kapoty po čtvrtém nárazu
+      prachT -= dt; kourT -= dt;
+      if (!konec && prachT <= 0) { prachT = 0.07; cast("prach", carX + (rnd() < 0.5 ? -6 : 6), CY + 16, (rnd() - 0.5) * 10, v * 0.25, 0.5, prachG); }
+      if (!konec && naraz >= 4 && kourT <= 0) { kourT = 0.12; cast("kour", carX + (rnd() - 0.5) * 6, CY - 14, (rnd() - 0.5) * 8, -12, 0.7, castG); }
+      parts = parts.filter(function (c) {
+        c.t -= dt; if (c.t <= 0) { c.el.remove(); return false; }
+        c.x += c.vx * dt; c.y += (c.vy + v) * dt; c.r += c.vr * dt;
+        var k = c.t / c.max;
+        c.el.setAttribute("transform", "translate(" + f1(c.x) + " " + f1(c.y) + ") rotate(" + f1(c.r) + ")" + (c.sx ? " scale(" + f1(1.8 - k) + ")" : ""));
+        c.el.setAttribute("opacity", f1(c.sx ? k * 0.7 : Math.min(1, k * 2)));
+        return true;
+      });
+      // bublina jede s autem; občas něco prohodí i bez nárazu
+      if (bubDo > 0) { bubDo -= dt; bub.setAttribute("transform", "translate(" + f1(Math.max(bubW / 2 + 2, Math.min(198 - bubW / 2, carX))) + " " + (CY + 18) + ")"); if (bubDo <= 0) bub.style.display = "none"; }
+      if (!konec) { rečT -= dt; if (rečT <= 0) { rečT = 5 + rnd() * 4; if (bubDo <= 0) rekni(nahodne(RECI.jizda)); } }
       // překážky
       if (!konec && t < T - 2.5) {
         spawnT -= dt;
@@ -1632,6 +1696,8 @@
         if (!q.hit && !konec && Math.abs(q.x - carX) < q.o.w * OBS * (q.o.s || 1) / 2 + 7 && Math.abs(q.y - CY) < q.o.h * OBS * (q.o.s || 1) / 2 + 15) {
           q.hit = true; naraz++; slow = 0.9; q.el.style.opacity = ".45";
           q.o.zvuk(); vibrate(60); g.bump(); g.say(q.o.hlaska);
+          vybuch(q.typ, q.x, q.y); rekni(nahodne(RECI[q.typ])); rečT = 4 + rnd() * 3;
+          if (skody[naraz - 1]) skody[naraz - 1].style.display = "";
         }
         if (q.y > 175) { if (!q.hit) minuto++; q.el.remove(); return false; }
         return true;
@@ -1646,6 +1712,7 @@
     function smyk() {
       Array.prototype.forEach.call(decs, function (d, k) { if (DEC[k][0] > 150 && DEC[k][1] > -10 && DEC[k][1] < 120) d.style.display = "none"; });
       g.hideTip(); g.say("Zatáčka u soch! Brzdy nepomohly…");
+      bub.style.display = "none"; bubDo = 0;
       SFX.smyk();
       var x0 = carX, t0 = performance.now(), D = 1300, y1 = sochaY;
       (function krok(n) {
@@ -1661,6 +1728,13 @@
       motorStop();
       crashScene();
       g.say("Bum! Svatý Florián přišel o nohu.");
+      vybuch("vymol", 168, 66); vybuch("vymol", 160, 72);
+      bubT.textContent = "Tohle půjde za Floriánem…"; bubR.setAttribute("d", "M-44 -16 H44 V-4 H4 L0 1 L-1 -4 H-44 Z"); bubT.setAttribute("y", "-7.8");
+      bub.setAttribute("transform", "translate(110 66)"); bub.style.display = "";
+      (function dobeh() { var n = performance.now(), l = n; (function f(m) { var dt = (m - l) / 1000; l = m;
+        parts = parts.filter(function (c) { c.t -= dt; if (c.t <= 0) { c.el.remove(); return false; } c.x += c.vx * dt; c.y += c.vy * dt; c.r += c.vr * dt;
+          c.el.setAttribute("transform", "translate(" + f1(c.x) + " " + f1(c.y) + ") rotate(" + f1(c.r) + ")"); c.el.setAttribute("opacity", f1(Math.min(1, c.t / c.max * 2))); return true; });
+        if (parts.length && g.box.isConnected) requestAnimationFrame(f); })(n); })();
       text();
       setTimeout(function () { g.finish(); }, 1400);
     }

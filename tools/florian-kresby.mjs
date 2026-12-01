@@ -2,7 +2,7 @@
 // Spuštění: node tools/florian-kresby.mjs
 //  - img/racice/6-florian-pred.svg  před hrou: Florián bez nohou, úlomky v trávě, stopy smyku
 //  - img/racice/6-florian.svg       po hře: Florián v gumácích
-//  - img/racice/6-moskvic.svg       předěl: Moskvič 402 ve smyku
+//  - img/racice/6-predel-moskvic.svg  malý předěl: Moskvič hlídky s majákem (funkce moskvic() kreslí starší velký obrázek, nepoužívá se)
 // Florián stojí na pilíři v zídce před domem, Vendelín (přes cestu) v kresbě není.
 import { writeFileSync } from "node:fs";
 const R = (p) => new URL("../" + p, import.meta.url);
@@ -257,7 +257,36 @@ function moskvic() {
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 150"><defs>${M.defs}</defs>${s}</svg>\n`;
 }
 
-for (const [f, s] of [["img/racice/6-florian-pred.svg", socha(true)], ["img/racice/6-florian.svg", socha(false)], ["img/racice/6-moskvic.svg", moskvic()]]) {
+
+// ================= malý předěl: Moskvič hlídky z boku (jako gumák) =================
+function predelMoskvic() {
+  const M = kit("kx6pm-");
+  const { ln, fill, shape, kruh } = M;
+  let s = "";
+  // prach a čáry rychlosti za autem
+  const mrak = (x, y, r) => shape(`M${x - r} ${y} C${x - r * 1.2} ${y - r} ${x - r * .2} ${y - r * 1.5} ${x + r * .3} ${y - r * .8} C${x + r * 1.2} ${y - r * 1.4} ${x + r * 1.7} ${y - r * .2} ${x + r} ${y + r * .2} C${x + r * .6} ${y + r * .8} ${x - r * .8} ${y + r * .7} ${x - r} ${y} Z`, "#fbfaf6", 0.8, "scrib", 0.3);
+  s += mrak(14, 72, 6) + mrak(24, 78, 5);
+  s += ln("M4 46 H18 M2 56 H14 M6 36 H16", 1, INK, ' opacity=".55"');
+  s += `<g transform="translate(-42 -62) scale(.95)">`;
+  const body = "M58 120 C58 112 66 106 78 105 C86 92 96 86 114 86 H134 C148 86 156 94 162 104 C176 105 186 110 187 120 C187 125 184 127 180 127 H62 C58 127 58 124 58 120 Z";
+  // maják na střeše
+  s += shape("M119 86 C119 80 129 80 129 86 Z", "#9fc3ee", 1, "cb", 0.8);
+  s += ln("M116 78 L113 75 M124 76 V72 M132 78 L135 75", 0.9, "#4f86c6");
+  s += shape(body, "#f9f7f1", 1.3, "cb", 0.7);
+  s += shape("M86 105 C91 96 98 92 112 92 V105 Z M118 92 H133 C142 92 149 97 154 105 H118 Z", "#e7eef7", 1, "h1", 0.6);
+  s += fill("M100 105 C100 100 108 100 108 105 Z M138 105 C138 100 146 100 146 105 Z", "#55514a", 0.85);
+  s += ln("M98.6 100.4 H109.4 M136.6 100.4 H147.4", 0.8);
+  s += ln("M62 115 H184 M115 105 V126", 0.7) + ln("M104 111 h5 M128 111 h5", 1);
+  s += shape("M181 110 C185 110 187 113 186 116 L181 116 Z", "#fff6c9", 0.8, "yel", 0.6);
+  s += shape("M58.6 112 L62 112 L62 117 L58.4 117 Z", "#f6e2da", 0.8, "cr", 0.7);
+  s += ln("M56 124 H66 M178 124 H190", 1.8);
+  for (const x of [80, 164]) s += shape(kruh(x, 127, 9), "#55514a", 1.2) + shape(kruh(x, 127, 4), "#e3e6ea", 0.8);
+  s += "</g>";
+  s += ln("M8 86 C40 84 100 84 134 86", 1);
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 140 90" role="img" aria-label="Moskvič 402 hlídky s majákem na střeše"><defs>${M.defs}</defs>${s}</svg>\n`;
+}
+
+for (const [f, s] of [["img/racice/6-florian-pred.svg", socha(true)], ["img/racice/6-florian.svg", socha(false)], ["img/racice/6-predel-moskvic.svg", predelMoskvic()]]) {
   writeFileSync(R(f), s);
   console.log(f, s.length, "B");
 }
