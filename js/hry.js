@@ -1564,8 +1564,6 @@
       '<g class="mq-prach"></g>' +
       '<g class="mq-auto" transform="translate(100 ' + CY + ')"><g class="mq-auto-in">' + CAR + '</g></g>' +
       '<g class="mq-kusy"></g><g class="mq-cast"></g>' +
-      '<g class="mq-bublina" style="display:none"><path class="mq-bub-r" fill="#fffdf7" stroke="' + INK + '" stroke-width=".9"/>' +
-        '<text class="mq-bub-t" text-anchor="middle" font-size="6.4" font-weight="700" fill="' + INK + '"></text></g>' +
       '<g class="mq-sipky" opacity=".45">' + ln(P, "M22 128 L12 136 L22 144", 2.2) + ln(P, "M178 128 L188 136 L178 144", 2.2) + '</g>' +
       '</svg>';
     var g = shell(b, hotovo, { svg: svg, tip: "Ťukni a jeď! Vlevo a vpravo měníš pruh.", tipTop: true, label: "Jízda Moskvičem" });
@@ -1578,8 +1576,7 @@
     var lane = 1, carX = LANES[1], t = 0, last = 0, run = false, konec = false, spawnT = 0.6, off = 0, slow = 0;
     var obs = [], minuto = 0, naraz = 0, rnd = Math.random, znackaY = -40, sochaY = -60, typI = 0;
     var prachG = s.querySelector(".mq-prach"), castG = s.querySelector(".mq-cast"), skody = s.querySelectorAll(".mq-p");
-    var bub = s.querySelector(".mq-bublina"), bubR = s.querySelector(".mq-bub-r"), bubT = s.querySelector(".mq-bub-t");
-    var parts = [], prachT = 0, kourT = 0, bubDo = 0, rečT = 6;
+    var parts = [], prachT = 0, kourT = 0, rečT = 7;
     // částice: prach od kol, kouř z kapoty a to, co odletí při nárazu (peří, seno, bláto, kamínky)
     var CAST = {
       prach: function () { return '<circle r="' + f1(1.4 + rnd() * 1.8) + '" fill="#dccfb4"/>'; },
@@ -1598,24 +1595,46 @@
     function vybuch(druh, x, y) {
       for (var k = 0; k < 10; k++) { var a = rnd() * Math.PI * 2, sp = 25 + rnd() * 45; cast(druh, x, y, Math.cos(a) * sp, Math.sin(a) * sp - 20, 0.7 + rnd() * 0.5); }
     }
-    // hlášky posádky v bublině nad autem
-    var RECI = {
-      vymol: ["Kdo tu dal ten výmol?!", "Au, moje záda!", "To se do hlášení nepíše."],
-      kolac: ["Fuj, smrdí to až sem!", "To umyješ ty, soudruhu.", "Typické JZD."],
-      slepice: ["Kokodák! Tedy… pardon.", "Slepice bez propustky!", "Peří mám i v nose."],
-      povoz: ["Seno mám i v čepici!", "Kočí, uhni!", "Koně do muzea!"],
-      kolo: ["Ať jde pěšky!", "Nemá zvonek?", "Cyklista nepřítel!"],
-      jizda: ["Rychleji, stadion čeká!", "Šlápni na to!", "Soudruhu, pozor!", "Hymna hraje pořád!", "Tady je to samá díra."]
-    };
-    // bublina je POD autem (za ním už nic nejede), ať nezakrývá překážky před autem
-    var bubW = 0;
-    function rekni(t) {
-      bubT.textContent = t;
-      var w = bubW = t.length * 3.15 + 10;
-      bubR.setAttribute("d", "M" + f1(-w / 2) + " 1 H-3 L0 -3 L3 1 H" + f1(w / 2) + " V12 H" + f1(-w / 2) + " Z");
-      bubT.setAttribute("y", "9");
-      bub.style.display = ""; bubDo = 1.6;
+    // hlášky posádky nahlas: nahrávky z tools/namluvit.mjs (b.hra.hlasky, „Velitel:“ / „Řidič:“),
+    // bez nahrávky hlas telefonu; nic se nevypisuje
+    var HL = (b.hra && b.hra.hlasky) || {};
+    var AUD = (window.PD_AUDIO && window.PD_AUDIO.files) || {};
+    function hlKey(t) {
+      var x = String(t).replace(/\s+/g, " ").trim(), h = 0x811c9dc5;
+      for (var i = 0; i < x.length; i++) { h ^= x.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+      return ("0000000" + h.toString(16)).slice(-8);
     }
+    (function () { Object.keys(HL).forEach(function (k) { [].concat.apply([], [].concat(HL[k])).forEach(function (t) { var f = AUD[hlKey(t)]; if (f) loadSample(f); }); }); })();
+    var mluvi = null, mluviDo = 0, mluvGen = 0;
+    function ticho() {
+      mluvGen++;
+      if (mluvi && mluvi.stop) mluvi.stop();
+      try { if (window.speechSynthesis) speechSynthesis.cancel(); } catch (e) {}
+      mluvi = null; mluviDo = 0;
+    }
+    // řekne řádek (nebo dvojici řádků jako rozhovor); přeruší, co zrovna zní
+    function rekni(radky) {
+      ticho();
+      var gen = mluvGen, list = [].concat(radky);
+      (function dalsi(k) {
+        if (gen !== mluvGen || k >= list.length || !g.box.isConnected) { if (gen === mluvGen) mluviDo = 0; return; }
+        var t = list[k], f = AUD[hlKey(t)], cist = t.replace(/^(Řidič|Velitel):\s*/i, "");
+        var pak = function () { if (gen === mluvGen) setTimeout(function () { dalsi(k + 1); }, 250); };
+        mluviDo = performance.now() + 6000;
+        var sm = f && sample(f, { gain: 1 });
+        if (sm) { mluvi = sm; sm.src.onended = pak; return; }
+        if (window.speechSynthesis && window.SpeechSynthesisUtterance) {
+          try {
+            var u = new SpeechSynthesisUtterance(cist); u.lang = "cs-CZ"; u.rate = 1.15;
+            u.pitch = /^Řidič/i.test(t) ? 1.25 : 0.8; u.onend = pak; u.onerror = pak;
+            speechSynthesis.speak(u); return;
+          } catch (e) {}
+        }
+        mluviDo = 0;
+      })(0);
+    }
+    function mluviPrave() { return mluviDo > performance.now(); }
+    var reciI = 0;
     function nahodne(a) { return a[Math.floor(rnd() * a.length)]; }
     function text() {
       var m = minuto + " " + (minuto === 1 ? "překážku" : minuto > 1 && minuto < 5 ? "překážky" : "překážek");
@@ -1681,9 +1700,8 @@
         c.el.setAttribute("opacity", f1(c.sx ? k * 0.7 : Math.min(1, k * 2)));
         return true;
       });
-      // bublina jede s autem; občas něco prohodí i bez nárazu
-      if (bubDo > 0) { bubDo -= dt; bub.setAttribute("transform", "translate(" + f1(Math.max(bubW / 2 + 2, Math.min(198 - bubW / 2, carX))) + " " + (CY + 18) + ")"); if (bubDo <= 0) bub.style.display = "none"; }
-      if (!konec) { rečT -= dt; if (rečT <= 0) { rečT = 5 + rnd() * 4; if (bubDo <= 0) rekni(nahodne(RECI.jizda)); } }
+      // posádka si občas něco řekne i bez nárazu (rozhovory po pořadí)
+      if (!konec && t < T - 4) { rečT -= dt; if (rečT <= 0) { rečT = 6 + rnd() * 3; if (!mluviPrave() && HL.jizda && HL.jizda.length) rekni(HL.jizda[reciI++ % HL.jizda.length]); } }
       // překážky
       if (!konec && t < T - 2.5) {
         spawnT -= dt;
@@ -1696,7 +1714,7 @@
         if (!q.hit && !konec && Math.abs(q.x - carX) < q.o.w * OBS * (q.o.s || 1) / 2 + 7 && Math.abs(q.y - CY) < q.o.h * OBS * (q.o.s || 1) / 2 + 15) {
           q.hit = true; naraz++; slow = 0.9; q.el.style.opacity = ".45";
           q.o.zvuk(); vibrate(60); g.bump(); g.say(q.o.hlaska);
-          vybuch(q.typ, q.x, q.y); rekni(nahodne(RECI[q.typ])); rečT = 4 + rnd() * 3;
+          vybuch(q.typ, q.x, q.y); if (HL[q.typ] && rnd() < 0.8) rekni(nahodne(HL[q.typ])); rečT = Math.max(rečT, 5 + rnd() * 3);
           if (skody[naraz - 1]) skody[naraz - 1].style.display = "";
         }
         if (q.y > 175) { if (!q.hit) minuto++; q.el.remove(); return false; }
@@ -1712,7 +1730,7 @@
     function smyk() {
       Array.prototype.forEach.call(decs, function (d, k) { if (DEC[k][0] > 150 && DEC[k][1] > -10 && DEC[k][1] < 120) d.style.display = "none"; });
       g.hideTip(); g.say("Zatáčka u soch! Brzdy nepomohly…");
-      bub.style.display = "none"; bubDo = 0;
+      ticho();
       SFX.smyk();
       var x0 = carX, t0 = performance.now(), D = 1300, y1 = sochaY;
       (function krok(n) {
@@ -1729,8 +1747,7 @@
       crashScene();
       g.say("Bum! Svatý Florián přišel o nohu.");
       vybuch("vymol", 168, 66); vybuch("vymol", 160, 72);
-      bubT.textContent = "Tohle půjde za Floriánem…"; bubR.setAttribute("d", "M-44 -16 H44 V-4 H4 L0 1 L-1 -4 H-44 Z"); bubT.setAttribute("y", "-7.8");
-      bub.setAttribute("transform", "translate(110 66)"); bub.style.display = "";
+      if (HL.konec) setTimeout(function () { if (g.box.isConnected) rekni(nahodne(HL.konec)); }, 900);
       (function dobeh() { var n = performance.now(), l = n; (function f(m) { var dt = (m - l) / 1000; l = m;
         parts = parts.filter(function (c) { c.t -= dt; if (c.t <= 0) { c.el.remove(); return false; } c.x += c.vx * dt; c.y += c.vy * dt; c.r += c.vr * dt;
           c.el.setAttribute("transform", "translate(" + f1(c.x) + " " + f1(c.y) + ") rotate(" + f1(c.r) + ")"); c.el.setAttribute("opacity", f1(Math.min(1, c.t / c.max * 2))); return true; });
@@ -1750,7 +1767,7 @@
       motor = { rate: function (r) { o.frequency.setTargetAtTime(40 * r, c.currentTime, 0.15); },
         stop: function () { gn.gain.setTargetAtTime(0, c.currentTime, 0.1); o.stop(c.currentTime + 0.5); } };
     }
-    function motorStop() { if (motor) { motor.stop(); motor = null; } if (sirena) { sirena.stop(); sirena = null; } clearInterval(blik); }
+    function motorStop() { if (!g.box.isConnected) ticho(); if (motor) { motor.stop(); motor = null; } if (sirena) { sirena.stop(); sirena = null; } clearInterval(blik); }
     // maják bliká, siréna houká (nahrávka ve smyčce, jinak dvoutónové „hú-há“ z oscilátoru)
     var sirena = null, blik = null, zare = s.querySelector(".mq-zare"), majak = s.querySelector(".mq-majak");
     function sirenaStart() {
@@ -1768,6 +1785,7 @@
     function start() {
       if (run) return; run = true; g.hideTip(); ac();
       SFX.klakson(); motorStart(); sirenaStart();
+      if (HL.start) setTimeout(function () { if (!konec) rekni(nahodne(HL.start)); }, 900);
       last = performance.now(); requestAnimationFrame(frame);
     }
     function doleva() { if (!konec && lane > 0) { lane--; SFX.wipe(); } }

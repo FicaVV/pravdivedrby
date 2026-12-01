@@ -200,7 +200,24 @@ window.PD_OBCE.push({
         typ: "moskvic",
         nadpis: "Ujeď s Moskvičem",
         zadani: "Hlídka spěchá na stadion a Moskvič pořád zrychluje. Ťukáním vlevo a vpravo měň pruh a vyhýbej se výmolům, slepicím a všemu, co se na silnici válí.",
-        hotovo: "Hlídka objela {minuto} a {naraz} to drclo. Zatáčku u soch ale nevybral nikdo."
+        hotovo: "Hlídka objela {minuto} a {naraz} to drclo. Zatáčku u soch ale nevybral nikdo.",
+        // posádka mluví nahlas (namluví tools/namluvit.mjs dvěma hlasy podle „Velitel:“ / „Řidič:“)
+        hlasky: {
+          start: ["Velitel: Jedeme! Na stadion, a fofrem."],
+          jizda: [
+            ["Velitel: Rychleji, stadion čeká!", "Řidič: Vždyť jedu, co to dá!"],
+            ["Řidič: Soudruhu, kudy na ten stadion?", "Velitel: Pořád rovně, a šlápni na to!"],
+            ["Velitel: Pořád tam hrají tu hymnu?", "Řidič: Slyším ji až sem."],
+            ["Řidič: Tady je to samá díra.", "Velitel: Tak je objížděj!"],
+            ["Velitel: Pusť pořádně tu houkačku!", "Řidič: Houká, co může."]
+          ],
+          vymol: ["Velitel: Kdo tu nechal ten výmol?!", "Řidič: Au, moje záda!", "Velitel: Tohle se do hlášení nepíše."],
+          kolac: ["Velitel: Fuj, to smrdí až sem!", "Velitel: To umyješ ty, soudruhu.", "Řidič: Typické družstvo."],
+          slepice: ["Řidič: Slepice bez propustky!", "Velitel: Peří mám i v nose.", "Řidič: Tak ta bude k obědu."],
+          povoz: ["Velitel: Seno mám i v čepici!", "Řidič: Kočí, uhni!", "Velitel: Koně patří do muzea!"],
+          kolo: ["Velitel: Ať jde pěšky!", "Řidič: To nemá zvonek?", "Velitel: Cyklista, nepřítel silnice!"],
+          konec: ["Velitel: Nic jsme neviděli. Jedeme dál!"]
+        }
       }
     },
     {
