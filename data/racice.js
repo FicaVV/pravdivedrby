@@ -195,10 +195,10 @@ window.PD_OBCE.push({
         "Patron hasičů to ten týden opravdu neměl lehké. Opravy jeho pravé nohy se ochotně ujala amatérská keramička z Pístovic. Po několika pokusech ale poznala, že to vymodelovat nedokáže. Nová noha nikdy nevypadala jako ta původní. Aby si zachránila řemeslnou pověst, tajně mu urazila i druhou nohu. Beznohého Floriána pak obula do odlitků z gumáků svého muže. Florián je tak jediný svatý v gumácích široko daleko."
       ],
       hra: {
-        typ: "gumaky",
-        nadpis: "Slep Floriánovi gumák",
-        zadani: "Keramička odlila Floriánovi novou nohu z manželovy vysoké holínky. Jenže forma praskla a odlitek se rozsypal na kusy. Slep ho: přetahuj kusy prstem na obrys boty. Každý kus zapadne jen na své místo.",
-        hotovo: "Sedí jako ulitý. A na rozdíl od kamene se gumák při dalším smyku neurazí."
+        typ: "moskvic",
+        nadpis: "Ujeď s Moskvičem",
+        zadani: "Hlídka spěchá na stadion a Moskvič pořád zrychluje. Ťukáním vlevo a vpravo měň pruh a vyhýbej se výmolům, slepicím a všemu, co se na silnici válí.",
+        hotovo: "Hlídka objela {minuto} a {naraz} to drclo. Zatáčku u soch ale nevybral nikdo."
       }
     },
     {
