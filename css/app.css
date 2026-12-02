@@ -850,6 +850,13 @@ button.compass { font: inherit; color: var(--ink); cursor: pointer; padding: 0; 
 .listina .ls-tab td:first-child, .listina .ls-tab th:first-child { text-align: center; width: 1.6em; }
 .listina .ls-cerne { background: #1d1b19; color: transparent; border-radius: 1px; padding: 0 2px; box-shadow: 1px 0 0 #1d1b19, -1px 1px 0 #1d1b19; user-select: none; }
 .listina .ls-nakres p { margin-bottom: 2px; }
+/* tiskopis s očíslovanými kolonkami (l.formular) */
+.listina.ls-formular .ls-pole, .listina.ls-formular .ls-nakres { border: 1.3px solid #2b2722; border-top: 0; margin: 0; padding: 3px 6px 5px; }
+.listina.ls-formular .ls-pole { display: flex; flex-direction: column; min-height: 40px; }
+.listina.ls-formular .ls-pole:first-of-type { border-top: 1.3px solid #2b2722; }
+.listina.ls-formular .ls-pole u, .listina.ls-formular .ls-nakres p u { text-decoration: none; font-size: 9px; letter-spacing: .06em; text-transform: uppercase; color: #5b5346; }
+.listina.ls-formular .ls-nakres + p { margin-top: 10px; }
+.listina .ls-tisk { font-size: 8px; color: #5b5346; text-align: right; margin: 6px 0 0; }
 .listina .ls-nakres svg { display: block; width: 100%; height: auto; margin: 0 0 8px; }
 .listina .ls-nakres svg * { fill: none; stroke: #1f4e8c; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .listina .ls-nakres svg text { fill: #1f4e8c; stroke: none; font-family: Caveat, "Segoe Print", cursive; font-weight: 700; font-size: 15px; }

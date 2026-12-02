@@ -1617,11 +1617,11 @@
       ticho();
       var gen = mluvGen, list = [].concat(radky);
       (function dalsi(k) {
-        if (gen !== mluvGen || k >= list.length || !g.box.isConnected) { if (gen === mluvGen) mluviDo = 0; return; }
+        if (gen !== mluvGen || k >= list.length || !g.box.isConnected) { if (gen === mluvGen) { mluviDo = 0; ztlum(false); } return; }
         var t = list[k], f = AUD[hlKey(t)], cist = t.replace(/^(Řidič|Velitel):\s*/i, "");
         var pak = function () { if (gen === mluvGen) setTimeout(function () { dalsi(k + 1); }, 250); };
-        mluviDo = performance.now() + 6000;
-        var sm = f && sample(f, { gain: 1 });
+        mluviDo = performance.now() + 6000; ztlum(true);
+        var sm = f && sample(f, { gain: 1.4 });
         if (sm) { mluvi = sm; sm.src.onended = pak; return; }
         if (window.speechSynthesis && window.SpeechSynthesisUtterance) {
           try {
@@ -1632,6 +1632,11 @@
         }
         mluviDo = 0;
       })(0);
+    }
+    // siréna se při řeči ztiší, ať je posádku slyšet
+    function ztlum(ano) {
+      var c = ac(); if (!c || !sirena || !sirena.gain) return;
+      try { sirena.gain.gain.cancelScheduledValues(c.currentTime); sirena.gain.gain.setTargetAtTime(ano ? 0.07 : 0.22, c.currentTime, 0.12); } catch (e) {}
     }
     function mluviPrave() { return mluviDo > performance.now(); }
     var reciI = 0;
@@ -1714,7 +1719,7 @@
         if (!q.hit && !konec && Math.abs(q.x - carX) < q.o.w * OBS * (q.o.s || 1) / 2 + 7 && Math.abs(q.y - CY) < q.o.h * OBS * (q.o.s || 1) / 2 + 15) {
           q.hit = true; naraz++; slow = 0.9; q.el.style.opacity = ".45";
           q.o.zvuk(); vibrate(60); g.bump(); g.say(q.o.hlaska);
-          vybuch(q.typ, q.x, q.y); if (HL[q.typ] && rnd() < 0.8) rekni(nahodne(HL[q.typ])); rečT = Math.max(rečT, 5 + rnd() * 3);
+          vybuch(q.typ, q.x, q.y); if (HL[q.typ] && !mluviPrave()) rekni(nahodne(HL[q.typ])); rečT = Math.max(rečT, 5 + rnd() * 3);
           if (skody[naraz - 1]) skody[naraz - 1].style.display = "";
         }
         if (q.y > 175) { if (!q.hit) minuto++; q.el.remove(); return false; }
