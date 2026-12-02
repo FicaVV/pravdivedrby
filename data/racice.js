@@ -193,8 +193,8 @@ window.PD_OBCE.push({
       text: [
         "Právě tudy projížděla hlídka Státní bezpečnosti, když spěchala na stadion. Ve svém Moskviči 402 to pořádně hnali a slepice sotva stačily uskakovat. Na nezpevněné krajnici ale dostali smyk a narazili do zdejší sochy svatého Floriána.",
         "Hlídka vyvázla s drobnými oděrkami a bez zastavení pokračovala dál. Svatý Florián, patron všech hasičů, dopadl mnohem hůř. Přední blatník mu roztříštil pravou nohu na několik kusů. Svatý Vendelín přes cestu se na to jen mlčky díval.",
-        "Opravy se naštěstí ochotně ujala amatérská keramička z Pístovic. Byla přesvědčená, že co zvládne Myslbek, to ona se svou směsí sádry taky. Nezvládla. V rozčílení soše urazila i druhou nohu.",
-        "Večer doma zakopla o manželovy gumáky v předsíni a dostala nápad. Odlila je ze sádry a beznohého Floriána do nich obula. Je tak jediným svatým v gumácích široko daleko."
+        "Opravy se naštěstí ochotně ujala amatérská keramička z Pístovic. Byla přesvědčená, že co zvládne Myslbek, to ona se svou vlastní sádrovou směsí taky. Nezvládla. Vzteky soše urazila i druhou nohu.",
+        "Spásný nápad dostala až doma, když zakopla o manželovy gumáky v předsíni. Odlila je ze sádry a beznohého Floriána do nich obula. Florián je tak jediným svatým v gumácích široko daleko."
       ],
       hra: {
         typ: "moskvic",
