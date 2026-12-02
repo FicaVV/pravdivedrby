@@ -19,6 +19,7 @@
  *   vec:       řádek „Věc:“ úředního dopisu,
  *   pomackany: true = papír pomačkaný a zase narovnaný (přehyby)
  * V textu ##takhle## = začerněno fixou (text je pod černým pruhem, nečitelný).
+ * l.formular: předtištěný tiskopis, pole (ruka) a nákres jsou očíslované kolonky v rámečcích; l.tiskopis: tiráž tiskárny dole.
  * Odstavec { nadpis, nakres: "<svg …>" } vloží nákres kreslený propiskou (SVG z dat obce, ne od uživatele).
  * Odstavec může mít místo text/body i ruka: text vyplněný rukou do tiskopisu (inkoust, ~~škrt~~ funguje taky),
  * a uredni: true = poznámka úředníka (fialová tužka). Odstavec { tabulka: [[záhlaví…], [buňky…], …] } vykreslí
@@ -153,6 +154,7 @@
     if (l.cj || l.datum) html += '<div class="ls-cj"><span>' + esc(l.cj || "") + "</span><span>" + esc(l.datum || "") + "</span></div>";
     if (l.adresat) html += '<div class="ls-adresat">' + l.adresat.map(esc).join("<br>") + "</div>";
     if (l.vec) html += '<p class="ls-vec">Věc: <b>' + md(l.vec) + "</b></p>";
+    var cislo = 0; // l.formular: předtištěný tiskopis s očíslovanými kolonkami
     (l.odstavce || []).forEach(function (o) {
       if (o.tabulka) {
         html += '<table class="ls-tab">' + o.tabulka.map(function (r, k) {
@@ -161,12 +163,14 @@
         }).join("") + "</table>";
         return;
       }
-      var nad = o.nadpis ? "<u>" + esc(o.nadpis) + ":</u> " : "";
+      var kolonka = l.formular && o.nadpis && (o.nakres || o.ruka != null);
+      var nad = o.nadpis ? "<u>" + (kolonka ? ++cislo + ". " : "") + esc(o.nadpis) + ":</u> " : "";
       if (o.nakres) { html += '<div class="ls-nakres"><p>' + nad + "</p>" + o.nakres + "</div>"; return; }
       if (o.ruka != null) html += '<p class="ls-pole' + (o.uredni ? " ls-uredni" : "") + '">' + nad + '<span class="ls-ruka">' + md(o.ruka) + "</span></p>";
       else if (o.body) html += "<p>" + nad + "</p><ol>" + o.body.map(function (t) { return "<li>" + md(t) + "</li>"; }).join("") + "</ol>";
       else html += "<p>" + nad + md(o.text || "") + "</p>";
     });
+    if (l.tiskopis) html += '<p class="ls-tisk">' + esc(l.tiskopis) + "</p>";
     if (l.podpisy && l.podpisy.length) {
       html += '<div class="ls-podpisy">' + l.podpisy.map(function (p, k) {
         return '<span>' + esc(p) + ':<svg viewBox="0 0 96 40" aria-label="nečitelný podpis"><path d="' + PODPIS[k % PODPIS.length] + '"/></svg></span>';
@@ -186,7 +190,7 @@
     if (l.ohorely) html += '<i class="ls-ohorely" aria-hidden="true"></i>';
     if (l.kopyto) html += KOPYTO;
     var d = document.createElement("article");
-    d.className = "listina ls-" + (l.typ || "protokol") + (l.pomackany ? " ls-pomackany" : "");
+    d.className = "listina ls-" + (l.typ || "protokol") + (l.pomackany ? " ls-pomackany" : "") + (l.formular ? " ls-formular" : "");
     d.setAttribute("aria-label", l.nazev || "Dobová listina");
     d.innerHTML = html;
     return d;
